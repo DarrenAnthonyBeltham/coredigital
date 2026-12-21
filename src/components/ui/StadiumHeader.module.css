@@ -1,0 +1,152 @@
+.band {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(227, 231, 241, 0.85) 7px,
+    rgba(227, 231, 241, 0.85) 8px
+  );
+}
+
+.rail {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+  padding: 0;
+}
+
+.stadium {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.75rem, 4.5vw, 3.75rem);
+  border-radius: var(--radius-stadium);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  margin: -1px;
+}
+
+.centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.centered .left {
+  align-items: center;
+}
+
+.centered .meta {
+  justify-content: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-dim);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+.primaryLine {
+  color: var(--accent);
+}
+
+.secondaryLine {
+  color: var(--indigo-deep);
+}
+
+.aside {
+  max-width: 24rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Teal variant (Stric Segments header) */
+.teal .primaryLine {
+  color: var(--teal);
+}
+
+.teal .secondaryLine {
+  color: var(--petrol-deep);
+}
+
+/* Dark variant (Stric Beneficios & Build Timeline header) */
+.dark {
+  background-color: var(--indigo-dark);
+  border-color: var(--border-dark);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(57, 40, 136, 0.95) 7px,
+    rgba(57, 40, 136, 0.95) 8px
+  );
+}
+
+.dark .rail {
+  border-color: var(--border-dark);
+}
+
+.dark .stadium {
+  background: var(--indigo-dark);
+  border-color: var(--border-dark);
+}
+
+.dark .primaryLine {
+  color: #ffffff;
+}
+
+.dark .secondaryLine {
+  color: var(--cyan-bright);
+}
+
+.dark .aside {
+  color: rgba(248, 245, 254, 0.75);
+}
+
+.dark .index {
+  color: var(--periwinkle);
+}
+
+@media (max-width: 860px) {
+  .stadium {
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 36px;
+  }
+
+  .centered {
+    align-items: center;
+  }
+
+  .aside {
+    max-width: 100%;
+  }
+}

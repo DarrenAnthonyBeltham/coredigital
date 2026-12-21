@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 5.5rem));
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5fe 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gridBg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 75% at 30% 10%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 30% 10%, #000 0%, transparent 75%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.title {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: 0.88;
+  color: var(--indigo-deep);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.sub {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.counts {
+  display: flex;
+  gap: 2.25rem;
+}
+
+.counts dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.counts dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.workSection {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: #ffffff;
+}
+
+.cta {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background: var(--indigo-dark);
+  border-top: 1px solid var(--border-dark);
+}
+
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.ctaTitle {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 0.92;
+  color: #ffffff;
+}
+
+.ctaTitle em {
+  font-style: normal;
+  color: var(--cyan-bright);
+}

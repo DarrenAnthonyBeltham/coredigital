@@ -1,0 +1,98 @@
+:root {
+  /* Core Surfaces (Stric-inspired Architectural Swiss Grid) */
+  --bg: #ffffff;
+  --bg-elevated: #f8f5fe;
+  --surface: #ffffff;
+  --surface-2: #f8f5fe;
+  --surface-3: #eee9fe;
+
+  /* Borders & Hairline Rails */
+  --border: #e3e7f1;
+  --border-strong: #cdd4e6;
+  --border-dark: #392888;
+  --border-dark-strong: #4d38ad;
+
+  /* Ink & Neutrals */
+  --text: #161616;
+  --text-ink: #0d072a;
+  --text-soft: #2e3447;
+  --muted: #515870;
+  --muted-dim: #7b839b;
+  --code-muted: #9eacc3;
+
+  /* Violet / Royal Indigo Scale */
+  --indigo-deep: #0d072a;
+  --indigo-dark: #2b1d6f;
+  --indigo-border: #392888;
+  --accent: #584eda;
+  --accent-hover: #463cc6;
+  --accent-electric: #7565f5;
+  --periwinkle: #9886f7;
+  --lavender: #bcabfb;
+  --lavender-wash: #d9cefd;
+  --lavender-soft: #eee9fe;
+  --lavender-tint: #f8f5fe;
+  --accent-soft: rgba(88, 78, 218, 0.09);
+  --accent-ink: #ffffff;
+
+  /* Cyan / Steel-Teal Secondary Scale */
+  --petrol-deep: #091e26;
+  --teal-dark: #194351;
+  --teal-muted: #306b80;
+  --teal: #49a1bf;
+  --cyan: #6dc2e1;
+  --cyan-bright: #85d8f8;
+  --ice-fill: #d2f1fe;
+  --ice-tint: #ecf9ff;
+
+  --danger: #e14b6a;
+  --success: #16b37d;
+
+  /* Typography */
+  --font-display: var(--font-darker-grotesque), "Darker Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, Menlo, monospace;
+
+  --fs-display: clamp(3rem, 5.2vw, 4.4rem);
+  --fs-h1: clamp(2.85rem, 4.8vw, 4rem);
+  --fs-h2: clamp(2.35rem, 3.8vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 2vw, 1.85rem);
+  --fs-lead: clamp(1rem, 1.15vw, 1.125rem);
+  --fs-body: 0.9375rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  --lh-tight: 0.86;
+  --lh-heading: 0.92;
+  --lh-body: 1.5;
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.015em;
+  --tracking-wide: 0.12em;
+
+  /* Architectural Grid Layout (1120px Rail Frame) */
+  --container: 1120px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-y: clamp(3.5rem, 6vw, 5.5rem);
+  --nav-h: 80px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-stadium: 100px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.22s;
+  --dur: 0.45s;
+  --dur-slow: 0.85s;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(13, 7, 42, 0.05);
+  --shadow: 0 20px 50px rgba(13, 7, 42, 0.08);
+  --shadow-violet: 0 24px 64px rgba(88, 78, 218, 0.16);
+  --glow: 0 0 0 1px rgba(88, 78, 218, 0.22), 0 12px 40px rgba(88, 78, 218, 0.14);
+}

@@ -1,0 +1,167 @@
+.section {
+  background: #ffffff;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.iceBtn {
+  height: 44px;
+  font-size: 1.05rem;
+}
+
+.rail {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem clamp(1.4rem, 2.6vw, 2.1rem);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.card:nth-child(3n) {
+  border-right: 0;
+}
+
+.card:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+.card:hover {
+  background: var(--ice-tint);
+}
+
+/* Signature Stric Pill-Shaped Toggle Track */
+.toggleTrack {
+  display: inline-flex;
+  align-items: center;
+  width: 82px;
+  height: 44px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.card:hover .toggleTrack {
+  border-color: var(--cyan);
+}
+
+.iconCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(109, 194, 225, 0.2), rgba(88, 78, 218, 0.14));
+  color: var(--teal);
+  font-size: 1rem;
+  transition: transform var(--dur) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.card:hover .iconCircle {
+  transform: translateX(38px);
+  color: var(--accent);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 0.92;
+  color: var(--teal);
+  margin-top: 0.25rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chips li {
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Marquee strip inside rails */
+.strip {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem;
+  background: var(--lavender-tint);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2.1rem;
+  font-size: 1.5rem;
+  color: var(--muted-dim);
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.mark:hover {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    border-right: 1px solid var(--border) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .card:nth-child(2n) {
+    border-right: 0 !important;
+  }
+
+  .card:nth-last-child(-n + 2) {
+    border-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .card:last-child {
+    border-bottom: 0 !important;
+  }
+}

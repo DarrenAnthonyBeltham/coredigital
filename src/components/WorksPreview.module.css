@@ -1,0 +1,353 @@
+.section {
+  background: #ffffff;
+}
+
+.headerAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.allBtn {
+  height: 42px;
+  font-size: 1rem;
+}
+
+.rail {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Auto-cycling 3-tab bar */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem);
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: #ffffff;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.tab:last-child {
+  border-right: 0;
+}
+
+.tab:hover {
+  background: var(--lavender-tint);
+}
+
+.tabTop {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.tabNum {
+  color: var(--muted-dim);
+}
+
+.tabName {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tabActive {
+  background: var(--lavender-tint);
+}
+
+.tabActive .tabNum,
+.tabActive .tabName {
+  color: var(--accent);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--accent));
+  transform-origin: left center;
+  animation: tabProgress linear forwards;
+}
+
+.progressPaused {
+  animation-play-state: paused;
+}
+
+@keyframes tabProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 50/50 Split Showcase */
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  animation: fadePanel 0.4s var(--ease) both;
+}
+
+@keyframes fadePanel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visualSide {
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border-right: 1px solid var(--border);
+  background: linear-gradient(155deg, #ebe5fe 0%, #d9cefd 48%, #d2f1fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floatingCard {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.35),
+    0 24px 50px rgba(43, 29, 111, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.cardBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardBadge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--indigo-dark);
+}
+
+.cardStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--ice-tint);
+  color: var(--teal-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cardStatus i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.metricsStack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--lavender-tint);
+}
+
+.metricRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0.9rem;
+  border-right: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.metricRow:last-child {
+  border-right: 0;
+}
+
+.metricVal {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.metricLab {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.stackFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stackLabel {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.stackChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stackChips li {
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--lavender-tint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--indigo-dark);
+}
+
+/* Right Copy Column */
+.copySide {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.1rem;
+  background: #ffffff;
+}
+
+.projectTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 500;
+  line-height: 0.92;
+  color: var(--indigo-dark);
+}
+
+.projectSummary {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.detailBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detailLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.detailBox p {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.copyActions {
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .tab {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab:last-child {
+    border-bottom: 0;
+  }
+
+  .showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .visualSide {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .metricsStack,
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricRow {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metricRow:last-child {
+    border-bottom: 0;
+  }
+}

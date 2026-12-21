@@ -1,0 +1,223 @@
+.section {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.standalone {
+  padding-top: var(--nav-h);
+}
+
+.rail {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.banner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: clamp(2.25rem, 5vw, 4rem);
+  border: 1px solid var(--border-dark);
+}
+
+.matrixBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.6vw, 4rem);
+  font-weight: 500;
+  line-height: 0.88;
+  color: #ffffff;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--cyan-bright);
+}
+
+.lead {
+  margin-top: 1.25rem;
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(248, 245, 254, 0.82);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(152, 134, 247, 0.3);
+}
+
+.details li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid rgba(152, 134, 247, 0.3);
+}
+
+.detailLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--periwinkle);
+}
+
+.detailValue {
+  font-size: 0.92rem;
+  color: #ffffff;
+  text-align: right;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+a.detailValue:hover {
+  color: var(--cyan-bright);
+}
+
+/* Crisp White Floating Form Card */
+.formCard {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 64px rgba(13, 7, 42, 0.32);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--lavender-tint);
+  color: var(--indigo-deep);
+  font-size: 0.92rem;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted-dim);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.submit {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.note {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  min-height: 360px;
+}
+
+.successIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--lavender-soft);
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--indigo-dark);
+}
+
+.successText {
+  max-width: 22rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,247 @@
+.section {
+  background: var(--indigo-dark);
+  color: #ffffff;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.rail {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border-dark);
+}
+
+.rowOne {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.cellWide,
+.cellQuarter {
+  border-right: 1px solid var(--border-dark);
+  min-width: 0;
+}
+
+.rowOne > :last-child,
+.rowTwo > :last-child {
+  border-right: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 365px;
+  padding: 1.65rem;
+  gap: 1.5rem;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.card:hover {
+  background: rgba(117, 101, 245, 0.14);
+}
+
+.visualArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 165px;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--periwinkle);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(152, 134, 247, 0.35);
+  background: rgba(57, 40, 136, 0.65);
+  color: var(--cyan-bright);
+  font-size: 0.95rem;
+}
+
+.arrow {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(152, 134, 247, 0.35);
+  color: var(--periwinkle);
+  font-size: 0.9rem;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.card:hover .arrow,
+.fullCard:hover .arrow {
+  background: var(--accent-electric);
+  border-color: var(--accent-electric);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 0.92;
+  color: #ffffff;
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: rgba(248, 245, 254, 0.74);
+}
+
+/* Circular Speed Dial Micro-visual */
+.dialWrap {
+  position: relative;
+  width: 142px;
+  height: 142px;
+  display: grid;
+  place-items: center;
+}
+
+.dialOuter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(133, 216, 248, 0.52);
+  animation: dialRotate 14s linear infinite;
+}
+
+.dialInner {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(152, 134, 247, 0.45);
+  background: radial-gradient(circle, rgba(117, 101, 245, 0.38) 0%, rgba(43, 29, 111, 0.7) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 32px rgba(109, 194, 225, 0.22);
+}
+
+.dialValue {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--cyan-bright);
+}
+
+.dialSub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(248, 245, 254, 0.72);
+}
+
+@keyframes dialRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Row 3 Full-width Card */
+.rowFull {
+  width: 100%;
+}
+
+.fullCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.75rem 1.85rem;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.fullCard:hover {
+  background: rgba(117, 101, 245, 0.14);
+}
+
+.fullLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  max-width: 34rem;
+}
+
+.fullTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.fullTags li {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(152, 134, 247, 0.32);
+  background: rgba(57, 40, 136, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #f8f5fe;
+}
+
+@media (max-width: 960px) {
+  .rowOne,
+  .rowTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .cellWide,
+  .cellQuarter {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .rowOne > :last-child,
+  .rowTwo > :last-child {
+    border-bottom: 0;
+  }
+
+  .card {
+    min-height: auto;
+  }
+
+  .fullCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

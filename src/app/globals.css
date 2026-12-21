@@ -1,0 +1,401 @@
+@import "../styles/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ---------- Architectural Rail Frame (1120px) ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.railFrame {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+}
+
+.railFrameDark {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border-dark);
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+  border: 0;
+}
+
+/* ---------- Hatched Architectural Pattern ---------- */
+.hatchedBg {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(227, 231, 241, 0.85) 7px,
+    rgba(227, 231, 241, 0.85) 8px
+  );
+}
+
+.hatchedBgDark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(57, 40, 136, 0.85) 7px,
+    rgba(57, 40, 136, 0.85) 8px
+  );
+}
+
+/* ---------- Fluted Violet Glass Refraction Backdrop ---------- */
+.flutedGlass {
+  position: relative;
+  background-color: var(--indigo-dark);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.01) 14px,
+      rgba(13, 7, 42, 0.22) 28px,
+      rgba(152, 134, 247, 0.06) 42px
+    ),
+    radial-gradient(ellipse 70% 85% at 85% 20%, rgba(117, 101, 245, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 70% at 15% 85%, rgba(109, 194, 225, 0.28) 0%, transparent 60%),
+    linear-gradient(135deg, #21155a 0%, #2b1d6f 48%, #392888 100%);
+}
+
+/* ---------- Outlined Pill Eyebrow (Stric Signature) ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 28px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--accent));
+  flex-shrink: 0;
+}
+
+.eyebrow-dark {
+  border-color: var(--border-dark);
+  background: rgba(57, 40, 136, 0.55);
+  color: var(--periwinkle);
+}
+
+.eyebrow-teal {
+  border-color: rgba(73, 161, 191, 0.3);
+  background: var(--ice-tint);
+  color: var(--teal-dark);
+}
+
+.eyebrow-teal::before {
+  background: var(--teal);
+}
+
+/* ---------- Buttons (Stric Expanding Pill Hover System) ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  height: 48px;
+  padding: 0 1.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease);
+  z-index: -1;
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn:active {
+  transform: scale(0.975);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-primary::before {
+  background: var(--indigo-dark);
+}
+
+.btn-primary:hover {
+  border-color: var(--indigo-dark);
+  box-shadow: 0 10px 26px rgba(43, 29, 111, 0.22);
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+.btn-ghost::before {
+  background: var(--lavender-tint);
+}
+
+.btn-ghost:hover {
+  border-color: var(--lavender);
+  color: var(--indigo-dark);
+}
+
+.btn-ice {
+  background: var(--ice-fill);
+  color: var(--teal-dark);
+  border-color: transparent;
+}
+
+.btn-ice::before {
+  background: #b8e7fc;
+}
+
+.btn-ice:hover {
+  color: var(--petrol-deep);
+}
+
+.btn-inverted {
+  background: var(--lavender-tint);
+  color: var(--indigo-border);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-inverted::before {
+  background: #ffffff;
+}
+
+.btn-inverted:hover {
+  color: var(--accent);
+  box-shadow: 0 12px 32px rgba(13, 7, 42, 0.28);
+}
+
+.btn-dark-ghost {
+  background: rgba(57, 40, 136, 0.35);
+  color: #ffffff;
+  border-color: var(--border-dark-strong);
+}
+
+.btn-dark-ghost::before {
+  background: var(--accent-electric);
+}
+
+.btn-dark-ghost:hover {
+  border-color: var(--accent-electric);
+}
+
+.btn-link {
+  height: auto;
+  padding: 0 0 0.3rem;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--teal-muted);
+  font-size: 1.05rem;
+}
+
+.btn-link::before {
+  display: none;
+}
+
+.btn-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Utility ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Entrance animation for above-the-fold content */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.8s var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
