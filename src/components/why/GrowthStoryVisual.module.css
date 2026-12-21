@@ -1,0 +1,434 @@
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 75% 70% at 20% 18%, rgba(79, 99, 255, 0.44) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 65% at 88% 85%, rgba(14, 165, 233, 0.34) 0%, transparent 58%),
+    linear-gradient(145deg, #070e26 0%, #121d52 52%, #231963 100%);
+  border: 1px solid rgba(165, 180, 252, 0.3);
+  box-shadow: 0 28px 64px -20px rgba(7, 14, 38, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gridBg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.4rem;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 24px 54px rgba(7, 14, 38, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.headBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--indigo-dark);
+}
+
+.headBadge svg {
+  color: var(--accent);
+}
+
+.pillGreen,
+.pillBlue {
+  padding: 0.22rem 0.62rem;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pillGreen {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.pillBlue {
+  background: #eef2ff;
+  color: var(--accent);
+}
+
+/* Chapter 01: Ownership Transfer */
+.transferList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.transferRow {
+  display: grid;
+  grid-template-columns: 38px 1fr auto auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid #dbe4ff;
+  background: linear-gradient(90deg, #f8faff 0%, #f0f9ff 100%);
+}
+
+.rowIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3547e8, #0ea5e9);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.rowMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowMeta strong {
+  font-size: 0.86rem;
+  color: var(--text-ink);
+}
+
+.rowMeta small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ownerArrow {
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+.ownedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 99px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.footerNote {
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* Chapter 02: SERP + Core Web Vitals */
+.serpCard {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.serpUrl {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+.serpFav {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #261866, #3547e8);
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.serpTitle {
+  font-size: 0.96rem;
+  color: #1d4ed8;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.serpDesc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.serpChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.25rem;
+}
+
+.serpChips span {
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #047857;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.vitalsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vitalItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.vitalTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.vitalTop span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.vitalTop strong {
+  font-family: var(--font-mono);
+  color: #059669;
+  font-weight: 700;
+}
+
+.vitalTrack {
+  height: 8px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.vitalFill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #10b981, #0ea5e9, #3547e8);
+}
+
+/* Chapter 03: Direct WhatsApp Chat */
+.slowChain {
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chainTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.chainNodes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #991b1b;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.chainNodes i {
+  font-style: normal;
+  text-decoration: none;
+}
+
+.chatBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.95rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #f0fdf4 0%, #f8faff 100%);
+  border: 1px solid #bbf7d0;
+}
+
+.bubbleClient,
+.bubbleEngineer {
+  max-width: 88%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.bubbleClient {
+  align-self: flex-end;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.bubbleEngineer {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #0b1536 0%, #1d2671 100%);
+  color: #ffffff;
+}
+
+.bubbleClient small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: #64748b;
+}
+
+.bubbleEngineer small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: #7dd3fc;
+}
+
+.bubbleClient p {
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+.bubbleEngineer p {
+  font-size: 0.82rem;
+  color: #f8fafc;
+}
+
+/* Chapter 04: Multi-Market Grid */
+.marketGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.marketCard {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #dbe4ff;
+  background: linear-gradient(160deg, #f8faff 0%, #f0f9ff 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.marketTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flagBadge {
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #3547e8, #0ea5e9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.liveLabel {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 0.16rem 0.48rem;
+  border-radius: 99px;
+}
+
+.marketCard strong {
+  font-size: 0.92rem;
+  color: var(--text-ink);
+}
+
+.marketCard code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent);
+}
+
+.marketCard ul {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 600px) {
+  .marketGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .transferRow {
+    grid-template-columns: 36px 1fr auto;
+  }
+
+  .ownerArrow {
+    display: none;
+  }
+}

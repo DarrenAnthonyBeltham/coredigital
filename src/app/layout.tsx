@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Darker_Grotesque, DM_Sans, Roboto_Mono } from "next/font/google";
 import MotionRoot from "@/components/MotionRoot";
+import Analytics from "@/components/analytics/Analytics";
+import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
+import { GlobalStudioSchema } from "@/components/JsonLd";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const darkerGrotesque = Darker_Grotesque({
@@ -22,18 +26,43 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://coredigital.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "CoreDigital — Software Engineering Studio",
+    default: "CoreDigital — Jasa Pembuatan Website Custom & Software House Jakarta",
     template: "%s — CoreDigital",
   },
   description:
-    "CoreDigital is a software engineering studio established in 2026. We build full-stack web applications, enterprise automation tools, and high-performance headless platforms.",
+    "CoreDigital adalah software house dan jasa pembuatan aplikasi web custom di Jakarta. Bangun platform Next.js cepat, otomasi AI OCR, dan redesign konversi tinggi dengan 100% kepemilikan source code.",
+  keywords: [
+    "jasa pembuatan website custom Jakarta",
+    "software house Jakarta",
+    "jasa pembuatan aplikasi web",
+    "jasa otomasi AI bisnis Indonesia",
+    "Next.js developer Jakarta",
+  ],
+  alternates: {
+    canonical: site.url,
+    languages: {
+      id: site.url,
+      en: `${site.url}/en`,
+      "x-default": site.url,
+    },
+  },
   openGraph: {
-    title: "CoreDigital — Software Engineering Studio",
+    title: "CoreDigital — Jasa Pembuatan Website Custom & Software House Jakarta",
     description:
-      "Full-stack web applications, enterprise process automation, and Core Web Vitals–tuned headless platforms.",
+      "Aplikasi web custom, alur kerja AI, dan platform web berkecepatan tinggi tanpa birokrasi agensi. Menerima proyek Q1 2027.",
+    url: site.url,
+    siteName: site.name,
     type: "website",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CoreDigital — Software House & Studio Engineering Jakarta",
+    description:
+      "Aplikasi web custom dan otomasi untuk menskalakan operasional bisnis. Menerima proyek Q1 2027.",
   },
 };
 
@@ -50,15 +79,18 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${darkerGrotesque.variable} ${dmSans.variable} ${robotoMono.variable}`}
     >
       <body>
+        <GlobalStudioSchema />
+        <Analytics />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <MotionRoot />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

@@ -22,9 +22,28 @@ export default function ProjectCard({ project, index, large = false }: Props) {
       </div>
 
       <div className={styles.body}>
-        <span className={styles.client}>{project.client}</span>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+          <span className={styles.client}>{project.client}</span>
+          {project.attributionLabel && (
+            <span
+              style={{
+                padding: "0.18rem 0.55rem",
+                borderRadius: "999px",
+                border: "1px solid rgba(88, 78, 218, 0.28)",
+                background: "var(--lavender-tint)",
+                fontFamily: "var(--font-mono)",
+                fontSize: "0.62rem",
+                letterSpacing: "0.04em",
+                textTransform: "uppercase",
+                color: "var(--accent)",
+              }}
+            >
+              {project.attributionLabel}
+            </span>
+          )}
+        </div>
         <h3 className={styles.title}>{project.title}</h3>
-        <p className={styles.summary}>{project.summary}</p>
+        <p className={styles.summary}>{project.outcome}</p>
       </div>
 
       <div className={styles.metrics}>

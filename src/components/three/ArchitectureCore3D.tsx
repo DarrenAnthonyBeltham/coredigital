@@ -122,7 +122,9 @@ export default function ArchitectureCore3D({
 
     const width = container.clientWidth || 480;
     const height = container.clientHeight || 480;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap DPR strictly within [1, 1.5] to protect Core Web Vitals and GPU budget
+    const cappedDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(cappedDpr);
     renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = variant === "dark" ? 1.18 : 1.08;
@@ -431,8 +433,10 @@ export default function ArchitectureCore3D({
     });
     ro.observe(container);
 
-    // Animation loop
+    // Animation loop paused when scrolled out of view or tab hidden
     let rafId = 0;
+    let isRunning = false;
+    let inView = true;
     const startTime = performance.now();
     let explodeProgress = 0;
     const scales = {
@@ -441,8 +445,12 @@ export default function ArchitectureCore3D({
       core: initialMode === "core" ? 1 : 0.001,
     };
 
-    const animate = () => {
-      rafId = window.requestAnimationFrame(animate);
+    const renderFrame = () => {
+      if (!inView || document.hidden) {
+        isRunning = false;
+        return;
+      }
+      rafId = window.requestAnimationFrame(renderFrame);
       const t = (performance.now() - startTime) * 0.001;
       const s = stateRef.current;
 
@@ -548,10 +556,43 @@ export default function ArchitectureCore3D({
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (!isRunning && inView && !document.hidden) {
+        isRunning = true;
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) {
+          startLoop();
+        } else {
+          window.cancelAnimationFrame(rafId);
+          isRunning = false;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(rafId);
+        isRunning = false;
+      } else if (inView) {
+        startLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    startLoop();
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       ro.disconnect();
 
       scene.traverse((obj) => {

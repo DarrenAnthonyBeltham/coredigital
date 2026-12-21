@@ -8,7 +8,10 @@ import {
   FaCheckCircle,
   FaChartLine,
   FaCrosshairs,
+  FaWhatsapp,
 } from "react-icons/fa";
+import { getWhatsAppHref } from "@/data/site";
+import { trackEvent } from "@/lib/track";
 import styles from "./AuditCTA.module.css";
 
 interface Props {
@@ -18,26 +21,65 @@ interface Props {
 export default function AuditCTA({ variant = "button" }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [url, setUrl] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [goal, setGoal] = useState("seo");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleOpen = (e?: FormEvent) => {
     if (e) e.preventDefault();
     setIsOpen(true);
+    trackEvent("audit_modal_open", { variant });
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "audit_form",
+          name,
+          email,
+          whatsapp,
+          websiteUrl: url,
+          service: `Audit Website & SEO (${goal})`,
+          message: `Mohon audit kecepatan, SEO teknis, dan konversi untuk ${url}. Fokus utama: ${goal}.`,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string; whatsappUrl?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Gagal mengirim permintaan audit.");
+        setIsSubmitting(false);
+        return;
+      }
+      setWaUrl(
+        data.whatsappUrl ||
+          getWhatsAppHref(`Halo CoreDigital, mohon audit website ${url} (fokus: ${goal}).`)
+      );
       setIsSuccess(true);
-    }, 1200);
+      trackEvent("lead_submit", { source: "audit_form", goal });
+    } catch {
+      setErrorMsg("Koneksi bermasalah. Silakan coba langsung via WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const closeModal = () => {
     setIsOpen(false);
-    window.setTimeout(() => setIsSuccess(false), 300);
+    window.setTimeout(() => {
+      setIsSuccess(false);
+      setErrorMsg("");
+    }, 300);
   };
 
   useEffect(() => {
@@ -57,7 +99,7 @@ export default function AuditCTA({ variant = "button" }: Props) {
     <>
       {variant === "button" ? (
         <button type="button" onClick={() => handleOpen()} className={styles.trigger}>
-          Audit my website
+          Audit website saya
           <FaArrowRight className={styles.triggerIcon} />
         </button>
       ) : (
@@ -68,12 +110,12 @@ export default function AuditCTA({ variant = "button" }: Props) {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             className={styles.inlineInput}
-            placeholder="Enter your website URL"
-            aria-label="Website URL"
+            placeholder="Masukkan URL website Anda"
+            aria-label="URL website"
             required
           />
           <button type="submit" className={styles.inlineBtn}>
-            Audit now
+            Audit gratis
           </button>
         </form>
       )}
@@ -83,7 +125,7 @@ export default function AuditCTA({ variant = "button" }: Props) {
           <button
             type="button"
             className={styles.backdrop}
-            aria-label="Close audit dialog"
+            aria-label="Tutup dialog audit"
             onClick={closeModal}
           />
 
@@ -91,9 +133,9 @@ export default function AuditCTA({ variant = "button" }: Props) {
             className={styles.panel}
             role="dialog"
             aria-modal="true"
-            aria-label="Request a growth audit"
+            aria-label="Minta audit website & SEO gratis"
           >
-            <button type="button" className={styles.close} onClick={closeModal} aria-label="Close">
+            <button type="button" className={styles.close} onClick={closeModal} aria-label="Tutup">
               <FaTimes />
             </button>
 
@@ -102,19 +144,19 @@ export default function AuditCTA({ variant = "button" }: Props) {
               <div className={styles.sideInner}>
                 <FaBolt className={styles.sideIcon} />
                 <h3 className={styles.sideTitle}>
-                  The growth
+                  Audit cepat
                   <br />
-                  blueprint.
+                  SEO &amp; konversi.
                 </h3>
                 <p className={styles.sideText}>
-                  No automated PDF. You get a custom, engineered breakdown of
-                  exactly why you&apos;re losing conversions and search volume.
+                  Bukan PDF otomatis. Kami cek langsung hambatan kecepatan,
+                  struktur SEO, dan alur prospek di website Anda.
                 </p>
                 <ul className={styles.sideList}>
                   {[
-                    { icon: <FaCrosshairs />, text: "Funnel drop-off analysis" },
-                    { icon: <FaChartLine />, text: "Competitor gap strategy" },
-                    { icon: <FaCheckCircle />, text: "Core Web Vitals audit" },
+                    { icon: <FaCrosshairs />, text: "Evaluasi drop-off prospek" },
+                    { icon: <FaChartLine />, text: "Cek SEO teknis & heading" },
+                    { icon: <FaCheckCircle />, text: "Audit Core Web Vitals" },
                   ].map((item) => (
                     <li key={item.text}>
                       <span className={styles.sideListIcon}>{item.icon}</span>
@@ -128,62 +170,85 @@ export default function AuditCTA({ variant = "button" }: Props) {
             <div className={styles.formSide}>
               {!isSuccess ? (
                 <form onSubmit={handleSubmit} className={styles.form}>
-                  <h4 className={styles.formTitle}>Request your audit</h4>
+                  <h4 className={styles.formTitle}>Minta audit gratis</h4>
                   <p className={styles.formText}>
-                    Enter your details to secure a spot this month.
+                    Masukkan URL website dan kontak Anda untuk menerima ringkasan rekomendasi.
                   </p>
 
                   <div className={styles.field}>
-                    <label htmlFor="audit-url">Website URL</label>
+                    <label htmlFor="audit-url">URL Website</label>
                     <input
                       id="audit-url"
                       type="text"
                       inputMode="url"
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
-                      placeholder="yoursite.com"
+                      placeholder="bisnisanda.co.id"
                       required
                     />
                   </div>
 
                   <div className={styles.fieldRow}>
                     <div className={styles.field}>
-                      <label htmlFor="audit-name">Full name</label>
-                      <input id="audit-name" type="text" placeholder="Jane Doe" required />
+                      <label htmlFor="audit-name">Nama lengkap</label>
+                      <input
+                        id="audit-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Budi Santoso"
+                        required
+                      />
                     </div>
                     <div className={styles.field}>
-                      <label htmlFor="audit-email">Work email</label>
+                      <label htmlFor="audit-email">Email kerja</label>
                       <input
                         id="audit-email"
                         type="email"
-                        placeholder="jane@company.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="budi@company.com"
                         required
                       />
                     </div>
                   </div>
 
-                  <div className={styles.field}>
-                    <label htmlFor="audit-revenue">Current monthly revenue</label>
-                    <select id="audit-revenue" required defaultValue="">
-                      <option value="" disabled>
-                        Select a range
-                      </option>
-                      <option value="under_10k">Under $10,000</option>
-                      <option value="10k_50k">$10,000 – $50,000</option>
-                      <option value="over_50k">$50,000+</option>
-                    </select>
+                  <div className={styles.fieldRow}>
+                    <div className={styles.field}>
+                      <label htmlFor="audit-wa">No. WhatsApp</label>
+                      <input
+                        id="audit-wa"
+                        type="tel"
+                        value={whatsapp}
+                        onChange={(e) => setWhatsapp(e.target.value)}
+                        placeholder="0812-xxxx-xxxx"
+                      />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="audit-goal">Fokus utama</label>
+                      <select
+                        id="audit-goal"
+                        value={goal}
+                        onChange={(e) => setGoal(e.target.value)}
+                      >
+                        <option value="seo">Ranking Google &amp; SEO</option>
+                        <option value="speed">Kecepatan &amp; Mobile UX</option>
+                        <option value="conversion">Lebih banyak prospek WA</option>
+                        <option value="rebuild">Redesign / Rebuild total</option>
+                      </select>
+                    </div>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className={styles.submit}
-                  >
+                  {errorMsg && (
+                    <p style={{ color: "#dc2626", fontSize: "0.8rem" }}>{errorMsg}</p>
+                  )}
+
+                  <button type="submit" disabled={isSubmitting} className={styles.submit}>
                     {isSubmitting ? (
                       <span className={styles.spinner} aria-hidden="true" />
                     ) : (
                       <>
-                        Analyze core vitals <FaArrowRight />
+                        Kirim permintaan audit <FaArrowRight />
                       </>
                     )}
                   </button>
@@ -193,12 +258,22 @@ export default function AuditCTA({ variant = "button" }: Props) {
                   <span className={styles.successIcon}>
                     <FaCheckCircle />
                   </span>
-                  <h4 className={styles.successTitle}>Audit initiated</h4>
+                  <h4 className={styles.successTitle}>Permintaan diterima</h4>
                   <p className={styles.successText}>
-                    Our team is scanning{" "}
-                    <span className={styles.successUrl}>{url || "your site"}</span>.
-                    We&apos;ll reach out shortly with the execution plan.
+                    Tim kami akan meninjau{" "}
+                    <span className={styles.successUrl}>{url || "website Anda"}</span>.
+                    Lanjutkan ke WhatsApp agar hasil audit bisa langsung kami kirimkan.
                   </p>
+                  <a
+                    href={waUrl || getWhatsAppHref()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary"
+                    style={{ marginTop: "1rem" }}
+                  >
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    Kirim via WhatsApp →
+                  </a>
                 </div>
               )}
             </div>

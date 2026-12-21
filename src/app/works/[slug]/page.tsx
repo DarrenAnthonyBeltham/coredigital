@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { site } from "@/data/site";
+import { JsonLd } from "@/components/JsonLd";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
@@ -26,10 +28,14 @@ export async function generateMetadata({
 
   return {
     title: `${project.client} — ${project.title}`,
-    description: project.summary,
+    description: project.outcome,
+    alternates: {
+      canonical: `${site.url}/works/${project.slug}`,
+    },
     openGraph: {
       title: `${project.client} — ${project.title}`,
-      description: project.summary,
+      description: project.outcome,
+      url: `${site.url}/works/${project.slug}`,
       type: "article",
     },
   };
@@ -50,8 +56,23 @@ export default async function CaseStudy({
   const related = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
   const index = projects.findIndex((p) => p.slug === project.slug);
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: `${project.client} — ${project.title}`,
+    description: project.outcome,
+    url: `${site.url}/works/${project.slug}`,
+    creator: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+    },
+    keywords: project.stack.join(", "),
+  };
+
   return (
     <>
+      <JsonLd data={schema} />
       <Navigation />
       <main>
         <section className={styles.hero}>
@@ -64,6 +85,23 @@ export default async function CaseStudy({
 
               <div className={styles.meta}>
                 <span className={styles.client}>{project.client}</span>
+                {project.attributionLabel && (
+                  <span
+                    style={{
+                      padding: "0.2rem 0.65rem",
+                      borderRadius: "999px",
+                      border: "1px solid rgba(88, 78, 218, 0.35)",
+                      background: "var(--lavender-tint)",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.66rem",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    {project.attributionLabel}
+                  </span>
+                )}
                 <span className={styles.metaItem}>{project.sector}</span>
                 <span className={styles.metaItem}>{project.year}</span>
                 <span className={styles.metaIndex}>
@@ -94,11 +132,11 @@ export default async function CaseStudy({
         <Section className={styles.storySection}>
           <div className={styles.story}>
             <Reveal className={styles.storyCol}>
-              <span className="eyebrow">The challenge</span>
+              <span className="eyebrow">The problem</span>
               <p className={styles.storyText}>{project.challenge}</p>
             </Reveal>
             <Reveal className={styles.storyCol} delay={0.1}>
-              <span className="eyebrow">The outcome</span>
+              <span className="eyebrow">Business outcome</span>
               <p className={`${styles.storyText} ${styles.outcome}`}>
                 {project.outcome}
               </p>
@@ -106,7 +144,7 @@ export default async function CaseStudy({
           </div>
 
           <div className={styles.stackRow}>
-            <span className="eyebrow">Stack</span>
+            <span className="eyebrow">Implementation stack</span>
             <ul className={styles.stack}>
               {project.stack.map((tech) => (
                 <li key={tech}>{tech}</li>
@@ -135,10 +173,12 @@ export default async function CaseStudy({
               <div>
                 <span className="eyebrow eyebrow-dark">Start a project</span>
                 <h2 className={styles.ctaTitle}>
-                  Facing a similar <em>constraint?</em>
+                  Facing a similar <em>bottleneck?</em>
                 </h2>
               </div>
-              <Button href="/contact" variant="inverted">Talk to the studio →</Button>
+              <Button href="/contact" variant="inverted">
+                Talk to an engineer →
+              </Button>
             </Reveal>
           </Container>
         </section>

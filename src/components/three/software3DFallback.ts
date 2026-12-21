@@ -29,7 +29,7 @@ function rotatePoint(p: Vec3, rx: number, ry: number, rz = 0): Vec3 {
   // Rotate around Z
   let x = p.x;
   let y = p.y;
-  let z = p.z;
+  const z = p.z;
   if (rz !== 0) {
     const cz = Math.cos(rz);
     const sz = Math.sin(rz);

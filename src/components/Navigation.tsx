@@ -3,54 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { servicesData } from "@/data/services";
-import { projects } from "@/data/projects";
+import { FaWhatsapp } from "react-icons/fa";
+import { corePillars, specializedServices } from "@/data/services";
+import { solutions } from "@/data/solutions";
+import { getWhatsAppHref } from "@/data/site";
+import { copy, type Locale } from "@/data/i18n";
+import { queueCrossPageScroll, scrollToSectionId } from "@/lib/scrollToSection";
+import BrandMark from "./ui/BrandMark";
 import Button from "./ui/Button";
 import styles from "./Navigation.module.css";
 
 type MenuKey = "services" | "work" | null;
-
-function Mark() {
-  return (
-    <svg
-      className={styles.mark}
-      width="28"
-      height="28"
-      viewBox="0 0 28 28"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="cdBrandGradA" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6dc2e1" />
-          <stop offset="100%" stopColor="#584eda" />
-        </linearGradient>
-        <linearGradient id="cdBrandGradB" x1="26" y1="4" x2="4" y2="24" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#9886f7" />
-          <stop offset="100%" stopColor="#2b1d6f" />
-        </linearGradient>
-      </defs>
-      <rect
-        x="3"
-        y="8"
-        width="15"
-        height="7"
-        rx="3.5"
-        transform="rotate(-28 3 8)"
-        fill="url(#cdBrandGradA)"
-      />
-      <rect
-        x="9"
-        y="17"
-        width="16"
-        height="7"
-        rx="3.5"
-        transform="rotate(-28 9 17)"
-        fill="url(#cdBrandGradB)"
-      />
-    </svg>
-  );
-}
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -73,16 +36,23 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-export default function Navigation() {
+export default function Navigation({ locale = "id" }: { locale?: Locale }) {
+  const t = copy[locale].nav;
+  const homeBase = locale === "en" ? "/en" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const featuredWork = projects.slice(0, 3);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setActiveMenu(null);
+    setMobileOpen(false);
+  }
 
   const cancelCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -110,13 +80,6 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on route change
-  useEffect(() => {
-    setActiveMenu(null);
-    setMobileOpen(false);
-  }, [pathname]);
-
-  // Close on Escape or outside pointer click
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -148,16 +111,46 @@ export default function Navigation() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const handleSectionLink = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    setActiveMenu(null);
+    setMobileOpen(false);
+    const isOnHome = pathname === homeBase;
+    if (isOnHome) {
+      e.preventDefault();
+      scrollToSectionId(sectionId);
+      return;
+    }
+    queueCrossPageScroll(sectionId);
+  };
+
+  const waHref = getWhatsAppHref(
+    locale === "id"
+      ? "Halo CoreDigital, saya ingin diskusi pembuatan website atau aplikasi web custom."
+      : "Hi CoreDigital, I'd like to discuss a custom web platform or automation project."
+  );
+
+  const isLightHeroRoute =
+    pathname === "/" ||
+    pathname === "/en" ||
+    pathname === "/services" ||
+    pathname.startsWith("/services/") ||
+    pathname === "/works" ||
+    pathname === "/contact";
+
   return (
     <header
       ref={headerRef}
-      className={`${styles.header} ${scrolled ? styles.scrolled : ""}`.trim()}
+      className={`${styles.header} ${
+        !scrolled && !activeMenu && !mobileOpen && isLightHeroRoute
+          ? styles.heroBlend
+          : ""
+      } ${scrolled ? styles.scrolled : ""}`.trim()}
       onMouseLeave={scheduleClose}
     >
       <div className={styles.rail}>
         <div className={styles.leftZone}>
-          <Link href="/" className={styles.brand} aria-label="CoreDigital home">
-            <Mark />
+          <Link href={homeBase} className={styles.brand} aria-label="CoreDigital home">
+            <BrandMark size={30} idPrefix="cd-nav" className={styles.mark} />
             <span className={styles.wordmark}>
               core<span className={styles.wordmarkAccent}>digital</span>
             </span>
@@ -177,7 +170,7 @@ export default function Navigation() {
                 setActiveMenu((prev) => (prev === "services" ? null : "services"))
               }
             >
-              Services
+              {t.services}
               <Chevron open={activeMenu === "services"} />
             </button>
 
@@ -194,32 +187,52 @@ export default function Navigation() {
                 setActiveMenu((prev) => (prev === "work" ? null : "work"))
               }
             >
-              Work
+              {t.work}
               <Chevron open={activeMenu === "work"} />
             </button>
 
             <Link
-              href="/about"
-              className={`${styles.link} ${isActive("/about") ? styles.active : ""}`.trim()}
+              href={homeBase}
+              className={styles.link}
               onMouseEnter={() => setActiveMenu(null)}
+              onClick={(e) => handleSectionLink(e, "process")}
             >
-              Studio
+              {t.process}
             </Link>
 
             <Link
-              href="/growth"
-              className={`${styles.link} ${isActive("/growth") ? styles.active : ""}`.trim()}
+              href={homeBase}
+              className={styles.link}
               onMouseEnter={() => setActiveMenu(null)}
+              onClick={(e) => handleSectionLink(e, "pricing")}
             >
-              <span>Growth</span>
-              <span className={styles.navBadge}>Engine</span>
+              {t.pricing}
             </Link>
           </nav>
         </div>
 
         <div className={styles.rightZone}>
+          <div className={styles.localeSwitch} role="group" aria-label="Language switcher">
+            <Link
+              href="/"
+              className={`${styles.localeBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
+              hrefLang="id"
+              aria-current={locale === "id" ? "page" : undefined}
+            >
+              ID
+            </Link>
+            <Link
+              href="/en"
+              className={`${styles.localeBtn} ${locale === "en" ? styles.localeActive : ""}`.trim()}
+              hrefLang="en"
+              aria-current={locale === "en" ? "page" : undefined}
+            >
+              EN
+            </Link>
+          </div>
+
           <Button href="/contact" className={styles.cta}>
-            Start a project
+            {t.cta}
             <span className={styles.ctaArrow} aria-hidden="true">
               →
             </span>
@@ -246,40 +259,83 @@ export default function Navigation() {
         >
           <div className={styles.megaRail}>
             <div className={styles.servicesMega}>
-              {/* Left: All 7 Services in flush hairline architectural grid */}
               <div className={styles.servicesGridWrap}>
                 <div className={styles.megaTopBar}>
-                  <span className={styles.megaEyebrow}>Capabilities — 07 layers</span>
+                  <span className={styles.megaEyebrow}>{t.servicesEyebrow}</span>
                   <Link
                     href="/services"
                     className={styles.megaAllLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    View all services →
+                    {t.allServices}
                   </Link>
                 </div>
 
+                {/* 3 Core Pillars */}
                 <div className={styles.servicesGrid}>
-                  {servicesData.map((service, i) => (
+                  {corePillars.map((service, i) => (
                     <Link
                       key={service.id}
                       href={`/services/${service.id}`}
-                      className={styles.serviceItem}
+                      className={`${styles.serviceItem} ${styles.servicePillar}`.trim()}
                       onClick={() => setActiveMenu(null)}
                     >
                       <span className={styles.serviceIcon}>{service.icon}</span>
                       <div className={styles.serviceMeta}>
                         <div className={styles.serviceTitleRow}>
-                          <span className={styles.serviceNum}>
-                            {String(i + 1).padStart(2, "0")}
+                          <span className={styles.serviceNum}>0{i + 1}</span>
+                          <span className={styles.serviceTitle}>
+                            {locale === "en" ? service.titleEn : service.title}
                           </span>
-                          <span className={styles.serviceTitle}>{service.title}</span>
                           <span className={styles.serviceArrow} aria-hidden="true">
                             →
                           </span>
                         </div>
-                        <p className={styles.serviceDesc}>{service.desc}</p>
+                        <p className={styles.serviceDesc}>
+                          {locale === "en" ? service.descEn : service.desc}
+                        </p>
                       </div>
+                    </Link>
+                  ))}
+
+                  {/* Plainly named SEO & Conversion Optimization entry */}
+                  <Link
+                    href="/growth"
+                    className={styles.serviceItem}
+                    onClick={() => setActiveMenu(null)}
+                  >
+                    <span className={styles.serviceIcon}>↗</span>
+                    <div className={styles.serviceMeta}>
+                      <div className={styles.serviceTitleRow}>
+                        <span className={styles.serviceNum}>04</span>
+                        <span className={styles.serviceTitle}>
+                          {locale === "en"
+                            ? "SEO & Conversion Audits"
+                            : "Audit SEO & Konversi"}
+                        </span>
+                        <span className={styles.serviceArrow} aria-hidden="true">
+                          →
+                        </span>
+                      </div>
+                      <p className={styles.serviceDesc}>
+                        {locale === "en"
+                          ? "Technical SEO, Core Web Vitals speed tuning, and funnel conversion audits."
+                          : "Audit SEO teknis, optimasi kecepatan Core Web Vitals, dan perbaikan alur konversi."}
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+
+                {/* Compact specialized links */}
+                <div className={styles.specializedRow}>
+                  {specializedServices.slice(0, 4).map((s) => (
+                    <Link
+                      key={s.id}
+                      href={`/services/${s.id}`}
+                      className={styles.specializedLink}
+                      onClick={() => setActiveMenu(null)}
+                    >
+                      {locale === "en" ? s.titleEn : s.title}
                     </Link>
                   ))}
                 </div>
@@ -287,22 +343,41 @@ export default function Navigation() {
 
               {/* Right: Royal-indigo Fluted Glass Feature Card */}
               <div className={`${styles.megaAside} flutedGlass`}>
-                <span className="eyebrow eyebrow-dark">Embedded Studio</span>
+                <span className="eyebrow eyebrow-dark">
+                  {locale === "en" ? "Direct Engineering" : "Komunikasi Langsung"}
+                </span>
                 <h3 className={styles.asideTitle}>
-                  Every layer, <em>accounted for.</em>
+                  {locale === "en" ? (
+                    <>
+                      Talk directly with the <em>builder.</em>
+                    </>
+                  ) : (
+                    <>
+                      Bicara langsung dengan <em>engineer.</em>
+                    </>
+                  )}
                 </h3>
                 <p className={styles.asideText}>
-                  From database schemas and distributed APIs to design systems and
-                  sub-second conversion pages — pick the layer you need.
+                  {locale === "en"
+                    ? "No account managers or ticket queues. Get honest scope and a private quote before committing."
+                    : "Tanpa perantara account manager atau antrean tiket. Dapatkan scope jujur dan penawaran privat sebelum mulai."}
                 </p>
 
                 <div className={styles.asideLinks}>
                   <Link
-                    href="/growth"
+                    href={homeBase}
+                    className={styles.asideQuickLink}
+                    onClick={(e) => handleSectionLink(e, "pricing")}
+                  >
+                    <span>{locale === "id" ? "Model kerja sama" : "Engagement models"}</span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                  <Link
+                    href="/insights"
                     className={styles.asideQuickLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    <span>Digital Engine (SEO & Funnels)</span>
+                    <span>{locale === "en" ? "Guides & insights" : "Panduan & insight"}</span>
                     <span aria-hidden="true">↗</span>
                   </Link>
                   <Link
@@ -310,20 +385,21 @@ export default function Navigation() {
                     className={styles.asideQuickLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    <span>How the studio operates</span>
+                    <span>{locale === "en" ? "About the studio" : "Tentang studio"}</span>
                     <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
 
                 <div className={styles.asideCta}>
-                  <Button
-                    href="/contact"
-                    variant="inverted"
-                    className={styles.asideBtn}
-                    onClick={() => setActiveMenu(null)}
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`btn btn-inverted ${styles.asideBtn}`}
                   >
-                    Scope a project →
-                  </Button>
+                    <FaWhatsapp size={17} aria-hidden="true" />
+                    {locale === "en" ? "Chat on WhatsApp" : "Chat via WhatsApp"}
+                  </a>
                 </div>
               </div>
             </div>
@@ -341,53 +417,76 @@ export default function Navigation() {
           <div className={styles.megaRail}>
             <div className={styles.workMega}>
               <div className={styles.megaTopBar}>
-                <span className={styles.megaEyebrow}>Selected systems — 2025–2026</span>
+                <span className={styles.megaEyebrow}>
+                  {locale === "id" ? "Jenis Solusi & Sistem" : "Solution Blueprints"}
+                </span>
                 <Link
-                  href="/works"
+                  href="/services"
                   className={styles.megaAllLink}
                   onClick={() => setActiveMenu(null)}
                 >
-                  View all {projects.length} case studies →
+                  {t.allServices}
                 </Link>
               </div>
               <div className={styles.workGrid}>
-                {featuredWork.map((project, i) => (
-                  <Link
-                    key={project.slug}
-                    href={`/works/${project.slug}`}
-                    className={styles.workItem}
-                    onClick={() => setActiveMenu(null)}
-                  >
-                    <div className={styles.workTop}>
-                      <span className={styles.serviceNum}>0{i + 1}</span>
-                      <span className={styles.workSector}>
-                        {project.sector} · {project.year}
+                {solutions.map((item, i) => {
+                  const isId = locale === "id";
+                  const h = (isId ? item.highlightsId : item.highlightsEn)[0];
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className={styles.workItem}
+                      onClick={() => setActiveMenu(null)}
+                    >
+                      <div className={styles.workTop}>
+                        <span className={styles.serviceNum}>0{i + 1}</span>
+                        <span className={styles.workSector}>
+                          {isId ? item.categoryId : item.categoryEn}
+                        </span>
+                      </div>
+                      <span className={styles.workClient}>
+                        {isId ? item.tabTitleId : item.tabTitleEn}
                       </span>
-                    </div>
-                    <span className={styles.workClient}>{project.client}</span>
-                    <span className={styles.workTitle}>{project.title}</span>
-                    <div className={styles.workMetricRow}>
-                      <strong className={styles.workMetricVal}>
-                        {project.metrics[0]?.value}
-                      </strong>
-                      <span className={styles.workMetricLab}>
-                        {project.metrics[0]?.label}
+                      <span className={styles.workTitle}>
+                        {isId ? item.titleId : item.titleEn}
                       </span>
-                      <span className={styles.serviceArrow} aria-hidden="true">
-                        →
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+                      <div className={styles.workMetricRow}>
+                        <strong className={styles.workMetricVal}>{h.value}</strong>
+                        <span className={styles.workMetricLab}>{h.label}</span>
+                        <span className={styles.serviceArrow} aria-hidden="true">
+                          →
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Mobile Drawer with Expandable Services */}
+      {/* Mobile Drawer */}
       <div className={`${styles.mobile} ${mobileOpen ? styles.mobileOpen : ""}`.trim()}>
         <nav className={styles.mobileNav} aria-label="Mobile">
+          <div className={styles.mobileLocaleRow}>
+            <Link
+              href="/"
+              className={`${styles.mobileLocaleBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
+              onClick={() => setMobileOpen(false)}
+            >
+              Bahasa (ID)
+            </Link>
+            <Link
+              href="/en"
+              className={`${styles.mobileLocaleBtn} ${locale === "en" ? styles.localeActive : ""}`.trim()}
+              onClick={() => setMobileOpen(false)}
+            >
+              English (EN)
+            </Link>
+          </div>
+
           <div className={styles.mobileGroup}>
             <button
               type="button"
@@ -397,14 +496,14 @@ export default function Navigation() {
             >
               <span className={styles.mobileLinkLeft}>
                 <span className={styles.mobileNum}>01</span>
-                <span>Services</span>
+                <span>{t.services}</span>
               </span>
               <Chevron open={mobileServicesOpen} />
             </button>
 
             {mobileServicesOpen && (
               <div className={styles.mobileServicesList}>
-                {servicesData.map((service) => (
+                {corePillars.map((service) => (
                   <Link
                     key={service.id}
                     href={`/services/${service.id}`}
@@ -412,15 +511,24 @@ export default function Navigation() {
                     onClick={() => setMobileOpen(false)}
                   >
                     <span className={styles.mobileServiceIcon}>{service.icon}</span>
-                    <span>{service.title}</span>
+                    <span>{locale === "en" ? service.titleEn : service.title}</span>
                   </Link>
                 ))}
+                <Link
+                  href="/growth"
+                  className={styles.mobileServiceLink}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span>
+                    {locale === "en" ? "SEO & Conversion Audits" : "Audit SEO & Konversi"}
+                  </span>
+                </Link>
                 <Link
                   href="/services"
                   className={styles.mobileServiceAll}
                   onClick={() => setMobileOpen(false)}
                 >
-                  Explore all services →
+                  {t.allServices}
                 </Link>
               </div>
             )}
@@ -432,31 +540,41 @@ export default function Navigation() {
             onClick={() => setMobileOpen(false)}
           >
             <span className={styles.mobileNum}>02</span>
-            Work
+            {t.work}
           </Link>
 
           <Link
-            href="/about"
+            href={homeBase}
             className={styles.mobileLink}
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => handleSectionLink(e, "process")}
           >
             <span className={styles.mobileNum}>03</span>
-            Studio
+            {t.process}
           </Link>
 
           <Link
-            href="/growth"
+            href={homeBase}
             className={styles.mobileLink}
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => handleSectionLink(e, "pricing")}
           >
             <span className={styles.mobileNum}>04</span>
-            Digital Engine
+            {t.pricing}
           </Link>
 
           <div onClick={() => setMobileOpen(false)} className={styles.mobileCtaWrap}>
             <Button href="/contact" variant="primary" className={styles.mobileCta}>
-              Start a project →
+              {t.cta} →
             </Button>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className={`btn btn-ghost ${styles.mobileCta}`}
+              style={{ marginTop: "0.65rem" }}
+            >
+              <FaWhatsapp size={17} aria-hidden="true" />
+              {t.whatsapp}
+            </a>
           </div>
         </nav>
       </div>

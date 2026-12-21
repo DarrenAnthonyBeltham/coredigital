@@ -5,10 +5,12 @@ export interface Metric {
 
 export interface Project {
   slug: string;
+  shortSlug: string;
   title: string;
   client: string;
   sector: string;
   year: string;
+  attributionLabel?: string;
   summary: string;
   challenge: string;
   outcome: string;
@@ -19,119 +21,105 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "scaleocean-platform",
-    title: "Multi-market ERP web platform, rebuilt headless",
-    client: "ScaleOcean",
-    sector: "Enterprise ERP & Web",
-    year: "2026",
-    summary:
-      "A from-scratch revamp of a regional ERP web presence using Next.js 16, React 19, and a decoupled Headless WordPress CMS with custom PHP REST APIs.",
-    challenge:
-      "High-traffic ERP pages across five Southeast Asian markets struggled with Core Web Vitals bottlenecks (LCP/CLS) and fragmented publishing workflows for content and SEO teams.",
-    outcome:
-      "Delivered a decoupled Next.js App Router frontend backed by custom PHP REST APIs, multi-locale i18n routing, and faster editorial workflows across Indonesia, Singapore, Malaysia, the Philippines, and Thailand.",
-    metrics: [
-      { value: "5", label: "SEA markets served" },
-      { value: "i18n", label: "Multi-locale routing" },
-      { value: "CWV", label: "LCP & CLS optimized" },
-    ],
-    stack: ["Next.js", "React 19", "TypeScript", "Headless WordPress", "PHP"],
-    featured: true,
-  },
-  {
     slug: "boxq-procurement",
+    shortSlug: "boxq",
     title: "End-to-end automated procurement with AI OCR",
     client: "BoxQ",
     sector: "Enterprise Automation",
     year: "2025",
     summary:
-      "An automated procurement platform featuring AI-powered OCR for invoice scanning, multi-tier approval chains, and automated payment disbursements.",
+      "An automated procurement platform that replaces manual invoice spreadsheets with AI-powered invoice scanning, multi-tier approval chains, and direct vendor payouts.",
     challenge:
-      "Manual invoice data entry, scattered approval sign-offs, and disconnected payout tools slowed down finance operations and introduced compliance gaps.",
+      "Manual invoice data entry, scattered email sign-offs, and disconnected payout tools slowed down finance operations and introduced compliance gaps.",
     outcome:
-      "Built a Vue.js and TypeScript workspace backed by Laravel and MongoDB, integrating Mindee AI OCR for automated invoice parsing and Xendit for direct vendor disbursements.",
+      "Eliminated manual invoice data entry, compressed multi-tier finance sign-offs into one auditable queue, and automated direct vendor payouts via Xendit.",
     metrics: [
-      { value: "AI OCR", label: "Mindee invoice scan" },
-      { value: "Multi-tier", label: "Approval routing" },
-      { value: "Xendit", label: "Auto disbursement" },
+      { value: "AI OCR", label: "Automated invoice parsing" },
+      { value: "Multi-tier", label: "Audit-ready approvals" },
+      { value: "Xendit", label: "Direct vendor payouts" },
     ],
     stack: ["Vue.js", "TypeScript", "Laravel", "MongoDB", "Mindee AI", "Xendit"],
     featured: true,
   },
   {
     slug: "grailify-marketplace",
-    title: "High-value marketplace engineered on Go & Next.js",
+    shortSlug: "grailify",
+    title: "High-value marketplace engineered for fast discovery",
     client: "Grailify",
     sector: "E-Commerce & Marketplace",
     year: "2025",
     summary:
-      "A full-featured e-commerce platform enabling buyers and sellers to trade curated high-value items with fast discovery and clean transaction flows.",
+      "A two-sided e-commerce marketplace enabling buyers and sellers to trade curated high-value items with fast catalog discovery and trustworthy order states.",
     challenge:
-      "Peer-to-peer marketplaces for high-value items need snappy catalog filtering, trustworthy listing states, and a backend engineered for clean concurrency.",
+      "Peer-to-peer marketplaces for high-value items need snappy catalog filtering, verified listing states, and a backend built to handle concurrent transactions cleanly.",
     outcome:
-      "Engineered a modular Go REST backend paired with a responsive Next.js and TypeScript storefront handling catalog search, seller listings, and structured order flows.",
+      "Accelerated buyer discovery across curated inventory, streamlined seller listing-to-payout workflows, and established a clean two-sided order lifecycle ready for scale.",
     metrics: [
-      { value: "Go", label: "Concurrent REST API" },
-      { value: "Next.js", label: "Responsive storefront" },
-      { value: "2-sided", label: "Buyer & seller flows" },
+      { value: "2-sided", label: "Buyer & seller lifecycle" },
+      { value: "Fast", label: "Filtered catalog search" },
+      { value: "Concurrent", label: "High-reliability orders" },
     ],
     stack: ["Next.js", "TypeScript", "Go", "REST API", "Tailwind CSS"],
     featured: true,
   },
   {
     slug: "planify-workspace",
+    shortSlug: "planify",
     title: "Real-time Kanban & team project workspace",
     client: "Planify",
     sector: "SaaS & Productivity",
     year: "2025",
     summary:
-      "A modern full-stack project management application designed for team collaboration with dynamic Kanban boards, live updates, and role-based permissions.",
+      "A modern project management workspace designed for product teams who need dynamic Kanban boards, live status visibility, and granular role-based permissions.",
     challenge:
-      "Product teams needed clear task visibility and structured access levels without the friction or lag of bloated legacy project trackers.",
+      "Product teams needed clear task visibility and structured access levels without the friction, clutter, or lag of bloated legacy project trackers.",
     outcome:
-      "Built a full-stack Kanban application with dynamic board management, real-time state updates, and granular role-based access control for streamlined team workflows.",
+      "Replaced fragmented task spreadsheets with instant Kanban visibility, reduced status-sync overhead across teams, and enforced clean role-based access for project leads.",
     metrics: [
-      { value: "Kanban", label: "Dynamic task boards" },
-      { value: "RBAC", label: "Role-based access" },
-      { value: "Live", label: "Real-time updates" },
+      { value: "Live", label: "Real-time board sync" },
+      { value: "RBAC", label: "Role-based permissions" },
+      { value: "Zero-lag", label: "Fast daily workflow" },
     ],
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST API"],
+    featured: true,
   },
   {
     slug: "carshroom-dealership",
-    title: "Luxury dealership showroom on Go & MySQL",
+    shortSlug: "carshroom",
+    title: "Luxury dealership showroom & inventory platform",
     client: "CarShroom",
     sector: "Automotive & Retail",
     year: "2025",
     summary:
-      "A high-end car dealership web application pairing a custom PHP/JavaScript showroom frontend with a dedicated Go and MySQL RESTful API backend.",
+      "A high-end car dealership web application pairing a fast showroom browsing experience with structured vehicle inventory management.",
     challenge:
-      "Showcasing high-ticket vehicle inventory required fast filtering, clean specification layouts, and decoupled backend management.",
+      "Showcasing high-ticket vehicle inventory required fast filtering, clean specification comparisons, and maintainable backend inventory control.",
     outcome:
-      "Architected a RESTful API in Go backed by MySQL serving structured vehicle inventory to a clean, responsive PHP/HTML/CSS/JS showroom experience.",
+      "Cut showroom browsing friction for high-ticket buyers, standardized vehicle specification pages, and decoupled inventory updates so staff can manage listings safely.",
     metrics: [
-      { value: "Go + SQL", label: "Dedicated REST API" },
+      { value: "Fast", label: "Vehicle spec filtering" },
       { value: "Catalog", label: "Structured inventory" },
-      { value: "Decoupled", label: "Clean API boundary" },
+      { value: "Decoupled", label: "Clean admin boundary" },
     ],
     stack: ["Go", "MySQL", "PHP", "JavaScript", "REST API"],
   },
   {
     slug: "coinlens-tracker",
+    shortSlug: "coinlens",
     title: "Real-time crypto dashboard & personal watchlist",
     client: "CoinLens",
     sector: "Analytics & Dashboards",
     year: "2025",
     summary:
-      "A cryptocurrency tracking application featuring an interactive dashboard, live market trend charts, and a custom personal watchlist.",
+      "A cryptocurrency tracking application delivering interactive trend charts, clear market telemetry, and persistent personal watchlists.",
     challenge:
-      "Real-time financial dashboards can easily become cluttered or sluggish when visualizing live market data across multiple assets.",
+      "Real-time financial dashboards frequently become cluttered or sluggish when visualizing live market data across multiple assets.",
     outcome:
-      "Designed and built a fast, responsive React and TypeScript interface with interactive trend charts, clear market telemetry, and persistent user watchlists.",
+      "Clarified multi-asset market monitoring in one uncluttered console, enabling faster trend checks and persistent personal watchlists across desktop and mobile.",
     metrics: [
-      { value: "Live", label: "Interactive charts" },
-      { value: "Custom", label: "Personal watchlist" },
-      { value: "UI", label: "Responsive console" },
+      { value: "Live", label: "Market trend charts" },
+      { value: "Custom", label: "Personal watchlists" },
+      { value: "Mobile", label: "Responsive console" },
     ],
     stack: ["React", "TypeScript", "Tailwind CSS", "REST API"],
   },

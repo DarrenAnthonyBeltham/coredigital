@@ -1,52 +1,65 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { FaWhatsapp } from "react-icons/fa";
+import { getWhatsAppHref, site } from "@/data/site";
+import { copy, type Locale } from "@/data/i18n";
+import BrandMark from "./ui/BrandMark";
 import BackToTop from "./ui/BackToTop";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
+export default function Footer({ locale = "id" }: { locale?: Locale }) {
   const year = new Date().getFullYear();
+  const t = copy[locale].footer;
+  const waHref = getWhatsAppHref();
 
   return (
     <footer className={styles.footer}>
       <div className={styles.rail}>
         {/* Top Strip */}
         <div className={styles.topStrip}>
-          <Link href="/contact" className={styles.helpLink}>
+          <a href={waHref} target="_blank" rel="noreferrer" className={styles.helpLink}>
             <span className={styles.avatarDot} aria-hidden="true">
-              CD
+              <FaWhatsapp size={19} />
             </span>
             <span>
-              <strong className={styles.helpTeal}>Questions?</strong> Click here
-              to speak with a studio architect →
+              <strong className={styles.helpTeal}>{t.questionsPrefix}</strong>{" "}
+              {t.questionsBody}
             </span>
-          </Link>
+          </a>
           <BackToTop className={styles.backToTop} />
         </div>
 
-        {/* Middle Architectural Directory Split (Streamlined — Services live in Navbar) */}
+        {/* Middle Architectural Directory Split */}
         <div className={styles.middle}>
           <div className={styles.brandCol}>
             <div>
-              <Link href="/" className={styles.brand} aria-label="CoreDigital home">
-                <span className={styles.mark} aria-hidden="true" />
+              <Link
+                href={locale === "en" ? "/en" : "/"}
+                className={styles.brand}
+                aria-label="CoreDigital home"
+              >
+                <BrandMark size={30} idPrefix="cd-footer" />
                 <span>
                   core<span className={styles.brandAccent}>digital</span>
                 </span>
               </Link>
-              <p className={styles.brandText}>
-                A founder-led software engineering studio building full-stack web
-                applications, enterprise automation tools, and high-performance
-                headless platforms.
-              </p>
-              <a href={`mailto:${site.email}`} className={styles.email}>
-                {site.email}
-              </a>
+              <p className={styles.brandText}>{t.tagline}</p>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.35rem" }}>
+                <a href={`mailto:${site.email}`} className={styles.email}>
+                  {site.email}
+                </a>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ fontSize: "0.875rem", color: "#e2e8f0", fontWeight: 500 }}
+                >
+                  WhatsApp: {site.whatsappDisplay}
+                </a>
+              </div>
             </div>
 
             <div className={styles.brandFoot}>
-              <span>
-                Est. {site.founded} — {site.location}
-              </span>
+              <span>{t.basedNote}</span>
             </div>
           </div>
 
@@ -61,6 +74,44 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/insights" className={styles.link}>
+                    {locale === "id" ? "Panduan / Insights" : "Guides & Insights"}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className={styles.col}>
+              <h4 className={styles.colTitle}>
+                {locale === "id" ? "Layanan Utama" : "Key Solutions"}
+              </h4>
+              <ul className={styles.list}>
+                <li>
+                  <Link href="/jasa-pembuatan-website-jakarta" className={styles.link}>
+                    {locale === "id" ? "Website Custom Jakarta" : "Custom Web Jakarta"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/jasa-pembuatan-aplikasi-web" className={styles.link}>
+                    {locale === "id" ? "Aplikasi Web & Dashboard" : "Web Apps & Dashboards"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/jasa-otomasi-ai-bisnis" className={styles.link}>
+                    {locale === "id" ? "Otomasi AI & OCR Invoice" : "AI OCR & Automation"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className={styles.link}>
+                    {locale === "id" ? "Kebijakan Privasi" : "Privacy Policy"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className={styles.link}>
+                    {locale === "id" ? "Ketentuan Layanan" : "Terms of Service"}
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -79,6 +130,16 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <Link href="/" className={styles.link}>
+                    Bahasa Indonesia (ID)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/en" className={styles.link}>
+                    English (EN)
+                  </Link>
+                </li>
               </ul>
               <p className={styles.location}>{site.location}</p>
             </div>
@@ -89,12 +150,12 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span className={styles.systemStatus}>
             <i aria-hidden="true" />
-            ALL SYSTEMS OPERATIONAL
+            {locale === "id" ? site.availabilityId.toUpperCase() : site.availability.toUpperCase()}
           </span>
           <span className={styles.copy}>
             © {year} CoreDigital. All rights reserved.
           </span>
-          <span className={styles.copy}>Built with intent in Jakarta.</span>
+          <span className={styles.copy}>Jakarta, Indonesia.</span>
         </div>
       </div>
     </footer>

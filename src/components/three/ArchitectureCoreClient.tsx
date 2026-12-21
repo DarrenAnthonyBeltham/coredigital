@@ -1,30 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import type { CoreMode } from "./ArchitectureCore3D";
+import ArchitectureStaticGraphic from "./ArchitectureStaticGraphic";
 
 const ArchitectureCore3D = dynamic(() => import("./ArchitectureCore3D"), {
   ssr: false,
-  loading: () => (
-    <div
-      style={{
-        width: "100%",
-        minHeight: "430px",
-        borderRadius: "24px",
-        background: "rgba(24, 15, 68, 0.55)",
-        border: "1px solid #4d38ad",
-        display: "grid",
-        placeItems: "center",
-        fontFamily: "var(--font-mono)",
-        fontSize: "0.72rem",
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#bcabfb",
-      }}
-    >
-      Loading 3D Core…
-    </div>
-  ),
+  loading: () => <ArchitectureStaticGraphic variant="light" />,
+});
+
+const ArchitectureCore3DDark = dynamic(() => import("./ArchitectureCore3D"), {
+  ssr: false,
+  loading: () => <ArchitectureStaticGraphic variant="dark" />,
 });
 
 export default function ArchitectureCoreClient({
@@ -34,5 +22,23 @@ export default function ArchitectureCoreClient({
   variant?: "light" | "dark";
   initialMode?: CoreMode;
 }) {
-  return <ArchitectureCore3D variant={variant} initialMode={initialMode} />;
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  if (!isDesktop) {
+    return <ArchitectureStaticGraphic variant={variant} />;
+  }
+
+  return variant === "dark" ? (
+    <ArchitectureCore3DDark variant="dark" initialMode={initialMode} />
+  ) : (
+    <ArchitectureCore3D variant="light" initialMode={initialMode} />
+  );
 }

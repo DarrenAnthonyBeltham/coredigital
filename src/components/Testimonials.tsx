@@ -15,8 +15,8 @@ export default function Testimonials() {
         titleSecondary="long-term trust."
         aside={
           <p>
-            Founded in 2026 with a direct, hands-on engineering model — clear
-            architecture, measurable web performance, and zero fluff.
+            A direct, senior-led engineering model — clear architecture, proven
+            web performance benchmarks, and zero fluff.
           </p>
         }
       />

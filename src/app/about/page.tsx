@@ -1,13 +1,14 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Stats from "@/components/Stats";
-import TechStack from "@/components/TechStack";
+import WhyChooseUs from "@/components/WhyChooseUs";
 import Contact from "@/components/Contact";
 import Reveal from "@/components/ui/Reveal";
 import HatchedDivider from "@/components/ui/HatchedDivider";
 import StadiumHeader from "@/components/ui/StadiumHeader";
 import DotMatrixCanvas from "@/components/ui/DotMatrixCanvas";
-import ArchitectureCoreClient from "@/components/three/ArchitectureCoreClient";
+import StoryDivider from "@/components/ui/StoryDivider";
+import StudioSnapshotCard from "@/components/about/StudioSnapshotCard";
 import styles from "./about.module.css";
 
 export const metadata = {
@@ -17,10 +18,10 @@ export const metadata = {
 };
 
 const meta = [
-  { label: "Founded", value: "2026" },
-  { label: "Structure", value: "Founder-led engineering studio" },
-  { label: "Focus", value: "Full-Stack · Automation · SEO" },
-  { label: "Markets", value: "SEA & remote worldwide" },
+  { label: "Location", value: "Jakarta, Indonesia & SEA" },
+  { label: "Structure", value: "Senior-led engineering studio" },
+  { label: "Focus", value: "Web Platforms · AI Automation · SEO" },
+  { label: "Ownership", value: "100% client Git & cloud" },
 ];
 
 const principles = [
@@ -60,15 +61,15 @@ export default function AboutPage() {
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
                 <Reveal eager>
-                  <span className="eyebrow eyebrow-dark">The studio — est. 2026</span>
+                  <span className="eyebrow eyebrow-dark">Software engineering studio · Jakarta &amp; SEA</span>
                   <h1 className={styles.title}>
                     We take the problems that <em>don&apos;t fit a template.</em>
                   </h1>
                   <p className={styles.lead}>
-                    CoreDigital is a founder-led software engineering studio
-                    established in 2026. We build full-stack web applications,
-                    enterprise automation systems, and Core Web Vitals–tuned
-                    headless platforms built to hold up in production.
+                    CoreDigital is a senior-led software engineering studio based
+                    in Jakarta. We build custom web applications, AI automation
+                    systems, and high-performance Next.js platforms built to hold
+                    up in production.
                   </p>
                 </Reveal>
 
@@ -85,13 +86,14 @@ export default function AboutPage() {
               </div>
 
               <Reveal eager delay={0.14} className={styles.heroVisual}>
-                <ArchitectureCoreClient variant="dark" initialMode="core" />
+                <StudioSnapshotCard />
               </Reveal>
             </div>
           </div>
         </section>
 
-        <Stats />
+        <Stats locale="en" />
+        <StoryDivider variant="horizon-light" from="#070e26" to="#ffffff" glow="cyan" flip />
 
         {/* Manifesto Section */}
         <section className={styles.manifestoSection}>
@@ -138,6 +140,7 @@ export default function AboutPage() {
         </section>
 
         {/* Dark Royal-Indigo Principles Architectural Grid */}
+        <StoryDivider variant="horizon-dark" from="#f8faff" to="#0b1536" glow="violet" />
         <section className={styles.principlesSection}>
           <HatchedDivider dark />
           <StadiumHeader
@@ -174,8 +177,11 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <TechStack />
-        <Contact />
+        <StoryDivider variant="horizon-light" from="#0b1536" to="#f8faff" glow="indigo" flip />
+        <WhyChooseUs locale="en" />
+        <StoryDivider variant="beam-fade" from="#f3f6ff" glow="violet" />
+        <Contact locale="en" />
+        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

@@ -1,11 +1,12 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
+import StoryDivider from "@/components/ui/StoryDivider";
 
 export const metadata = {
-  title: "Contact",
+  title: "Kontak & Konsultasi Proyek",
   description:
-    "Tell CoreDigital about the constraint you're stuck against. We'll reply within one business day with an honest read on fit and scope.",
+    "Diskusikan kebutuhan website custom, otomasi AI OCR, atau redesign konversi dengan engineer senior CoreDigital di Jakarta.",
 };
 
 export default function ContactPage() {
@@ -14,6 +15,7 @@ export default function ContactPage() {
       <Navigation />
       <main>
         <Contact standalone />
+        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

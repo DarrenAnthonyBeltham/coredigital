@@ -2,50 +2,49 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .filter {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
+  gap: 0.5rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid #d5ddf5;
   background: #ffffff;
-  font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--muted);
-  transition:
-    background var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+  color: var(--text-soft);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
 }
 
 .filter:hover {
-  border-color: var(--lavender);
-  color: var(--indigo-dark);
-  background: var(--lavender-tint);
+  border-color: #a5b4fc;
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 .active,
 .active:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: linear-gradient(135deg, #3547e8 0%, #5b4df5 100%);
+  border-color: transparent;
   color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(53, 71, 232, 0.42);
 }
 
 .count {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  opacity: 0.78;
+  font-size: 0.66rem;
+  opacity: 0.8;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .full {

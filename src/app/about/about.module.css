@@ -102,10 +102,10 @@
 }
 
 .heroVisual {
-  padding: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   display: flex;
-  align-items: stretch;
-  min-height: 480px;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Manifesto */
@@ -169,9 +169,8 @@
 
 /* Dark Principles Architectural Grid */
 .principlesSection {
-  background: var(--indigo-dark);
+  background: #0b1536;
   color: #ffffff;
-  border-bottom: 1px solid var(--border-dark);
 }
 
 .darkRail {

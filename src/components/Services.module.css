@@ -1,247 +1,362 @@
 .section {
-  background: var(--indigo-dark);
+  position: relative;
+  background: #09112e;
   color: #ffffff;
-  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: clamp(3rem, 5vw, 4.75rem);
+  overflow: hidden;
+}
+
+/* Volumetric diagonal nebula spotlight — smoothly feathered before top/bottom curves */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 58% at 14% 42%, rgba(124, 58, 237, 0.34) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 58% at 88% 58%, rgba(14, 165, 233, 0.28) 0%, transparent 66%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  pointer-events: none;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  inset: -12% -10%;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(99, 102, 241, 0.14) 44%,
+    rgba(56, 189, 248, 0.11) 54%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  pointer-events: none;
+  animation: servicesNebulaSweep 16s ease-in-out infinite alternate;
+}
+
+.section > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes servicesNebulaSweep {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(4%, 2%, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::after {
+    animation: none;
+  }
+}
+
+/* Lift center pillar subtly for strong editorial hierarchy */
+@media (min-width: 960px) {
+  .pillarCell:nth-child(2) {
+    transform: translateY(-10px);
+  }
+}
+
+.noIntro {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
 }
 
 .rail {
   max-width: var(--container);
   margin-inline: auto;
-  border-inline: 1px solid var(--border-dark);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
-.rowOne {
+.pillarsGrid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  border-bottom: 1px solid var(--border-dark);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-.rowTwo {
-  display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.cellWide,
-.cellQuarter {
-  border-right: 1px solid var(--border-dark);
+.pillarCell {
   min-width: 0;
 }
 
-.rowOne > :last-child,
-.rowTwo > :last-child {
-  border-right: 0;
-}
-
-.card {
+.pillarCard {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.35rem;
   height: 100%;
-  min-height: 365px;
-  padding: 1.65rem;
-  gap: 1.5rem;
-  transition: background var(--dur-fast) var(--ease);
+  padding: 1.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
-.card:hover {
-  background: rgba(117, 101, 245, 0.14);
+.pillarCard:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(125, 211, 252, 0.42);
+  transform: translateY(-2px);
 }
 
-.visualArea {
+.pillarTop {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 165px;
-}
-
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
+  justify-content: space-between;
   gap: 0.65rem;
 }
 
 .num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--periwinkle);
+  font-weight: 600;
+  color: var(--cyan-bright);
 }
 
 .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  border: 1px solid rgba(152, 134, 247, 0.35);
-  background: rgba(57, 40, 136, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: rgba(53, 71, 232, 0.24);
   color: var(--cyan-bright);
-  font-size: 0.95rem;
 }
 
-.arrow {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(152, 134, 247, 0.35);
-  color: var(--periwinkle);
-  font-size: 0.9rem;
-  transition:
-    background var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
+.pillarBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.card:hover .arrow,
-.fullCard:hover .arrow {
-  background: var(--accent-electric);
-  border-color: var(--accent-electric);
-  color: #ffffff;
-  transform: translate(2px, -2px);
-}
-
-.title {
+.pillarTitle {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 0.92;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.24;
   color: #ffffff;
 }
 
 .desc {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  line-height: 1.48;
-  color: rgba(248, 245, 254, 0.74);
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: rgba(226, 232, 240, 0.8);
 }
 
-/* Circular Speed Dial Micro-visual */
-.dialWrap {
-  position: relative;
-  width: 142px;
-  height: 142px;
-  display: grid;
-  place-items: center;
+.pillarOutcome {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  background: rgba(7, 14, 38, 0.42);
 }
 
-.dialOuter {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px dashed rgba(133, 216, 248, 0.52);
-  animation: dialRotate 14s linear infinite;
-}
-
-.dialInner {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: 1px solid rgba(152, 134, 247, 0.45);
-  background: radial-gradient(circle, rgba(117, 101, 245, 0.38) 0%, rgba(43, 29, 111, 0.7) 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 32px rgba(109, 194, 225, 0.22);
-}
-
-.dialValue {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 0.95;
+.pillarOutcome strong {
   color: var(--cyan-bright);
 }
 
-.dialSub {
+.pillarDeliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.deliverLabel {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  color: rgba(248, 245, 254, 0.72);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--periwinkle);
 }
 
-@keyframes dialRotate {
-  to {
-    transform: rotate(360deg);
-  }
+.deliverList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
 }
 
-/* Row 3 Full-width Card */
-.rowFull {
-  width: 100%;
+.deliverList li {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: rgba(241, 245, 249, 0.9);
+  padding-left: 1.15rem;
+  position: relative;
 }
 
-.fullCard {
+.deliverList li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--cyan-bright);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.pillarFoot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0.85rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-dark);
+}
+
+.pillarCta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cyan-bright);
+}
+
+/* Specialized Capabilities Directory */
+.specializedWrap {
+  border-radius: 14px;
+  border: 1px solid var(--border-dark);
+  background: rgba(7, 14, 38, 0.36);
+  overflow: hidden;
+}
+
+.specializedHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 1.75rem 1.85rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.specializedLabel {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.specializedAuditLink {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cyan-bright);
+}
+
+.specializedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.specLinkCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem 1.25rem;
+  border-right: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
   transition: background var(--dur-fast) var(--ease);
 }
 
-.fullCard:hover {
-  background: rgba(117, 101, 245, 0.14);
+.specLinkCard:hover {
+  background: rgba(53, 71, 232, 0.22);
 }
 
-.fullLeft {
+.specLinkCard:nth-child(4n) {
+  border-right: 0;
+}
+
+.specCardTitle {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.specCardMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cyan-bright);
+}
+
+/* Compact Sectors Strip */
+.sectorsStrip {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.04);
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  max-width: 34rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.fullTags {
+.sectorsLabel {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.sectorsList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
-.fullTags li {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(152, 134, 247, 0.32);
-  background: rgba(57, 40, 136, 0.55);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #f8f5fe;
+.sectorPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(79, 99, 255, 0.14);
+  border: 1px solid rgba(165, 180, 252, 0.24);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.sectorPill svg {
+  color: #7dd3fc;
 }
 
 @media (max-width: 960px) {
-  .rowOne,
-  .rowTwo {
+  .pillarsGrid {
     grid-template-columns: 1fr;
   }
 
-  .cellWide,
-  .cellQuarter {
+  .specializedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .specLinkCard:nth-child(2n) {
     border-right: 0;
-    border-bottom: 1px solid var(--border-dark);
+  }
+}
+
+@media (max-width: 560px) {
+  .specializedGrid {
+    grid-template-columns: 1fr;
   }
 
-  .rowOne > :last-child,
-  .rowTwo > :last-child {
-    border-bottom: 0;
-  }
-
-  .card {
-    min-height: auto;
-  }
-
-  .fullCard {
-    flex-direction: column;
-    align-items: flex-start;
+  .specLinkCard {
+    border-right: 0;
   }
 }

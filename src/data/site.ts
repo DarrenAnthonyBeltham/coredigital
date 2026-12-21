@@ -1,14 +1,19 @@
 export const site = {
   name: "CoreDigital",
-  tagline: "Software engineering studio",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://coredigital.com",
+  tagline: "Software engineering studio · Jakarta & SEA",
   email: "hello@coredigital.com",
-  location: "Jakarta — remote worldwide",
-  founded: "2026",
+  location: "Jakarta, Indonesia — serving SEA & remote",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285389970663",
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+62 853-8997-0663",
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/coredigital/15min",
+  availability: "Accepting Q1 2027 projects",
+  availabilityId: "Menerima proyek Q1 2027",
   nav: [
-    { label: "Work", href: "/works" },
     { label: "Services", href: "/services" },
-    { label: "Studio", href: "/about" },
-    { label: "Growth", href: "/growth" },
+    { label: "Work", href: "/works" },
+    { label: "Process", href: "/#process" },
+    { label: "Pricing", href: "/#pricing" },
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/darrenanthonybeltham" },
@@ -17,13 +22,20 @@ export const site = {
   ],
   footer: {
     company: [
+      { label: "Services", href: "/services" },
       { label: "Selected work", href: "/works" },
-      { label: "All services", href: "/services" },
-      { label: "Studio", href: "/about" },
-      { label: "Digital Engine", href: "/growth" },
+      { label: "How we work", href: "/#process" },
+      { label: "Engagement models", href: "/#pricing" },
+      { label: "About the studio", href: "/about" },
+      { label: "SEO & conversion audits", href: "/growth" },
       { label: "Contact", href: "/contact" },
     ],
   },
 };
+
+export function getWhatsAppHref(message = "Hi CoreDigital, I'd like to discuss a web platform or automation project.") {
+  const digits = site.whatsappNumber.replace(/[^\d]/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
 
 export type NavItem = (typeof site.nav)[number];

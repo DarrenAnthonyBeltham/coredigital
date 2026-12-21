@@ -8,7 +8,7 @@ const CODE_SNIPPET = `POST /v1/platform/deploy
 {
   "stack": "Next.js + Go + Laravel",
   "locales": ["id", "sg", "my", "ph", "th"],
-  "lcp_target": "< 1.0s",
+  "production_lcp": "< 1.2s",
   "ownership": "100% client"
 }`;
 

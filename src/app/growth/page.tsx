@@ -6,82 +6,87 @@ import {
   FaCogs,
   FaChartBar,
   FaDatabase,
+  FaWhatsapp,
 } from "react-icons/fa";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Marquee from "@/components/ui/Marquee";
+import BrandMark from "@/components/ui/BrandMark";
 import AuditCTA from "@/components/AuditCTA";
-import { site } from "@/data/site";
+import { getWhatsAppHref, site } from "@/data/site";
 import styles from "./growth.module.css";
 
-export const metadata = {
-  title: "Digital Engine",
-  description:
-    "Turn traffic into revenue. High-conversion landing pages, technical SEO, and automated lead generation engineered by CoreDigital.",
-};
-
 const capabilities = [
-  "Technical SEO",
-  "Next.js funnels",
-  "Lead automation",
-  "A/B testing",
-  "CRM integration",
-  "Core Web Vitals",
+  "SEO Teknis",
+  "Funnel Next.js",
+  "Otomasi Prospek",
+  "Audit Core Web Vitals",
+  "Integrasi CRM & WA",
+  "Tracking GA4 & GTM",
 ];
 
 const services = [
   {
     icon: <FaCrosshairs />,
-    title: "High-conversion funnels",
-    text: "Lightning-fast, psychologically designed landing pages, heavily A/B tested to turn visitors into qualified leads.",
+    title: "Landing page berkonversi tinggi",
+    text: "Halaman kampanye super cepat dengan hierarki pesan tajam, dirancang agar pengunjung langsung menghubungi WhatsApp atau mengisi formulir.",
     span: "wide",
   },
   {
     icon: <FaSearchDollar />,
-    title: "Technical SEO",
-    text: "We engineer architecture, audit Core Web Vitals, and build programmatic structures that hold their rankings.",
+    title: "SEO teknis & arsitektur",
+    text: "Perbaikan struktur URL, metadata, heading, schema JSON-LD, dan Core Web Vitals agar website mudah diindeks dan bersaing di Google Indonesia.",
     span: "accent",
   },
   {
     icon: <FaCogs />,
-    title: "Lead automation",
-    text: "Python and n8n workflows that route leads, trigger sequences, and notify sales in real time.",
+    title: "Otomasi routing prospek",
+    text: "Setiap prospek dari form atau landing page otomatis terformat ke WhatsApp, email, atau webhook CRM tanpa input ulang manual.",
     span: "third",
   },
   {
     icon: <FaChartBar />,
-    title: "Data & tracking",
-    text: "Server-side tracking and Meta API integrations that give you an honest read on ROI.",
+    title: "Tracking GA4 & GTM rapi",
+    text: "Ukur klik WhatsApp, booking call, dan pengiriman formulir agar anggaran iklan dan SEO Anda bertumpu pada data nyata.",
     span: "third",
   },
   {
     icon: <FaDatabase />,
-    title: "CRM integration",
-    text: "Clean connections between your funnels and Salesforce, HubSpot, or a custom backend.",
+    title: "Integrasi CRM & API",
+    text: "Hubungkan funnel web Anda dengan spreadsheet, HubSpot, sistem internal, atau pipeline penjualan Anda secara aman.",
     span: "third",
   },
 ];
 
 const advantage = [
-  "Sub-second load speeds on Next.js",
-  "Custom data pipelines and server-side tracking",
-  "Direct CRM and API integrations",
+  "Kecepatan <1.2s LCP & skor 95+ Lighthouse di Next.js",
+  "Event tracking GA4/GTM rapi untuk setiap klik WhatsApp & form",
+  "Integrasi langsung ke alur kerja sales & 100% milik perusahaan Anda",
 ];
 
 export default function GrowthHome() {
+  const waHref = getWhatsAppHref(
+    "Halo CoreDigital, saya ingin diskusi audit SEO teknis & optimasi konversi website kami."
+  );
+
   return (
     <main className={styles.page}>
       <header className={styles.nav}>
         <Container className={styles.navInner}>
           <Link href="/growth" className={styles.brand}>
-            <FaBolt className={styles.brandIcon} />
-            <span>Digital Engine</span>
+            <BrandMark size={26} idPrefix="cd-growth-nav" />
+            <span>SEO &amp; Conversion</span>
           </Link>
-          <Link href="/" className={styles.byline}>
-            By CoreDigital <span aria-hidden="true">↗</span>
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
+            <Link href="/contact" className={styles.byline}>
+              Kontak
+            </Link>
+            <Link href="/" className={styles.byline}>
+              Oleh CoreDigital <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </Container>
       </header>
 
@@ -96,31 +101,37 @@ export default function GrowthHome() {
         <Container>
           <div className={styles.heroGrid}>
             <div>
-              <p className="eyebrow">Data-driven growth</p>
+              <p className="eyebrow">SEO &amp; Optimasi Konversi</p>
               <h1 className={styles.heroTitle}>
-                Traffic is good.
+                Trafik itu penting.
                 <br />
-                <em>Revenue</em> is better.
+                <em>Prospek nyata</em> lebih utama.
               </h1>
             </div>
             <div className={styles.heroSide}>
               <p className={styles.heroLead}>
-                We combine elite software engineering with technical SEO and
-                lead automation to build digital engines that scale on their
-                own.
+                Kami menggabungkan engineering web modern, SEO teknis, dan
+                pelacakan konversi rapi agar website Anda bukan sekadar brosur
+                online — melainkan mesin prospek bisnis.
               </p>
-              <AuditCTA variant="button" />
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+                <AuditCTA variant="button" />
+                <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                  <FaWhatsapp size={16} aria-hidden="true" />
+                  Chat WhatsApp
+                </a>
+              </div>
               <dl className={styles.heroStats}>
                 <div>
-                  <dt>Avg. lift</dt>
-                  <dd>+38%</dd>
+                  <dt>Standar LCP</dt>
+                  <dd>&lt;1.2s</dd>
                 </div>
                 <div>
-                  <dt>Load time</dt>
-                  <dd>&lt;1s</dd>
+                  <dt>Lighthouse</dt>
+                  <dd>95+</dd>
                 </div>
                 <div>
-                  <dt>Tracked</dt>
+                  <dt>Tracking</dt>
                   <dd>100%</dd>
                 </div>
               </dl>
@@ -142,13 +153,13 @@ export default function GrowthHome() {
 
       <Section id="services" className={styles.section}>
         <SectionHeading
-          eyebrow="Capabilities"
+          eyebrow="Kapabilitas"
           title={
             <>
-              Engineered <em>dominance.</em>
+              Pertumbuhan yang <em>terukur.</em>
             </>
           }
-          lead="The architecture of growth. No bloated templates — just speed, precise tracking, and conversion design that respects the visitor."
+          lead="Tanpa template berat dan plugin berlebihan — fokus pada kecepatan, struktur SEO bersih, dan alur konversi yang memudahkan calon klien."
         />
 
         <div className={styles.bento}>
@@ -176,11 +187,11 @@ export default function GrowthHome() {
         <Container>
           <div className={styles.advantageGrid}>
             <Reveal>
-              <span className="eyebrow">The unfair advantage</span>
+              <span className="eyebrow">Keunggulan Teknis</span>
               <h2 className={styles.advTitle}>
-                Marketers guess.
+                Bukan sekadar teori.
                 <br />
-                We <em>execute.</em>
+                Kami <em>eksekusi.</em>
               </h2>
               <ul className={styles.advList}>
                 {advantage.map((item, i) => (
@@ -197,12 +208,12 @@ export default function GrowthHome() {
                 <div className={styles.advGlow} aria-hidden="true" />
                 <FaBolt className={styles.advBolt} />
                 <span className={styles.advPanelTitle}>
-                  Built on
+                  Dibangun oleh
                   <br />
                   CoreDigital
                 </span>
                 <span className={styles.advPanelFoot}>
-                  Scalability × Performance
+                  Kecepatan × Konversi × SEO
                 </span>
               </div>
             </Reveal>
@@ -213,9 +224,9 @@ export default function GrowthHome() {
       <section id="audit" className={styles.audit}>
         <Container>
           <Reveal>
-            <span className="eyebrow">Get audited</span>
+            <span className="eyebrow">Audit Gratis</span>
             <h2 className={styles.auditTitle}>
-              Dominate your <em>market.</em>
+              Cek performa <em>website Anda.</em>
             </h2>
             <div className={styles.auditForm}>
               <AuditCTA variant="inline-form" />
@@ -227,11 +238,11 @@ export default function GrowthHome() {
       <footer className={styles.footer}>
         <Container className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            <FaBolt className={styles.brandIcon} />
-            <span>Digital Engine</span>
+            <BrandMark size={24} idPrefix="cd-growth-footer" />
+            <span>SEO &amp; Conversion</span>
           </div>
           <p className={styles.footerCopy}>
-            © {new Date().getFullYear()} — powered by{" "}
+            © {new Date().getFullYear()} — bagian dari{" "}
             <Link href="/" className={styles.footerLink}>
               {site.name}
             </Link>

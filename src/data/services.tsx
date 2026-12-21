@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import {
   FaLayerGroup,
   FaRobot,
+  FaShoppingCart,
   FaGlobeAsia,
   FaChartLine,
   FaTachometerAlt,
@@ -11,52 +12,172 @@ import {
 
 export interface ServiceItem {
   id: string;
+  pillar?: boolean;
   icon: ReactNode;
   title: string;
+  titleEn: string;
   desc: string;
+  descEn: string;
+  outcome?: string;
+  outcomeEn?: string;
   longDesc: string;
   features: string[];
+  featuresEn: string[];
 }
 
-export const servicesData: ServiceItem[] = [
+export const corePillars: ServiceItem[] = [
+  {
+    id: "web-platforms",
+    pillar: true,
+    icon: <FaGlobeAsia size={22} />,
+    title: "Platform Web & SEO Performa Tinggi",
+    titleEn: "High-Performance Web Platforms",
+    desc: "Website korporasi Next.js, platform multi-bahasa ID/EN, dan headless CMS yang dirancang cepat di Google dan kuat menghasilkan prospek.",
+    descEn:
+      "SEO-ready marketing sites, multi-locale Next.js platforms, and headless CMS rebuilds engineered for speed and lead conversion.",
+    outcome:
+      "LCP produksi <1.2 detik, skor Lighthouse 95+, dan alur publikasi konten lebih cepat di pasar ID & EN.",
+    outcomeEn:
+      "Sub-1.2s production LCP, 95+ Lighthouse scores, and faster editorial publishing across ID / EN markets.",
+    longDesc:
+      "Website lambat yang penuh plugin diam-diam membakar anggaran iklan dan menurunkan peringkat organik. Kami merancang platform Next.js custom — termasuk website korporasi multi-pasar, headless CMS, dan SEO teknis ID/EN — agar tim marketing bergerak lebih cepat sementara Core Web Vitals tetap hijau di produksi.",
+    features: [
+      "Website B2B / storefront custom berbasis Next.js",
+      "Headless CMS & alur publikasi konten yang rapi",
+      "Arsitektur SEO multi-bahasa ID / EN & schema JSON-LD",
+      "Pelacakan GA4, GTM & event konversi WhatsApp",
+    ],
+    featuresEn: [
+      "Custom Next.js App Router storefront or B2B site",
+      "Headless CMS & structured editorial workflows",
+      "Multi-locale ID / EN SEO architecture & schema",
+      "GA4, GTM & conversion event instrumentation",
+    ],
+  },
+  {
+    id: "ai-automation",
+    pillar: true,
+    icon: <FaRobot size={22} />,
+    title: "Aplikasi Internal & Otomasi AI",
+    titleEn: "Custom Internal Tools & AI Automation",
+    desc: "Aplikasi web full-stack, portal procurement, ekstraksi dokumen AI OCR, approval berjenjang, dan integrasi pembayaran otomatis.",
+    descEn:
+      "Full-stack web apps, procurement portals, AI OCR document extraction, multi-tier approvals, and payment gateway workflows.",
+    outcome:
+      "Pangkas input spreadsheet berulang, percepat approval lintas divisi, dan otomatisasi pencairan vendor.",
+    outcomeEn:
+      "Eliminate repetitive spreadsheet entry, compress multi-tier approvals, and automate disbursements & internal ops.",
+    longDesc:
+      "Spreadsheet manual dan persetujuan lewat grup chat menghambat operasional saat volume transaksi meningkat. Kami membangun aplikasi web internal yang handal — mulai dari pemindaian invoice AI OCR, antrean approval berbasis peran, hingga integrasi pencairan dana payment gateway dan API internal.",
+    features: [
+      "Ekstraksi dokumen & invoice otomatis berbasis AI OCR",
+      "Alur approval berjenjang & log audit lengkap",
+      "Integrasi payment gateway & API pencairan dana",
+      "Portal internal berbasis hak akses peran (RBAC)",
+    ],
+    featuresEn: [
+      "AI-powered OCR & document parsing workflows",
+      "Multi-tier approval queues & audit trails",
+      "Payment gateway & Xendit disbursement APIs",
+      "Role-based internal portals & clean REST APIs",
+    ],
+  },
+  {
+    id: "ecommerce-conversion",
+    pillar: true,
+    icon: <FaShoppingCart size={22} />,
+    title: "E-Commerce & Redesign Konversi",
+    titleEn: "E-Commerce & Conversion Redesign",
+    desc: "Marketplace dua sisi, katalog produk B2B/agen, dan redesign landing page yang berfokus pada peningkatan pesanan & prospek nyata.",
+    descEn:
+      "Two-sided marketplaces, high-ticket catalogs, and landing-page redesigns focused on measurable revenue and inquiry lift.",
+    outcome:
+      "Checkout mobile lebih ringkas, rasio prospek berkualitas lebih tinggi, dan atribusi kampanye yang jelas.",
+    outcomeEn:
+      "Faster mobile checkout paths, higher qualified inquiry rates, and clear attribution on every campaign dollar.",
+    longDesc:
+      "Ketika pengunjung langsung menutup halaman di ponsel atau bingung mencari produk, redesign tidak cukup hanya ganti tampilan. Kami membangun ulang katalog, alur checkout, dan landing page kampanye berdasarkan hambatan konversi nyata — dipadukan dengan kecepatan frontend dan SEO teknis.",
+    features: [
+      "Arsitektur marketplace & katalog produk cepat",
+      "Alur checkout & form prospek mobile-first",
+      "Optimasi Core Web Vitals (LCP, CLS, INP)",
+      "Tracking konversi & migrasi SEO yang aman",
+    ],
+    featuresEn: [
+      "Two-sided marketplace & catalog architecture",
+      "Mobile-first checkout & lead-capture flows",
+      "Core Web Vitals (LCP, CLS, INP) optimization",
+      "Conversion tracking & SEO migration safety",
+    ],
+  },
+];
+
+export const specializedServices: ServiceItem[] = [
   {
     id: "full-stack-apps",
     icon: <FaLayerGroup size={22} />,
-    title: "Full-stack web apps",
-    desc: "Data-intensive SaaS workspaces and e-commerce marketplaces built with React, Next.js, Vue.js, Go, and Laravel.",
+    title: "Aplikasi web full-stack",
+    titleEn: "Full-stack web apps",
+    desc: "Workspace SaaS dan marketplace intensif data dengan arsitektur frontend & backend modern yang rapi.",
+    descEn:
+      "Data-intensive SaaS workspaces and marketplaces built with modern frontend and backend architecture.",
     longDesc:
-      "We architect and ship complete web applications from database schema to responsive UI — pairing React, Next.js, or Vue.js frontends with structured Go or Laravel APIs. Built for real workflows like multi-user marketplaces, Kanban collaboration tools, and role-based platforms that stay clean as features grow.",
+      "Kami merancang dan mengirim aplikasi web lengkap dari skema database hingga antarmuka responsif — ideal untuk marketplace multi-pengguna, sistem kolaborasi tim, maupun platform berbasis peran yang mudah dikembangkan.",
     features: [
-      "React, Next.js & Vue.js frontends",
-      "Go (Golang) & Laravel RESTful APIs",
-      "MySQL & MongoDB data modeling",
+      "Antarmuka web responsif & cepat",
+      "RESTful API terstruktur & terdokumentasi",
+      "Pemodelan database relasional & dokumen",
+      "Autentikasi & kontrol akses berbasis peran",
+    ],
+    featuresEn: [
+      "Responsive, high-speed web frontends",
+      "Structured & documented RESTful APIs",
+      "Relational & document data modeling",
       "Authentication & role-based access control",
     ],
   },
   {
     id: "process-automation",
     icon: <FaRobot size={22} />,
-    title: "Enterprise automation & OCR",
-    desc: "Internal operations tools, procurement flows, AI invoice scanning, multi-tier approvals, and payment integrations.",
+    title: "Otomasi bisnis & AI OCR",
+    titleEn: "Enterprise automation & OCR",
+    desc: "Sistem operasional internal, alur procurement, pemindaian invoice AI, approval berjenjang, dan integrasi pembayaran.",
+    descEn:
+      "Internal operations tools, procurement flows, AI invoice scanning, multi-tier approvals, and payment integrations.",
     longDesc:
-      "Manual spreadsheets and email approvals break down fast under real transaction volume. We build custom internal tools — like end-to-end procurement platforms with Mindee AI OCR invoice extraction, multi-tier approval chains, and automated payment disbursements via Xendit.",
+      "Input manual dan approval lewat email rawan selisih saat volume meningkat. Kami membangun sistem otomasi internal lengkap dengan ekstraksi dokumen AI OCR, rantai persetujuan berjenjang, dan integrasi pencairan dana otomatis.",
     features: [
+      "Ekstraksi dokumen & invoice berbasis AI OCR",
+      "Alur approval & jejak audit otomatis",
+      "Integrasi payment gateway & API pencairan",
+      "Portal operasional & ERP ringan",
+    ],
+    featuresEn: [
       "AI-powered OCR & document extraction",
       "Multi-tier approval & audit workflows",
-      "Payment gateway & disbursement APIs (Xendit)",
+      "Payment gateway & disbursement APIs",
       "ERP & internal operations portals",
     ],
   },
   {
     id: "headless-cms",
     icon: <FaGlobeAsia size={22} />,
-    title: "Headless CMS & revamps",
-    desc: "Decoupled Next.js + Headless WordPress architectures with custom PHP APIs and multi-market localization.",
+    title: "Headless CMS & revamp",
+    titleEn: "Headless CMS & revamps",
+    desc: "Migrasi website lama ke arsitektur modern yang super cepat namun tetap mudah diedit oleh tim marketing.",
+    descEn:
+      "Decoupled Next.js + Headless CMS architectures with custom APIs and multi-market localization.",
     longDesc:
-      "When legacy sites slow down marketing and SEO teams, we rebuild the frontend on Next.js App Router while keeping editorial publishing effortless through Headless WordPress and custom PHP REST endpoints — engineered cleanly for multi-locale international markets.",
+      "Saat website lama memperlambat tim marketing dan SEO, kami membangun ulang frontend agar super cepat sementara tim konten tetap mengelola artikel dengan nyaman — siap untuk pasar lokal maupun regional.",
     features: [
-      "Next.js App Router + Headless WordPress",
-      "Custom PHP REST API endpoints",
+      "Frontend modern terpisah dari CMS",
+      "Integrasi endpoint API custom",
+      "Dukungan multi-bahasa lintas negara",
+      "Alur kerja editorial ramah tim SEO",
+    ],
+    featuresEn: [
+      "Decoupled high-speed frontend + CMS",
+      "Custom REST API endpoints",
       "Multi-locale i18n across regional markets",
       "Editorial & SEO team workflow tooling",
     ],
@@ -64,14 +185,23 @@ export const servicesData: ServiceItem[] = [
   {
     id: "dashboards-ui",
     icon: <FaChartLine size={22} />,
-    title: "Interactive dashboards & UI",
-    desc: "Responsive analytics consoles, live charts, Kanban boards, and semantic component systems built in TypeScript.",
+    title: "Dashboard interaktif & UI",
+    titleEn: "Interactive dashboards & UI",
+    desc: "Konsol analitik real-time, grafik performa, papan kerja tim, dan sistem komponen yang konsisten.",
+    descEn:
+      "Responsive analytics consoles, live charts, Kanban boards, and semantic component systems.",
     longDesc:
-      "Complex data deserves clear interfaces. We engineer interactive dashboards, real-time tracking views, custom watchlists, and drag-and-drop workspaces in React, TypeScript, and Tailwind CSS — prioritizing visual hierarchy, responsiveness, and maintainable UI primitives.",
+      "Data bisnis kompleks butuh tampilan yang jernih. Kami merancang dashboard interaktif, pelaporan real-time, dan sistem UI reusable agar keputusan operasional lebih cepat dan akurat.",
     features: [
+      "Visualisasi data & grafik interaktif",
+      "Workspace kolaboratif & filter cepat",
+      "Sistem desain responsif di desktop & mobile",
+      "Komponen UI modular yang mudah dirawat",
+    ],
+    featuresEn: [
       "Live data visualization & chart views",
-      "Dynamic Kanban & collaborative workspaces",
-      "Responsive TypeScript & Tailwind systems",
+      "Collaborative workspaces & fast filtering",
+      "Responsive desktop & mobile design system",
       "Reusable component & token architecture",
     ],
   },
@@ -79,24 +209,42 @@ export const servicesData: ServiceItem[] = [
     id: "performance-seo",
     icon: <FaTachometerAlt size={22} />,
     title: "Core Web Vitals & SEO",
-    desc: "LCP and CLS optimization, modern SSR/ISR rendering, asset compression, and GTM attribution tracking.",
+    titleEn: "Core Web Vitals & SEO",
+    desc: "Optimasi kecepatan LCP & CLS, rendering SSR/ISR modern, kompresi aset, dan tracking atribusi GA4/GTM.",
+    descEn:
+      "LCP and CLS optimization, modern SSR/ISR rendering, asset compression, and GTM attribution tracking.",
     longDesc:
-      "Speed directly moves search visibility and conversion. We audit high-traffic pages, fix layout shifts and slow LCP bottlenecks, implement aggressive asset compression and rendering strategies, and wire clean Google Tag Manager attribution so growth decisions rest on real data.",
+      "Kecepatan berpengaruh langsung pada peringkat Google dan rasio konversi. Kami mengaudit halaman utama, memangkas beban skrip & gambar, dan memasang tracking konversi rapi agar keputusan marketing berbasis data.",
     features: [
+      "Optimasi Core Web Vitals (LCP, CLS, INP)",
+      "Strategi SSR, ISR & kompresi aset modern",
+      "SEO teknis, sitemap & metadata terstruktur",
+      "Instrumentasi GA4, GTM & event WhatsApp",
+    ],
+    featuresEn: [
       "Core Web Vitals (LCP, CLS, INP) tuning",
       "SSR, ISR & modern asset compression",
       "Technical SEO & structured metadata",
-      "GTM & marketing attribution tracking",
+      "GA4, GTM & marketing attribution tracking",
     ],
   },
   {
     id: "landing-pages",
     icon: <FaBolt size={22} />,
-    title: "High-conversion pages",
-    desc: "Performance-focused landing pages engineered for fast load times, clear hierarchy, and measurable lead capture.",
+    title: "Landing page konversi",
+    titleEn: "High-conversion pages",
+    desc: "Halaman kampanye berfokus performa tinggi, hierarki pesan tajam, dan penangkapan prospek terukur.",
+    descEn:
+      "Performance-focused landing pages engineered for fast load times, clear hierarchy, and measurable lead capture.",
     longDesc:
-      "Every campaign page has one job: load fast, explain the offer clearly, and convert the right visitor. We redesign and engineer focused landing pages on Next.js with semantic markup, crisp mobile layouts, and full event tracking wired in from day one.",
+      "Setiap halaman iklan punya satu tugas: terbuka cepat, menjelaskan nilai bisnis dengan jernih, dan mendorong pengunjung menghubungi tim Anda. Kami membangun landing page responsif lengkap dengan tracking event sejak hari pertama.",
     features: [
+      "Redesign halaman kampanye fokus konversi",
+      "Pengiriman halaman statis & edge super cepat",
+      "Pelacakan klik WhatsApp & pengiriman form",
+      "Tampilan rapi & cepat di layar smartphone",
+    ],
+    featuresEn: [
       "Conversion-focused page redesigns",
       "Sub-second static & edge delivery",
       "Event tracking & analytics instrumentation",
@@ -106,15 +254,26 @@ export const servicesData: ServiceItem[] = [
   {
     id: "backend-apis",
     icon: <FaServer size={22} />,
-    title: "Backend & API systems",
-    desc: "Clean RESTful APIs in Go and Laravel/PHP backed by MySQL or MongoDB — built for clarity and longevity.",
+    title: "Sistem backend & API",
+    titleEn: "Backend & API systems",
+    desc: "RESTful API yang bersih, aman, dan mudah dikembangkan untuk menghubungkan web, aplikasi mobile, dan pihak ketiga.",
+    descEn:
+      "Clean, scalable RESTful APIs built for clarity, integrations, and long-term maintainability.",
     longDesc:
-      "Reliable products start with clear backend contracts. We design and build modular REST APIs in Go and Laravel/PHP, structure relational MySQL or document MongoDB schemas, and cleanly separate business logic from presentation layers so your team can iterate without regressions.",
+      "Produk digital yang stabil berawal dari kontrak API yang rapi. Kami merancang layanan backend modular, mengoptimalkan kueri database, dan mengintegrasikan layanan pembayaran maupun AI dengan aman.",
     features: [
-      "Go (Golang) & Laravel REST APIs",
-      "MySQL & MongoDB query optimization",
+      "Desain & pengembangan REST API modular",
+      "Optimasi performa kueri database",
+      "Integrasi payment gateway, WA & API AI",
+      "Alur deployment Git & CI/CD rapi",
+    ],
+    featuresEn: [
+      "Modular REST API architecture",
+      "Database query & schema optimization",
       "Third-party payment & AI API integration",
       "Clean Git & CI/CD deployment workflows",
     ],
   },
 ];
+
+export const servicesData: ServiceItem[] = [...corePillars, ...specializedServices];
