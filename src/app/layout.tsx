@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Darker_Grotesque, DM_Sans, Roboto_Mono } from "next/font/google";
 import MotionRoot from "@/components/MotionRoot";
 import Analytics from "@/components/analytics/Analytics";
+import CookieConsent from "@/components/analytics/CookieConsent";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
+import { LocaleProvider } from "@/components/LocaleProvider";
 import { GlobalStudioSchema } from "@/components/JsonLd";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -28,41 +30,36 @@ const robotoMono = Roboto_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "CoreDigital — Jasa Pembuatan Website Custom & Software House Jakarta",
+    default: "CoreDigital — Custom Web Development & AI Automation Studio · Jakarta",
     template: "%s — CoreDigital",
   },
   description:
-    "CoreDigital adalah software house dan jasa pembuatan aplikasi web custom di Jakarta. Bangun platform Next.js cepat, otomasi AI OCR, dan redesign konversi tinggi dengan 100% kepemilikan source code.",
+    "CoreDigital is a software engineering studio in Jakarta building high-performance Next.js platforms, AI automation workflows, and conversion-focused websites — with 100% client code ownership.",
   keywords: [
-    "jasa pembuatan website custom Jakarta",
-    "software house Jakarta",
-    "jasa pembuatan aplikasi web",
-    "jasa otomasi AI bisnis Indonesia",
-    "Next.js developer Jakarta",
+    "custom web development Jakarta",
+    "software engineering studio Jakarta",
+    "custom web app development",
+    "AI automation services Indonesia",
+    "Next.js development agency",
+    "SEO web development Southeast Asia",
   ],
   alternates: {
     canonical: site.url,
-    languages: {
-      id: site.url,
-      en: `${site.url}/en`,
-      "x-default": site.url,
-    },
   },
   openGraph: {
-    title: "CoreDigital — Jasa Pembuatan Website Custom & Software House Jakarta",
+    title: "CoreDigital — Custom Web Apps & Automation Studio · Jakarta & SEA",
     description:
-      "Aplikasi web custom, alur kerja AI, dan platform web berkecepatan tinggi tanpa birokrasi agensi. Menerima proyek Q1 2027.",
+      "Production web platforms, AI workflows, and conversion-focused builds — without agency bloat. Accepting Q1 2027 projects.",
     url: site.url,
     siteName: site.name,
     type: "website",
-    locale: "id_ID",
-    alternateLocale: ["en_US"],
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CoreDigital — Software House & Studio Engineering Jakarta",
+    title: "CoreDigital — Software Engineering Studio · Jakarta & SEA",
     description:
-      "Aplikasi web custom dan otomasi untuk menskalakan operasional bisnis. Menerima proyek Q1 2027.",
+      "Custom web apps and automation built to scale operations. Accepting Q1 2027 projects.",
   },
 };
 
@@ -79,18 +76,33 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="id"
+      lang="en"
       className={`${darkerGrotesque.variable} ${dmSans.variable} ${robotoMono.variable}`}
     >
       <body>
-        <GlobalStudioSchema />
-        <Analytics />
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <MotionRoot />
-        {children}
-        <FloatingWhatsApp />
+        <a
+          href="#main-content"
+          className="sr-only"
+          style={{
+            position: "fixed",
+            top: "0.75rem",
+            left: "0.75rem",
+            zIndex: 200,
+          }}
+        >
+          Skip to main content
+        </a>
+        <LocaleProvider>
+          <GlobalStudioSchema />
+          <Analytics />
+          <noscript>
+            <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          </noscript>
+          <MotionRoot />
+          {children}
+          <FloatingWhatsApp />
+          <CookieConsent />
+        </LocaleProvider>
       </body>
     </html>
   );

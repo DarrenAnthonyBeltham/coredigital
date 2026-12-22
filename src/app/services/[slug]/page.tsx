@@ -15,7 +15,7 @@ import {
 import { servicesData } from "@/data/services";
 import { getServiceStory } from "@/data/serviceStories";
 import { getWhatsAppHref, site } from "@/data/site";
-import { JsonLd } from "@/components/JsonLd";
+import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import ServiceHero3DClient from "@/components/three/ServiceHero3DClient";
 import ServiceFeatureTour from "@/components/services/ServiceFeatureTour";
 import Container from "@/components/ui/Container";
@@ -26,18 +26,18 @@ import styles from "./service.module.css";
 
 const PERSONA_ICONS = [FaUserTie, FaCogs, FaBullhorn];
 
-const RELATED_ID_COPY: Record<string, { title: string; desc: string }> = {
+const RELATED_COPY: Record<string, { title: string; desc: string }> = {
   "web-platforms": {
-    title: "Platform Web & SEO Multi-Bahasa",
-    desc: "Website korporasi super cepat dengan struktur SEO ID/EN, CMS praktis, dan pelacakan prospek WhatsApp & GA4.",
+    title: "Multi-Market Web Platforms & SEO",
+    desc: "High-speed corporate sites with clean SEO architecture, practical CMS workflows, and WhatsApp & GA4 lead tracking.",
   },
   "ai-automation": {
-    title: "Otomasi Internal & AI OCR",
-    desc: "Portal procurement, ekstraksi invoice otomatis berbasis AI OCR, approval berjenjang, dan pencairan vendor terintegrasi.",
+    title: "Internal Automation & AI OCR",
+    desc: "Procurement portals, AI OCR invoice extraction, multi-tier approvals, and integrated vendor payouts.",
   },
   "ecommerce-conversion": {
-    title: "E-Commerce & Redesign Konversi",
-    desc: "Katalog cepat SEO-ready, portal B2B/agen, dan checkout mobile-first yang dirancang meningkatkan pesanan nyata.",
+    title: "E-Commerce & Conversion Redesign",
+    desc: "Fast SEO-ready catalogs, B2B and reseller portals, and mobile-first checkout built to lift real orders.",
   },
 };
 
@@ -49,7 +49,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = servicesData.find((s) => s.id === slug);
 
-  if (!service) return { title: "Layanan Tidak Ditemukan" };
+  if (!service) return { title: "Service Not Found" };
 
   return {
     title: service.title,
@@ -85,13 +85,13 @@ export default async function ServiceDetail({
         <main className={styles.notFound}>
           <Container>
             <span className="eyebrow">Error 404</span>
-            <h1 className={styles.title}>Layanan tidak ditemukan.</h1>
+            <h1 className={styles.title}>Service not found.</h1>
             <p className={styles.lead} style={{ marginTop: "1rem" }}>
-              Halaman layanan yang Anda cari belum tersedia. Lihat daftar
-              lengkap solusi kami di bawah ini.
+              The service page you are looking for isn&apos;t available yet.
+              Explore our full list of solutions below.
             </p>
             <div style={{ marginTop: "2rem" }}>
-              <Button href="/services">Lihat semua layanan</Button>
+              <Button href="/services">View all services</Button>
             </div>
           </Container>
         </main>
@@ -113,7 +113,7 @@ export default async function ServiceDetail({
         : "web";
 
   const waHref = getWhatsAppHref(
-    `Halo CoreDigital, saya ingin diskusi solusi ${service.title}.`
+    `Hi CoreDigital, I'd like to discuss the ${service.title} solution.`
   );
 
   const schema = {
@@ -130,18 +130,38 @@ export default async function ServiceDetail({
     },
   };
 
+  const relatedWorkHref =
+    visualKind === "automation"
+      ? "/works/boxq-procurement"
+      : visualKind === "commerce"
+        ? "/works/grailify-marketplace"
+        : "/works/planify-workspace";
+  const relatedWorkLabel =
+    visualKind === "automation"
+      ? "See BoxQ procurement automation in production →"
+      : visualKind === "commerce"
+        ? "See Grailify marketplace in production →"
+        : "See Planify web workspace in production →";
+
   return (
     <>
       <JsonLd data={schema} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.id}` },
+        ]}
+      />
       <Navigation />
-      <main>
+      <main id="main-content">
         {/* 1. STORY HERO + BESPOKE THREE.JS VISUAL */}
         <section className={styles.hero}>
           <div className={styles.gridBg} aria-hidden="true" />
           <Container>
             <Reveal eager>
               <Link href="/services" className={styles.back}>
-                <span aria-hidden="true">←</span> Semua Layanan
+                <span aria-hidden="true">←</span> All services
               </Link>
               <div className={styles.heroGrid}>
                 <div>
@@ -151,12 +171,12 @@ export default async function ServiceDetail({
 
                   {service.outcome && (
                     <div className={styles.outcomeBanner}>
-                      <strong>Dampak bisnis utama:</strong> {service.outcome}
+                      <strong>Primary business outcome:</strong> {service.outcome}
                     </div>
                   )}
 
                   <div className={styles.actions}>
-                    <Button href="/contact">Konsultasi Gratis →</Button>
+                    <Button href="/contact">Book a free consultation →</Button>
                     <a
                       href={waHref}
                       target="_blank"
@@ -164,14 +184,14 @@ export default async function ServiceDetail({
                       className="btn btn-ghost"
                     >
                       <FaWhatsapp size={16} aria-hidden="true" />
-                      Chat via WhatsApp
+                      Chat on WhatsApp
                     </a>
                   </div>
 
                   <ul className={styles.trustChecks}>
                     <li>
                       <FaCheckCircle size={12} aria-hidden="true" />
-                      100% kepemilikan kode
+                      100% code ownership
                     </li>
                     <li>
                       <FaCheckCircle size={12} aria-hidden="true" />
@@ -179,7 +199,7 @@ export default async function ServiceDetail({
                     </li>
                     <li>
                       <FaCheckCircle size={12} aria-hidden="true" />
-                      Penawaran privat
+                      Private quote
                     </li>
                   </ul>
                 </div>
@@ -195,7 +215,7 @@ export default async function ServiceDetail({
         <section className={styles.painSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">01 · Tantangan Bisnis</span>
+              <span className="eyebrow">01 · The Business Challenge</span>
               <h2 className={styles.sectionTitle}>{story.painTitle}</h2>
               <p className={styles.sectionSub}>{story.painSubtitle}</p>
             </div>
@@ -222,7 +242,7 @@ export default async function ServiceDetail({
         <section className={styles.compareSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow eyebrow-dark">02 · Transformasi</span>
+              <span className="eyebrow eyebrow-dark">02 · Transformation</span>
               <h2 className={styles.sectionTitleLight}>{story.compareTitle}</h2>
             </div>
 
@@ -230,17 +250,17 @@ export default async function ServiceDetail({
               {/* Left Card: Cara Lama */}
               <Reveal className={styles.beforeCard}>
                 <div className={styles.stageCardHead}>
-                  <span className={styles.beforePill}>Cara Lama · Manual</span>
-                  <span className={styles.stageSub}>Rawan Human Error</span>
+                  <span className={styles.beforePill}>The old way · Manual</span>
+                  <span className={styles.stageSub}>Error-prone by design</span>
                 </div>
                 <div className={styles.flowStripBad} aria-hidden="true">
                   <span>PDF / Chat</span>
                   <i>→</i>
-                  <span>Ketik Excel</span>
+                  <span>Type into Excel</span>
                   <i>→</i>
-                  <span>Kejar TTD</span>
+                  <span>Chase sign-offs</span>
                   <i>→</i>
-                  <span>Telat</span>
+                  <span>Delayed</span>
                 </div>
                 <ul className={styles.stageList}>
                   {story.compareRows.map((row) => (
@@ -263,15 +283,15 @@ export default async function ServiceDetail({
               {/* Right Card: Solusi CoreDigital */}
               <Reveal delay={0.1} className={styles.afterCard}>
                 <div className={styles.stageCardHead}>
-                  <span className={styles.afterPill}>Dengan CoreDigital</span>
-                  <span className={styles.stageSubLight}>Otomatis &amp; Auditable</span>
+                  <span className={styles.afterPill}>With CoreDigital</span>
+                  <span className={styles.stageSubLight}>Automated &amp; auditable</span>
                 </div>
                 <div className={styles.flowStripGood} aria-hidden="true">
                   <span>Input / Scan</span>
                   <i>→</i>
-                  <span>Otomatis</span>
+                  <span>Automated</span>
                   <i>→</i>
-                  <span>Terverifikasi</span>
+                  <span>Verified</span>
                   <i>→</i>
                   <span>Live ✓</span>
                 </div>
@@ -296,11 +316,11 @@ export default async function ServiceDetail({
         <section className={styles.featuresSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">03 · Fitur &amp; Manfaat</span>
+              <span className="eyebrow">03 · Features &amp; Benefits</span>
               <h2 className={styles.sectionTitle}>{story.featuresTitle}</h2>
               <p className={styles.sectionSub}>
-                Klik setiap modul di bawah untuk melihat simulasi cara kerjanya
-                secara langsung di alur operasional bisnis Anda.
+                Click any module below to preview how it works inside your
+                day-to-day operational flow.
               </p>
             </div>
 
@@ -317,7 +337,7 @@ export default async function ServiceDetail({
         <section className={styles.personaSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">04 · Skenario Penggunaan</span>
+              <span className="eyebrow">04 · Use Cases</span>
               <h2 className={styles.sectionTitle}>{story.personasTitle}</h2>
             </div>
 
@@ -343,12 +363,12 @@ export default async function ServiceDetail({
           <section className={styles.relatedSection}>
             <Container>
               <div className={styles.centerHead}>
-                <span className="eyebrow">Solusi Terkait</span>
-                <h2 className={styles.sectionTitle}>Lengkapi ekosistem digital Anda</h2>
+                <span className="eyebrow">Related solutions</span>
+                <h2 className={styles.sectionTitle}>Complete your digital stack</h2>
               </div>
               <div className={styles.relatedGrid}>
                 {related.map((r, i) => {
-                  const loc = RELATED_ID_COPY[r.id];
+                  const loc = RELATED_COPY[r.id];
                   return (
                     <Reveal key={r.id} delay={i * 0.06}>
                       <Link href={`/services/${r.id}`} className={styles.relatedCard}>
@@ -358,25 +378,30 @@ export default async function ServiceDetail({
                           <p className={styles.relatedDesc}>{loc?.desc ?? r.desc}</p>
                         </div>
                         <span className={styles.relatedArrow}>
-                          Pelajari solusi <FaArrowRight size={11} aria-hidden="true" />
+                          Explore solution <FaArrowRight size={11} aria-hidden="true" />
                         </span>
                       </Link>
                     </Reveal>
                   );
                 })}
               </div>
+              <div style={{ textAlign: "center", marginTop: "2rem" }}>
+                <Link href={relatedWorkHref} className="btn-link">
+                  {relatedWorkLabel}
+                </Link>
+              </div>
             </Container>
           </section>
         )}
 
         {/* 7. EXECUTIVE CTA BANNER */}
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#0a1238" glow="indigo" />
+        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="indigo" />
         <section className={styles.cta}>
           <Container>
             <Reveal className={styles.ctaInner}>
               <div className={styles.ctaCopy}>
                 <span className="eyebrow eyebrow-dark">
-                  Menerima Proyek Q1 2027 · Penawaran Privat
+                  Accepting Q1 2027 projects · Private quote
                 </span>
                 <h2 className={styles.ctaTitle}>{story.ctaHeadline}</h2>
                 <p className={styles.ctaSub}>{story.ctaSub}</p>
@@ -389,7 +414,7 @@ export default async function ServiceDetail({
                   className="btn btn-inverted"
                 >
                   <FaWhatsapp size={17} aria-hidden="true" />
-                  Chat via WhatsApp
+                  Chat on WhatsApp
                 </a>
                 <a
                   href={site.bookingUrl}
@@ -398,7 +423,7 @@ export default async function ServiceDetail({
                   className="btn btn-dark-ghost"
                 >
                   <FaCalendarAlt size={14} aria-hidden="true" />
-                  Call 15 Menit
+                  15-min call
                 </a>
               </div>
             </Reveal>

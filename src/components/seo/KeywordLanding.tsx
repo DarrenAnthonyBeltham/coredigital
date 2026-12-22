@@ -72,7 +72,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
       <JsonLd data={faqSchema} />
       <BreadcrumbSchema
         items={[
-          { name: "Beranda", path: "/" },
+          { name: "Home", path: "/" },
           { name: config.breadcrumbLabel, path: config.path },
         ]}
       />
@@ -97,28 +97,28 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                     className="btn btn-inverted"
                   >
                     <FaWhatsapp size={17} aria-hidden="true" />
-                    Konsultasi via WhatsApp
+                    Consult on WhatsApp
                   </a>
                   <Button href="/contact" variant="dark-ghost">
-                    Minta Penawaran Privat →
+                    Request a private quote →
                   </Button>
                 </div>
 
                 <ul className={styles.badges}>
                   <li>
                     <FaShieldAlt size={12} aria-hidden="true" />
-                    100% Kepemilikan Kode
+                    100% Code Ownership
                   </li>
                   <li>
                     <FaCheckCircle size={12} aria-hidden="true" />
-                    Siap NDA &amp; Garansi Pasca-Rilis
+                    NDA-ready &amp; post-launch warranty
                   </li>
                 </ul>
               </Reveal>
 
               <Reveal eager delay={0.1} className={styles.metricsCard}>
                 <div className={styles.metricsHead}>
-                  <span>STANDAR PRODUKSI COREDIGITAL</span>
+                  <span>COREDIGITAL PRODUCTION STANDARD</span>
                   <span className={styles.liveDot}>
                     <i aria-hidden="true" /> Q1 2027
                   </span>
@@ -144,7 +144,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
         <section className={styles.lightSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">Tantangan Umum</span>
+              <span className="eyebrow">Common challenges</span>
               <h2 className={styles.h2}>{config.painTitle}</h2>
             </div>
             <div className={styles.cardGrid}>
@@ -162,7 +162,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
         <section className={styles.softSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">Apa yang Anda Dapatkan</span>
+              <span className="eyebrow">What you get</span>
               <h2 className={styles.h2}>{config.deliverablesTitle}</h2>
             </div>
             <div className={styles.delivGrid}>
@@ -181,12 +181,12 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
           </Container>
         </section>
 
-        <StoryDivider variant="beam-fade" from="#f5f8ff" glow="indigo" />
+        <StoryDivider variant="beam-fade" from="#ffffff" glow="cyan" />
         <section className={styles.lightSection}>
           <Container>
             <div className={styles.centerHead}>
-              <span className="eyebrow">Pertanyaan Umum</span>
-              <h2 className={styles.h2}>Jawaban singkat sebelum memulai</h2>
+              <span className="eyebrow">FAQ</span>
+              <h2 className={styles.h2}>Quick answers before we start</h2>
             </div>
             <div className={styles.faqList}>
               {config.faqs.map((f) => (
@@ -199,15 +199,15 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#100931" glow="violet" />
+        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="violet" />
         <section className={styles.ctaBand}>
           <Container>
             <div className={styles.ctaInner}>
               <div>
                 <span className="eyebrow eyebrow-dark">
-                  Menerima Proyek Q1 2027 · Penawaran Privat
+                  Accepting Q1 2027 projects · Private quote
                 </span>
-                <h2>Diskusikan kebutuhan Anda langsung bersama engineer senior.</h2>
+                <h2>Discuss your requirements directly with a senior engineer.</h2>
               </div>
               <div className={styles.ctaBtns}>
                 <a
@@ -217,7 +217,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                   className="btn btn-inverted"
                 >
                   <FaWhatsapp size={17} aria-hidden="true" />
-                  Chat WhatsApp
+                  Chat on WhatsApp
                 </a>
                 <a
                   href={site.bookingUrl}
@@ -226,7 +226,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                   className="btn btn-dark-ghost"
                 >
                   <FaCalendarAlt size={14} aria-hidden="true" />
-                  Call 15 Menit
+                  15-min call
                 </a>
               </div>
             </div>

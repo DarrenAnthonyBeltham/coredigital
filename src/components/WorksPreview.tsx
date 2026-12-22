@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FaWhatsapp, FaRobot, FaShoppingCart, FaGlobeAsia, FaCheckCircle } from "react-icons/fa";
 import { solutions } from "@/data/solutions";
 import { getWhatsAppHref } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import { FeatureMockupVisual } from "./services/ServiceStoryVisuals";
 import StadiumHeader from "./ui/StadiumHeader";
-import HatchedDivider from "./ui/HatchedDivider";
 import Button from "./ui/Button";
 import styles from "./WorksPreview.module.css";
 
@@ -18,9 +18,63 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const TAB_ICONS = [FaRobot, FaShoppingCart, FaGlobeAsia];
 const MOCK_KINDS = ["automation", "commerce", "web"] as const;
 
-export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
-  const isId = locale === "id";
-  const t = copy[locale].work;
+const SOLUTIONS_ID = [
+  {
+    category: "Otomasi B2B & Keuangan",
+    tabTitle: "Otomasi & AI OCR",
+    title: "Procurement Otomatis, AI OCR & Approval Berjenjang",
+    summary:
+      "Platform internal custom untuk bisnis yang ingin mengganti spreadsheet manual dengan pembacaan invoice AI, alur persetujuan rapi, dan visibilitas anggaran real-time.",
+    problem:
+      "Input invoice manual berulang, persetujuan tersebar di grup chat dan email, serta pencairan vendor lambat yang rawan salah hitung.",
+    outcome:
+      "Siklus keuangan lebih cepat, jejak persetujuan siap audit untuk manajemen, dan tim operasional bebas dari entri data manual.",
+    features: [
+      "Ekstraksi Invoice & PO AI OCR",
+      "Approval Berjenjang (Multi-tier)",
+      "Sinkronisasi Payment Gateway",
+      "Hak Akses per Peran (RBAC)",
+    ],
+  },
+  {
+    category: "E-Commerce & Marketplace",
+    tabTitle: "E-Commerce & Katalog",
+    title: "E-Commerce Cepat, Katalog B2B & Checkout Mobile-First",
+    summary:
+      "Toko online custom, portal pemesanan distributor, dan marketplace dua sisi yang dirancang cepat di Google dan nyaman untuk pembeli mobile.",
+    problem:
+      "Katalog mobile lambat, filter produk kaku, dan alur checkout rumit yang diam-diam menurunkan jumlah pesanan.",
+    outcome:
+      "Pencarian produk lebih responsif, jangkauan SEO organik lebih luas di halaman katalog, dan konversi pesanan mobile meningkat.",
+    features: [
+      "Filter Katalog Instan",
+      "Integrasi Checkout & Pembayaran",
+      "Schema SEO Halaman Produk",
+      "Notifikasi Order via WhatsApp",
+    ],
+  },
+  {
+    category: "Website Korporat & SEO",
+    tabTitle: "Web Bisnis & Dashboard",
+    title: "Website Korporat Berkecepatan Tinggi & Dashboard KPI Live",
+    summary:
+      "Website bisnis yang dioptimalkan untuk SEO teknis guna menarik prospek berkualitas, dipadukan dengan dashboard untuk memantau KPI tim dan penjualan.",
+    problem:
+      "Website lama lambat dan menyulitkan tim marketing, sementara data prospek dan KPI terjebak di berbagai file spreadsheet.",
+    outcome:
+      "Visibilitas Google lebih kuat, pelacakan prospek GA4 & WhatsApp terukur, serta pantauan operasional terpusat.",
+    features: [
+      "SEO Teknis & JSON-LD Schema",
+      "CMS Mudah untuk Tim Marketing",
+      "Dashboard KPI & Kanban Live",
+      "100% Kepemilikan Source Code",
+    ],
+  },
+];
+
+export default function WorksPreview() {
+  const { locale, isId } = useLocale();
+  const t = getCopy(locale).work;
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -36,29 +90,36 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const active = solutions[activeIdx];
-  const features = isId ? active.featuresId : active.featuresEn;
+  const base = solutions[activeIdx];
+  const idCopy = SOLUTIONS_ID[activeIdx];
+  const category = isId ? idCopy.category : base.category;
+  const title = isId ? idCopy.title : base.title;
+  const summary = isId ? idCopy.summary : base.summary;
+  const problem = isId ? idCopy.problem : base.problem;
+  const outcome = isId ? idCopy.outcome : base.outcome;
+  const features = isId ? idCopy.features : base.features;
+  const tabTitle = isId ? idCopy.tabTitle : base.tabTitle;
   const mockKind = MOCK_KINDS[activeIdx] ?? "web";
+
   const waHref = getWhatsAppHref(
     isId
-      ? `Halo CoreDigital, saya tertarik dengan solusi ${active.tabTitleId}.`
-      : `Hi CoreDigital, I'd like to discuss a ${active.tabTitleEn} solution.`
+      ? `Halo CoreDigital, saya ingin diskusi solusi ${tabTitle} untuk bisnis kami.`
+      : `Hi CoreDigital, I'd like to discuss a ${tabTitle} solution for our business.`
   );
 
   return (
     <section id="work" className={styles.section}>
-      <HatchedDivider />
       <StadiumHeader
-        eyebrow={isId ? "Jenis Solusi & Sistem" : "Solution Blueprints"}
-        index="01 / 06"
-        titlePrimary={isId ? "Sistem yang kami bangun" : "Systems we build"}
-        titleSecondary={isId ? "untuk mendorong bisnis." : "to scale your business."}
+        eyebrow={isId ? "Cetak Biru Solusi" : "Solution Blueprints"}
+        index="01 / 05"
+        titlePrimary={isId ? "Jenis sistem yang kami bangun" : "Systems we build"}
+        titleSecondary={isId ? "untuk skala operasional Anda." : "to scale operations."}
         aside={
           <div className={styles.headerAside}>
             <p>
               {isId
-                ? "Setiap solusi dirancang custom, SEO-ready, dan disesuaikan dengan alur operasional perusahaan Anda — bukan template kaku."
-                : "Every solution is custom-engineered, SEO-ready, and mapped to your real operations — never rigid templates."}
+                ? "Setiap sistem dirancang khusus mengikuti alur kerja nyata Anda — siap SEO, cepat di mobile, dan tanpa template kaku."
+                : "Every system is custom-engineered around your real workflow — SEO-ready, fast on mobile, and never rigid templates."}
             </p>
             <Button href="/services" variant="ghost" className={styles.allBtn}>
               {isId ? "Lihat semua layanan →" : "Explore all services →"}
@@ -72,11 +133,12 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        {/* Polished Icon Tab Bar */}
-        <div className={styles.tabs} role="tablist" aria-label={isId ? "Jenis solusi" : "Solution types"}>
+        <div className={styles.tabs} role="tablist" aria-label="Solution blueprints">
           {solutions.map((item, i) => {
             const isActive = i === activeIdx;
             const TabIcon = TAB_ICONS[i % TAB_ICONS.length];
+            const itemCat = isId ? SOLUTIONS_ID[i].category : item.category;
+            const itemTitle = isId ? SOLUTIONS_ID[i].tabTitle : item.tabTitle;
             return (
               <button
                 key={item.id}
@@ -95,11 +157,9 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
                   </span>
                   <div className={styles.tabText}>
                     <span className={styles.tabSector}>
-                      0{i + 1} · {isId ? item.categoryId : item.categoryEn}
+                      0{i + 1} · {itemCat}
                     </span>
-                    <span className={styles.tabName}>
-                      {isId ? item.tabTitleId : item.tabTitleEn}
-                    </span>
+                    <span className={styles.tabName}>{itemTitle}</span>
                   </div>
                 </div>
                 {isActive && (
@@ -120,18 +180,16 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
           })}
         </div>
 
-        {/* Silky Smooth Animated Solution Showcase */}
         <div className={styles.showcaseShell}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={`${active.id}-${locale}`}
+              key={base.id}
               className={styles.showcase}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.34, ease: EASE }}
+              transition={{ duration: 0.3, ease: EASE }}
             >
-              {/* Left: Bespoke Product UI Mockup Preview */}
               <div className={styles.visualSide}>
                 <div className={styles.mockupHolder}>
                   <FeatureMockupVisual kind={mockKind} index={0} />
@@ -146,32 +204,25 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
                 </ul>
               </div>
 
-              {/* Right: Copy & Business Outcome */}
               <div className={styles.copySide}>
-                <span className="eyebrow">
-                  {isId ? active.categoryId : active.categoryEn}
-                </span>
-                <h3 className={styles.projectTitle}>
-                  {isId ? active.titleId : active.titleEn}
-                </h3>
-                <p className={styles.projectSummary}>
-                  {isId ? active.summaryId : active.summaryEn}
-                </p>
+                <span className="eyebrow">{category}</span>
+                <h3 className={styles.projectTitle}>{title}</h3>
+                <p className={styles.projectSummary}>{summary}</p>
 
                 <div className={styles.detailGrid}>
                   <div className={styles.detailBox}>
                     <span className={styles.detailLabel}>{t.constraintLabel}</span>
-                    <p>{isId ? active.problemId : active.problemEn}</p>
+                    <p>{problem}</p>
                   </div>
                   <div className={styles.detailBox}>
                     <span className={styles.detailLabel}>{t.outcomeLabel}</span>
-                    <p>{isId ? active.outcomeId : active.outcomeEn}</p>
+                    <p>{outcome}</p>
                   </div>
                 </div>
 
                 <div className={styles.copyActions}>
-                  <Button href={active.href} variant="primary">
-                    {isId ? "Lihat detail solusi →" : "Explore solution →"}
+                  <Button href={base.href} variant="primary">
+                    {isId ? "Pelajari solusi →" : "Explore solution →"}
                   </Button>
                   <a
                     href={waHref}
@@ -180,7 +231,7 @@ export default function WorksPreview({ locale = "id" }: { locale?: Locale }) {
                     className="btn btn-ghost"
                   >
                     <FaWhatsapp size={16} aria-hidden="true" />
-                    {isId ? "Konsultasi WhatsApp" : "Ask on WhatsApp"}
+                    {isId ? "Tanya via WhatsApp" : "Ask on WhatsApp"}
                   </a>
                 </div>
               </div>

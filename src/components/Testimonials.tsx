@@ -5,6 +5,8 @@ import Reveal from "./ui/Reveal";
 import styles from "./Testimonials.module.css";
 
 export default function Testimonials() {
+  if (testimonials.length === 0) return null;
+
   return (
     <section id="partners" className={styles.section}>
       <HatchedDivider />

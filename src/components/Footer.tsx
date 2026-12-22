@@ -1,15 +1,35 @@
+"use client";
+
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { getWhatsAppHref, site } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import BrandMark from "./ui/BrandMark";
 import BackToTop from "./ui/BackToTop";
 import styles from "./Footer.module.css";
 
-export default function Footer({ locale = "id" }: { locale?: Locale }) {
+const COMPANY_LINKS_ID = [
+  { label: "Layanan", href: "/services" },
+  { label: "Portofolio pilihan", href: "/works" },
+  { label: "Alur kerja kami", href: "/#process" },
+  { label: "Model kerja sama", href: "/#pricing" },
+  { label: "Tentang studio", href: "/about" },
+  { label: "Audit SEO & konversi", href: "/growth" },
+  { label: "Kontak", href: "/contact" },
+];
+
+export default function Footer() {
+  const { locale, isId, setLocale } = useLocale();
   const year = new Date().getFullYear();
-  const t = copy[locale].footer;
-  const waHref = getWhatsAppHref();
+  const t = getCopy(locale).footer;
+  const waHref = getWhatsAppHref(
+    isId
+      ? "Halo CoreDigital, saya ingin diskusi proyek website atau aplikasi web custom."
+      : "Hi CoreDigital, I'd like to discuss a web platform or automation project."
+  );
+
+  const companyLinks = isId ? COMPANY_LINKS_ID : site.footer.company;
 
   return (
     <footer className={styles.footer}>
@@ -33,7 +53,7 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
           <div className={styles.brandCol}>
             <div>
               <Link
-                href={locale === "en" ? "/en" : "/"}
+                href="/"
                 className={styles.brand}
                 aria-label="CoreDigital home"
               >
@@ -67,7 +87,7 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
             <div className={styles.col}>
               <h4 className={styles.colTitle}>Studio</h4>
               <ul className={styles.list}>
-                {site.footer.company.map((item) => (
+                {companyLinks.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className={styles.link}>
                       {item.label}
@@ -76,7 +96,7 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
                 ))}
                 <li>
                   <Link href="/insights" className={styles.link}>
-                    {locale === "id" ? "Panduan / Insights" : "Guides & Insights"}
+                    {isId ? "Panduan & Insights" : "Guides & Insights"}
                   </Link>
                 </li>
               </ul>
@@ -84,39 +104,69 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
 
             <div className={styles.col}>
               <h4 className={styles.colTitle}>
-                {locale === "id" ? "Layanan Utama" : "Key Solutions"}
+                {isId ? "Solusi Utama" : "Key Solutions"}
               </h4>
               <ul className={styles.list}>
                 <li>
-                  <Link href="/jasa-pembuatan-website-jakarta" className={styles.link}>
-                    {locale === "id" ? "Website Custom Jakarta" : "Custom Web Jakarta"}
+                  <Link href="/web-development-jakarta" className={styles.link}>
+                    {isId ? "Website Custom Jakarta" : "Custom Web Jakarta"}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jasa-pembuatan-aplikasi-web" className={styles.link}>
-                    {locale === "id" ? "Aplikasi Web & Dashboard" : "Web Apps & Dashboards"}
+                  <Link href="/web-app-development" className={styles.link}>
+                    {isId ? "Aplikasi Web & Dashboard" : "Web Apps & Dashboards"}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jasa-otomasi-ai-bisnis" className={styles.link}>
-                    {locale === "id" ? "Otomasi AI & OCR Invoice" : "AI OCR & Automation"}
+                  <Link href="/ai-automation-services" className={styles.link}>
+                    {isId ? "Otomasi AI & OCR Invoice" : "AI OCR & Automation"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/web-development-singapore" className={styles.link}>
+                    {isId ? "Pengembangan Web Singapura" : "Web Dev Singapore & SEA"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/glossary" className={styles.link}>
+                    {isId ? "Glosarium Teknis" : "Glossary"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/resources" className={styles.link}>
+                    {isId ? "Pusat Sumber Daya" : "Resources Hub"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/security" className={styles.link}>
+                    {isId ? "Keamanan & Tata Kelola" : "Security & Governance"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dpa" className={styles.link}>
+                    {isId ? "Ringkasan DPA" : "Data Processing (DPA)"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/warranty" className={styles.link}>
+                    {isId ? "Garansi & Dukungan" : "Warranty & Support"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/privacy" className={styles.link}>
-                    {locale === "id" ? "Kebijakan Privasi" : "Privacy Policy"}
+                    {isId ? "Kebijakan Privasi" : "Privacy Policy"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/terms" className={styles.link}>
-                    {locale === "id" ? "Ketentuan Layanan" : "Terms of Service"}
+                    {isId ? "Ketentuan Layanan" : "Terms of Service"}
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div className={styles.col}>
-              <h4 className={styles.colTitle}>Connect</h4>
+              <h4 className={styles.colTitle}>{isId ? "Hubungi" : "Connect"}</h4>
               <ul className={styles.list}>
                 {site.socials.map((item) => (
                   <li key={item.label}>
@@ -131,14 +181,24 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
                   </li>
                 ))}
                 <li>
-                  <Link href="/" className={styles.link}>
-                    Bahasa Indonesia (ID)
-                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setLocale("en")}
+                    className={styles.link}
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}
+                  >
+                    English (EN)
+                  </button>
                 </li>
                 <li>
-                  <Link href="/en" className={styles.link}>
-                    English (EN)
-                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setLocale("id")}
+                    className={styles.link}
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}
+                  >
+                    Bahasa Indonesia (ID)
+                  </button>
                 </li>
               </ul>
               <p className={styles.location}>{site.location}</p>
@@ -150,7 +210,7 @@ export default function Footer({ locale = "id" }: { locale?: Locale }) {
         <div className={styles.bottom}>
           <span className={styles.systemStatus}>
             <i aria-hidden="true" />
-            {locale === "id" ? site.availabilityId.toUpperCase() : site.availability.toUpperCase()}
+            {isId ? "MENERIMA PROYEK Q1 2027" : site.availability.toUpperCase()}
           </span>
           <span className={styles.copy}>
             © {year} CoreDigital. All rights reserved.

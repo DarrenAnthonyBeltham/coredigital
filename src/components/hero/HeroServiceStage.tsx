@@ -13,20 +13,22 @@ import {
   FaWhatsapp,
   FaSearch,
 } from "react-icons/fa";
-import type { Locale } from "@/data/i18n";
+import { useLocale } from "../LocaleProvider";
 import styles from "./HeroServiceStage.module.css";
 
 interface StageSlide {
   id: string;
   slug: string;
+  tab: string;
   tabId: string;
-  tabEn: string;
+  tag: string;
   tagId: string;
-  tagEn: string;
+  title: string;
   titleId: string;
-  titleEn: string;
   metricLabel: string;
+  metricLabelId: string;
   metricValue: string;
+  metricValueId: string;
   icon: typeof FaGlobeAsia;
 }
 
@@ -34,46 +36,52 @@ const SLIDES: StageSlide[] = [
   {
     id: "web",
     slug: "web-platforms",
+    tab: "Web & SEO",
     tabId: "Web & SEO",
-    tabEn: "Web & SEO",
+    tag: "NEXT.JS WEB PLATFORM",
     tagId: "PLATFORM WEB NEXT.JS",
-    tagEn: "NEXT.JS WEB PLATFORM",
+    title: "Fast on Google, built to rank & convert",
     titleId: "Cepat di Google, siap konversi ID · EN",
-    titleEn: "Fast on Google, ready for ID · EN",
     metricLabel: "Lighthouse Perf",
+    metricLabelId: "Lighthouse Perf",
     metricValue: "98",
+    metricValueId: "98",
     icon: FaGlobeAsia,
   },
   {
     id: "ai",
     slug: "ai-automation",
+    tab: "AI Automation",
     tabId: "Otomasi AI",
-    tabEn: "AI Automation",
+    tag: "AI OCR & APPROVALS",
     tagId: "OCR INVOICE & APPROVAL",
-    tagEn: "AI OCR & APPROVALS",
+    title: "Scan invoices & approve without Excel",
     titleId: "Scan faktur & approval tanpa input manual",
-    titleEn: "Scan invoices & approve without Excel",
-    metricLabel: "Ekstraksi Data",
-    metricValue: "Otomatis",
+    metricLabel: "Extraction",
+    metricLabelId: "Ekstraksi Data",
+    metricValue: "Auto",
+    metricValueId: "Otomatis",
     icon: FaRobot,
   },
   {
     id: "ecom",
     slug: "ecommerce-conversion",
+    tab: "E-Commerce",
     tabId: "E-Commerce",
-    tabEn: "E-Commerce",
+    tag: "CATALOG & CHECKOUT",
     tagId: "KATALOG & KONVERSI",
-    tagEn: "CATALOG & CHECKOUT",
+    title: "Fast mobile checkout & WA orders",
     titleId: "Checkout mobile ringkas & order ke WA",
-    titleEn: "Fast mobile checkout & WA orders",
-    metricLabel: "LCP Mobile",
+    metricLabel: "Mobile LCP",
+    metricLabelId: "LCP Mobile",
     metricValue: "0.9s",
+    metricValueId: "0.9s",
     icon: FaShoppingCart,
   },
 ];
 
-export default function HeroServiceStage({ locale = "id" }: { locale?: Locale }) {
-  const isId = locale === "id";
+export default function HeroServiceStage() {
+  const { isId } = useLocale();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -99,7 +107,11 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
       <div className={styles.ambient} aria-hidden="true" />
 
       {/* Top Interactive Service Switcher */}
-      <div className={styles.tabs} role="tablist" aria-label={isId ? "Layanan utama" : "Core services"}>
+      <div
+        className={styles.tabs}
+        role="tablist"
+        aria-label={isId ? "Layanan utama" : "Core services"}
+      >
         {SLIDES.map((s, i) => {
           const Icon = s.icon;
           const isAct = i === active;
@@ -113,7 +125,7 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
               className={`${styles.tab} ${isAct ? styles.tabActive : ""}`.trim()}
             >
               <Icon size={12} aria-hidden="true" />
-              <span>{isId ? s.tabId : s.tabEn}</span>
+              <span>{isId ? s.tabId : s.tab}</span>
               {isAct && (
                 <motion.span
                   key={`${s.id}-${paused ? "p" : "r"}`}
@@ -142,15 +154,15 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
             <div className={styles.slideHead}>
               <div>
                 <span className={styles.slideTag}>
-                  {isId ? current.tagId : current.tagEn}
+                  {isId ? current.tagId : current.tag}
                 </span>
                 <h3 className={styles.slideTitle}>
-                  {isId ? current.titleId : current.titleEn}
+                  {isId ? current.titleId : current.title}
                 </h3>
               </div>
               <div className={styles.metricBadge}>
-                <strong>{current.metricValue}</strong>
-                <span>{current.metricLabel}</span>
+                <strong>{isId ? current.metricValueId : current.metricValue}</strong>
+                <span>{isId ? current.metricLabelId : current.metricLabel}</span>
               </div>
             </div>
 
@@ -159,7 +171,7 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
                 <div className={styles.serpCard}>
                   <div className={styles.serpUrl}>
                     <FaSearch size={10} aria-hidden="true" />
-                    <span>bisnisanda.co.id › layanan</span>
+                    <span>{isId ? "bisnisanda.co.id › layanan" : "yourcompany.com › solutions"}</span>
                     <em className={styles.rankChip}>#1 SEO</em>
                   </div>
                   <strong>
@@ -170,7 +182,7 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
                   <p>
                     {isId
                       ? "Halaman terbuka seketika di ponsel dengan struktur schema JSON-LD & multi-bahasa."
-                      : "Instant mobile rendering with clean JSON-LD schema & ID/EN localization."}
+                      : "Instant mobile rendering with clean JSON-LD schema & localized SEO."}
                   </p>
                 </div>
 
@@ -218,7 +230,9 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
                     </div>
                     <div>
                       <small>Status</small>
-                      <strong className={styles.greenText}>✓ Data Valid</strong>
+                      <strong className={styles.greenText}>
+                        {isId ? "✓ Data Valid" : "✓ Verified"}
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -277,7 +291,9 @@ export default function HeroServiceStage({ locale = "id" }: { locale?: Locale })
       {/* Action Footer */}
       <div className={styles.foot}>
         <span className={styles.footHint}>
-          {isId ? "01–03 · Klik tab untuk melihat kapabilitas" : "01–03 · Click tabs to inspect capabilities"}
+          {isId
+            ? "01–03 · Klik tab untuk melihat kapabilitas"
+            : "01–03 · Click tabs to inspect capabilities"}
         </span>
         <Link href={`/services/${current.slug}`} className={styles.footLink}>
           {isId ? "Pelajari layanan" : "Explore service"}

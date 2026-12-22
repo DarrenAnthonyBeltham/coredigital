@@ -21,29 +21,29 @@ export const pricingTiers: PricingTier[] = [
     name: "Sprint / Landing Platform",
     nameId: "Sprint / Landing Platform",
     tag: "Fixed Scope",
-    tagId: "Scope Tetap",
+    tagId: "Ruang Lingkup Tetap",
     idealFor:
       "B2B companies launching a high-converting web presence, campaign funnel, or Core Web Vitals rebuild.",
     idealForId:
-      "Perusahaan B2B yang membutuhkan website konversi tinggi, landing campaign, atau rebuild performa & SEO.",
+      "Perusahaan B2B yang meluncurkan website berkonversi tinggi, landing page kampanye, atau rebuild Core Web Vitals.",
     features: [
       "Custom Next.js design & build",
       "Technical SEO, sitemap & JSON-LD schema",
-      "ID / EN bilingual readiness",
+      "Multi-market English-ready architecture",
       "GA4, GTM & WhatsApp lead capture setup",
       "100% repository & deployment ownership",
     ],
     featuresId: [
-      "Desain & build Next.js custom",
-      "Technical SEO, sitemap & schema JSON-LD",
-      "Siap dwibahasa ID / EN",
-      "Integrasi GA4, GTM & tombol WhatsApp",
-      "100% kepemilikan kode & deployment",
+      "Desain & pengembangan custom berbasis Next.js",
+      "SEO teknis, sitemap & schema JSON-LD",
+      "Arsitektur siap multi-bahasa ID / EN",
+      "Setup GA4, GTM & penangkapan prospek WhatsApp",
+      "100% kepemilikan repositori & akun cloud",
     ],
     ctaLabel: "Request a quote",
-    ctaLabelId: "Minta penawaran",
+    ctaLabelId: "Minta penawaran privat",
     whatsappMsg: "Hi CoreDigital, I'd like to request a private quote for a Sprint / Landing Platform.",
-    whatsappMsgId: "Halo CoreDigital, saya ingin meminta penawaran untuk paket Sprint / Landing Platform.",
+    whatsappMsgId: "Halo CoreDigital, saya ingin meminta penawaran privat untuk Sprint / Landing Platform.",
   },
   {
     id: "custom-web-app",
@@ -54,7 +54,7 @@ export const pricingTiers: PricingTier[] = [
     idealFor:
       "Operations teams automating procurement, internal dashboards, AI OCR workflows, or launching an MVP marketplace.",
     idealForId:
-      "Tim operasional yang ingin mengotomasi procurement, dashboard internal, AI OCR, atau meluncurkan marketplace MVP.",
+      "Tim operasional yang mengotomasi procurement, dashboard internal, alur AI OCR, atau meluncurkan MVP marketplace.",
     features: [
       "Full-stack architecture (Next.js / Vue + Go / Laravel)",
       "Database modeling, auth & role-based access (RBAC)",
@@ -63,17 +63,17 @@ export const pricingTiers: PricingTier[] = [
       "Full documentation, handover & post-launch warranty",
     ],
     featuresId: [
-      "Arsitektur full-stack (Next.js / Vue + Go / Laravel)",
-      "Desain database, autentikasi & akses RBAC",
-      "Integrasi API, AI OCR & pembayaran Xendit",
-      "Demo staging & persetujuan milestone jelas",
+      "Arsitektur full-stack modern & skalabel",
+      "Pemodelan database, autentikasi & hak akses peran (RBAC)",
+      "Integrasi API pihak ketiga, AI OCR & payment gateway",
+      "Demo staging live & persetujuan per tahap",
       "Dokumentasi lengkap, handover & garansi pasca-rilis",
     ],
     featured: true,
     ctaLabel: "Request a quote",
-    ctaLabelId: "Minta penawaran",
+    ctaLabelId: "Minta penawaran privat",
     whatsappMsg: "Hi CoreDigital, I'd like to request a private quote for a Custom Web App / Automation build.",
-    whatsappMsgId: "Halo CoreDigital, saya ingin meminta penawaran untuk pembuatan Aplikasi Web Custom / Otomasi.",
+    whatsappMsgId: "Halo CoreDigital, saya ingin meminta penawaran privat untuk Aplikasi Web Custom / Otomasi AI.",
   },
   {
     id: "engineering-retainer",
@@ -84,7 +84,7 @@ export const pricingTiers: PricingTier[] = [
     idealFor:
       "Growing teams that need senior full-stack execution, performance tuning, and roadmap delivery without full-time hiring lag.",
     idealForId:
-      "Tim yang berkembang dan membutuhkan engineer senior untuk pengembangan fitur, performa, dan integrasi berkelanjutan.",
+      "Tim berkembang yang butuh eksekusi full-stack senior, optimasi performa, dan pengembangan fitur berkelanjutan.",
     features: [
       "Direct senior engineer execution on your backlog",
       "Async WhatsApp / Slack collaboration",
@@ -94,14 +94,14 @@ export const pricingTiers: PricingTier[] = [
     ],
     featuresId: [
       "Eksekusi langsung engineer senior pada backlog Anda",
-      "Kolaborasi langsung via WhatsApp / Slack",
-      "Optimasi Core Web Vitals, SEO & konversi",
-      "Review arsitektur & perawatan sistem",
-      "Skema kerja sama fleksibel sesuai kebutuhan",
+      "Kolaborasi cepat via WhatsApp / Slack",
+      "Iterasi Core Web Vitals, SEO & konversi",
+      "Review arsitektur & perbaikan utang teknis",
+      "Skema kerja sama fleksibel & berkelanjutan",
     ],
     ctaLabel: "Discuss retainer",
-    ctaLabelId: "Diskusi retainer",
+    ctaLabelId: "Diskusikan retainer",
     whatsappMsg: "Hi CoreDigital, I'd like to discuss a private quote for a Dedicated Engineering Retainer.",
-    whatsappMsgId: "Halo CoreDigital, saya ingin berdiskusi mengenai penawaran Retainer Engineering Dedikasi.",
+    whatsappMsgId: "Halo CoreDigital, saya ingin diskusi penawaran privat untuk Retainer Engineering Dedikasi.",
   },
 ];

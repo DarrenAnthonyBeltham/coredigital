@@ -5,9 +5,9 @@ import { site } from "@/data/site";
 import styles from "@/components/seo/LegalPage.module.css";
 
 export const metadata = {
-  title: "Ketentuan Layanan",
+  title: "Terms of Service",
   description:
-    "Ketentuan kerja sama, hak kepemilikan penuh source code (100% IP klien), kerahasiaan NDA, dan dukungan pasca-rilis CoreDigital.",
+    "CoreDigital engagement terms, full ownership of source code (100% client IP), NDA confidentiality, and post-launch support.",
   alternates: {
     canonical: `${site.url}/terms`,
   },
@@ -20,9 +20,9 @@ export default function TermsPage() {
       <main>
         <section className={styles.hero}>
           <Container>
-            <span className="eyebrow eyebrow-dark">Legal &amp; Komitmen</span>
-            <h1 className={styles.title}>Ketentuan Layanan</h1>
-            <p className={styles.updated}>Terakhir diperbarui: Desember 2026</p>
+            <span className="eyebrow eyebrow-dark">Legal &amp; Commitment</span>
+            <h1 className={styles.title}>Terms of Service</h1>
+            <p className={styles.updated}>Last updated: December 2026</p>
           </Container>
         </section>
 
@@ -30,53 +30,55 @@ export default function TermsPage() {
           <Container>
             <div className={styles.content}>
               <section>
-                <h2>1. Ruang Lingkup &amp; Penawaran Privat</h2>
+                <h2>1. Scope of Work &amp; Private Proposals</h2>
                 <p>
-                  Seluruh estimasi kerja sama disusun secara privat dalam
-                  proposal atau pernyataan kerja (SOW) tertulis berdasarkan hasil
-                  diskusi kebutuhan. Perubahan ruang lingkup di luar kesepakatan
-                  awal akan dikonfirmasi bersama terlebih dahulu sebelum
-                  dikerjakan.
+                  All engagement estimates are prepared privately in a written
+                  proposal or statement of work (SOW) based on the outcomes of
+                  the requirements discussion. Any changes to the scope beyond
+                  the initial agreement will be confirmed jointly beforehand
+                  before work begins.
                 </p>
               </section>
 
               <section>
-                <h2>2. 100% Kepemilikan Kode &amp; Aset Klien</h2>
+                <h2>2. 100% Ownership of Code &amp; Client Assets</h2>
                 <p>
-                  Setelah penyelesaian proyek dan kewajiban pembayaran sesuai
-                  kesepakatan terpenuhi, seluruh source code custom, konfigurasi
-                  arsitektur, dokumentasi, domain, dan akun cloud yang dibuat
-                  untuk proyek tersebut menjadi milik penuh perusahaan klien —
-                  tanpa biaya sewa terkunci (zero vendor lock-in).
+                  Once the project is completed and all payment obligations
+                  under the agreement have been fulfilled, all custom source
+                  code, architecture configuration, documentation, domains, and
+                  cloud accounts created for the project become the full
+                  property of the client company — with no locked-in rental
+                  fees (zero vendor lock-in).
                 </p>
               </section>
 
               <section>
-                <h2>3. Kerahasiaan (NDA) &amp; Keamanan</h2>
+                <h2>3. Confidentiality (NDA) &amp; Security</h2>
                 <p>
-                  CoreDigital menjaga kerahasiaan seluruh kredensial, data
-                  internal, dan proses bisnis klien. Perjanjian kerahasiaan
-                  (NDA) dapat ditandatangani sejak tahap eksplorasi.
+                  CoreDigital maintains the confidentiality of all client
+                  credentials, internal data, and business processes. A
+                  non-disclosure agreement (NDA) can be signed from the
+                  exploration stage onward.
                 </p>
               </section>
 
               <section>
-                <h2>4. Garansi Pasca-Rilis &amp; Dukungan</h2>
+                <h2>4. Post-Launch Warranty &amp; Support</h2>
                 <p>
-                  Setiap proyek dilengkapi masa garansi perbaikan bug sesuai
-                  kesepakatan pada proposal untuk memastikan sistem berjalan
-                  stabil setelah peluncuran. Opsi pengembangan lanjutan atau
-                  retainer tersedia secara fleksibel sesuai kebutuhan bisnis.
+                  Every project includes a bug-fix warranty period as agreed in
+                  the proposal to ensure the system runs reliably after launch.
+                  Further development or retainer options are available flexibly
+                  to suit your business needs.
                 </p>
               </section>
 
               <section>
-                <h2>5. Kontak</h2>
+                <h2>5. Contact</h2>
                 <p>
-                  Pertanyaan terkait ketentuan kerja sama dapat disampaikan
-                  melalui email ke{" "}
-                  <a href={`mailto:${site.email}`}>{site.email}</a> atau
-                  WhatsApp resmi di {site.whatsappDisplay}.
+                  Questions regarding these engagement terms may be submitted by
+                  email to{" "}
+                  <a href={`mailto:${site.email}`}>{site.email}</a> or via the
+                  official WhatsApp number at {site.whatsappDisplay}.
                 </p>
               </section>
             </div>

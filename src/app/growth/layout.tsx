@@ -1,16 +1,16 @@
 import { site } from "@/data/site";
 
 export const metadata = {
-  title: "SEO & Optimasi Konversi Website",
+  title: "SEO & Website Conversion Optimization",
   description:
-    "Jasa audit SEO teknis, optimasi kecepatan Core Web Vitals (<1.2s LCP), dan landing page konversi tinggi untuk bisnis di Jakarta & Asia Tenggara.",
+    "Technical SEO audits, Core Web Vitals performance work (<1.2s LCP), and high-converting landing pages for businesses in Jakarta and Southeast Asia.",
   alternates: {
     canonical: `${site.url}/growth`,
   },
   openGraph: {
-    title: "SEO & Optimasi Konversi Website — CoreDigital",
+    title: "SEO & Website Conversion Optimization — CoreDigital",
     description:
-      "Ubah trafik menjadi prospek berkualitas dengan SEO teknis dan landing page berkecepatan tinggi.",
+      "Turn traffic into qualified leads with technical SEO and high-performance landing pages.",
     url: `${site.url}/growth`,
     type: "website",
   },

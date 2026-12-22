@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import { JsonLd } from "@/components/JsonLd";
+import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
@@ -73,8 +73,15 @@ export default async function CaseStudy({
   return (
     <>
       <JsonLd data={schema} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Selected Work", path: "/works" },
+          { name: project.client, path: `/works/${project.slug}` },
+        ]}
+      />
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.hero}>
           <div className={styles.gridBg} aria-hidden="true" />
           <Container>

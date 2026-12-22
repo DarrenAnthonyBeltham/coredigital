@@ -20,13 +20,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function GrowthStoryVisual({
   chapter,
-  locale = "id",
 }: {
   chapter: StoryChapterKey;
-  locale?: "id" | "en";
 }) {
-  const isId = locale === "id";
-
   return (
     <div className={styles.stage}>
       <div className={styles.gridBg} aria-hidden="true" />
@@ -44,16 +40,16 @@ export default function GrowthStoryVisual({
             <div className={styles.head}>
               <span className={styles.headBadge}>
                 <FaLockOpen size={11} aria-hidden="true" />
-                {isId ? "TRANSFER KEPEMILIKAN ASET" : "FULL ASSET OWNERSHIP"}
+                FULL ASSET OWNERSHIP
               </span>
               <span className={styles.pillGreen}>0% Lock-in</span>
             </div>
 
             <div className={styles.transferList}>
               {[
-                { icon: FaGithub, name: "Git Repository", sub: isId ? "Full source code & history" : "Full source code & history" },
-                { icon: FaCloud, name: "Cloud & Database", sub: isId ? "Akun atas nama perusahaan" : "Under your company billing" },
-                { icon: FaGlobe, name: "Domain & DNS", sub: isId ? "Kontrol admin penuh" : "Full admin control" },
+                { icon: FaGithub, name: "Git Repository", sub: "Full source code & history" },
+                { icon: FaCloud, name: "Cloud & Database", sub: "Under your company billing" },
+                { icon: FaGlobe, name: "Domain & DNS", sub: "Full admin control" },
               ].map((item, i) => {
                 const Icon = item.icon;
                 return (
@@ -76,7 +72,7 @@ export default function GrowthStoryVisual({
                     </span>
                     <span className={styles.ownedBadge}>
                       <FaCheckCircle size={11} aria-hidden="true" />
-                      {isId ? "Milik Anda" : "Yours"}
+                      Yours
                     </span>
                   </motion.div>
                 );
@@ -84,9 +80,7 @@ export default function GrowthStoryVisual({
             </div>
 
             <div className={styles.footerNote}>
-              {isId
-                ? "Tidak ada biaya sewa bulanan untuk kode Anda sendiri."
-                : "No recurring hostage fees to access your own source code."}
+              No recurring hostage fees to access your own source code.
             </div>
           </motion.div>
         )}
@@ -103,7 +97,7 @@ export default function GrowthStoryVisual({
             <div className={styles.head}>
               <span className={styles.headBadge}>
                 <FaSearch size={10} aria-hidden="true" />
-                {isId ? "PRATINJAU PENCARIAN GOOGLE" : "GOOGLE SEARCH PREVIEW"}
+                GOOGLE SEARCH PREVIEW
               </span>
               <span className={styles.pillGreen}>Top Rank Ready</span>
             </div>
@@ -112,21 +106,17 @@ export default function GrowthStoryVisual({
             <div className={styles.serpCard}>
               <div className={styles.serpUrl}>
                 <span className={styles.serpFav}>CD</span>
-                <span>bisnisanda.co.id › layanan › website-custom</span>
+                <span>yourcompany.com › services › web-platforms</span>
               </div>
               <strong className={styles.serpTitle}>
-                {isId
-                  ? "Jasa Pembuatan Website Custom & Aplikasi Bisnis Jakarta"
-                  : "Custom Web Platforms & Automation Studio · Jakarta & SEA"}
+                Custom Web Platforms & Automation Studio · Jakarta & SEA
               </strong>
               <p className={styles.serpDesc}>
-                {isId
-                  ? "Solusi website cepat, SEO-ready, dan otomasi operasional tanpa birokrasi agensi. 100% kepemilikan kode."
-                  : "Fast, SEO-ready web platforms and custom automation without agency bloat. 100% code ownership."}
+                Fast, SEO-ready web platforms and custom automation without agency bloat. 100% code ownership.
               </p>
               <div className={styles.serpChips}>
                 <span>Schema JSON-LD ✓</span>
-                <span>Sitemap Otomatis ✓</span>
+                <span>Auto Sitemap ✓</span>
                 <span>Mobile-First ✓</span>
               </div>
             </div>
@@ -169,18 +159,18 @@ export default function GrowthStoryVisual({
             <div className={styles.head}>
               <span className={styles.headBadge}>
                 <FaWhatsapp size={12} aria-hidden="true" />
-                {isId ? "KOMUNIKASI LANGSUNG" : "DIRECT COMMUNICATION"}
+                DIRECT COMMUNICATION
               </span>
-              <span className={styles.pillBlue}>0 Perantara</span>
+              <span className={styles.pillBlue}>0 Middlemen</span>
             </div>
 
             {/* Crossed-out slow agency relay */}
             <div className={styles.slowChain}>
               <span className={styles.chainTag}>
-                <FaTimes size={9} aria-hidden="true" /> {isId ? "Cara Lama (Lambat)" : "Typical Agency"}
+                <FaTimes size={9} aria-hidden="true" /> Typical Agency
               </span>
               <div className={styles.chainNodes}>
-                <span>Klien</span>
+                <span>Client</span>
                 <i>→</i>
                 <span>Admin</span>
                 <i>→</i>
@@ -198,11 +188,9 @@ export default function GrowthStoryVisual({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.12, duration: 0.28 }}
               >
-                <small>{isId ? "Anda · 10:12" : "You · 10:12"}</small>
+                <small>You · 10:12</small>
                 <p>
-                  {isId
-                    ? "Bisa tambahkan approval 2 level sebelum pencairan vendor?"
-                    : "Can we add a 2-tier approval check before vendor payouts?"}
+                  Can we add a 2-tier approval check before vendor payouts?
                 </p>
               </motion.div>
 
@@ -212,11 +200,9 @@ export default function GrowthStoryVisual({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.28, duration: 0.28 }}
               >
-                <small>{isId ? "Engineer Senior · 10:14" : "Senior Engineer · 10:14"}</small>
+                <small>Senior Engineer · 10:14</small>
                 <p>
-                  {isId
-                    ? "Bisa banget. Logika RBAC-nya sudah siap, saya update di staging hari ini."
-                    : "Yes — the RBAC flow is ready. Pushing the live staging preview today."}
+                  Yes — the RBAC flow is ready. Pushing the live staging preview today.
                 </p>
               </motion.div>
             </div>
@@ -235,7 +221,7 @@ export default function GrowthStoryVisual({
             <div className={styles.head}>
               <span className={styles.headBadge}>
                 <FaGlobe size={11} aria-hidden="true" />
-                {isId ? "EKSPANSI MULTI-PASAR" : "MULTI-MARKET READY"}
+                MULTI-MARKET READY
               </span>
               <span className={styles.pillGreen}>ID ↔ SG</span>
             </div>
@@ -248,15 +234,15 @@ export default function GrowthStoryVisual({
                 transition={{ delay: 0.08, duration: 0.3 }}
               >
                 <div className={styles.marketTop}>
-                  <span className={styles.flagBadge}>ID</span>
+                  <span className={styles.flagBadge}>EN</span>
                   <span className={styles.liveLabel}>LIVE</span>
                 </div>
-                <strong>Indonesia · Jakarta</strong>
+                <strong>Global · English</strong>
                 <code>yourdomain.com/</code>
                 <ul>
-                  <li>✓ Bahasa Indonesia</li>
-                  <li>✓ SEO lokal &amp; WhatsApp</li>
-                  <li>✓ Transfer bank IDR</li>
+                  <li>✓ English-first copy</li>
+                  <li>✓ Local SEO &amp; WhatsApp</li>
+                  <li>✓ Multi-currency checkout</li>
                 </ul>
               </motion.div>
 
@@ -271,19 +257,17 @@ export default function GrowthStoryVisual({
                   <span className={styles.liveLabel}>READY</span>
                 </div>
                 <strong>Singapore &amp; SEA</strong>
-                <code>yourdomain.com/en</code>
+                <code>yourdomain.com/sea</code>
                 <ul>
-                  <li>✓ Regional English</li>
-                  <li>✓ hreflang &amp; Global SEO</li>
+                  <li>✓ Regional expansion</li>
+                  <li>✓ Global SEO &amp; hreflang</li>
                   <li>✓ International USD/SGD</li>
                 </ul>
               </motion.div>
             </div>
 
             <div className={styles.footerNote}>
-              {isId
-                ? "Satu platform fleksibel yang tumbuh bersama pasar bisnis Anda."
-                : "One flexible platform ready to expand across new markets."}
+              One flexible platform ready to expand across new markets.
             </div>
           </motion.div>
         )}

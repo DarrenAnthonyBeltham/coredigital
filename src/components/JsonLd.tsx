@@ -61,25 +61,44 @@ export function GlobalStudioSchema() {
     },
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    inLanguage: ["en", "id"],
+  };
+
+  const founderSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.founder.name,
+    jobTitle: site.founder.role,
+    url: `${site.url}/about`,
+    worksFor: { "@type": "Organization", name: site.name, url: site.url },
+    sameAs: [site.founder.linkedin, site.founder.portfolio],
+  };
+
   return (
     <>
       <JsonLd data={organizationSchema} />
       <JsonLd data={localBusinessSchema} />
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={founderSchema} />
     </>
   );
 }
 
-export function FaqSchema({ locale = "id" }: { locale?: "en" | "id" }) {
-  const isId = locale === "id";
+export function FaqSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqItems.map((item) => ({
       "@type": "Question",
-      name: isId ? item.qId : item.q,
+      name: item.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: isId ? item.aId : item.a,
+        text: item.a,
       },
     })),
   };

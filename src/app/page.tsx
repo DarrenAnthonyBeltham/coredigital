@@ -1,12 +1,15 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
-import InteractiveShowcase from "@/components/showcase/InteractiveShowcase";
+import WorksPreview from "@/components/WorksPreview";
 import Services from "@/components/Services";
-import Pricing from "@/components/Pricing";
+import InteractiveShowcase from "@/components/showcase/InteractiveShowcase";
 import Process from "@/components/Process";
+import Pricing from "@/components/Pricing";
+import Industries from "@/components/Industries";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Faq from "@/components/Faq";
+import ScopeBuilder from "@/components/ScopeBuilder";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StoryDivider from "@/components/ui/StoryDivider";
@@ -15,29 +18,34 @@ import { FaqSchema } from "@/components/JsonLd";
 export default function Home() {
   return (
     <>
-      <FaqSchema locale="id" />
-      <Navigation locale="id" />
-      <main>
-        <Hero locale="id" />
+      <FaqSchema />
+      <Navigation />
+      <main id="main-content">
+        <Hero />
         <StoryDivider variant="horizon-dark" from="#f3f6ff" to="#070e26" glow="cyan" />
-        <Stats locale="id" />
-        <StoryDivider variant="horizon-light" from="#070e26" to="#f5f3ff" glow="mixed" flip />
-        <InteractiveShowcase locale="id" />
-        <StoryDivider variant="horizon-dark" from="#f0f4ff" to="#09112e" glow="violet" />
-        <Services locale="id" />
-        <StoryDivider variant="horizon-light" from="#09112e" to="#ffffff" glow="cyan" flip />
-        <Pricing locale="id" />
-        <StoryDivider variant="horizon-dark" from="#f8faff" to="#0a1238" glow="indigo" flip />
-        <Process locale="id" />
-        <StoryDivider variant="horizon-light" from="#0a1238" to="#f8faff" glow="cyan" />
-        <WhyChooseUs locale="id" />
-        <StoryDivider variant="beam-fade" from="#f3f6ff" glow="violet" />
-        <Faq locale="id" />
-        <StoryDivider variant="wave-tilt" from="#f1f5ff" to="#ffffff" glow="mixed" flip />
-        <Contact locale="id" />
+        <Stats />
+        <StoryDivider variant="horizon-light" from="#070e26" to="#ffffff" glow="mixed" flip />
+        <WorksPreview />
+        <StoryDivider variant="horizon-dark" from="#f7f4ff" to="#09112e" glow="violet" />
+        <Services />
+        <StoryDivider variant="horizon-light" from="#09112e" to="#f5f3ff" glow="cyan" flip />
+        <InteractiveShowcase />
+        <StoryDivider variant="horizon-dark" from="#f0f4ff" to="#0a1238" glow="indigo" flip />
+        <Process />
+        <StoryDivider variant="horizon-light" from="#0a1238" to="#ffffff" glow="cyan" />
+        <Pricing />
+        <StoryDivider variant="beam-fade" from="#f8faff" to="#f0f7ff" glow="cyan" />
+        <Industries />
+        <StoryDivider variant="beam-fade" from="#eef2ff" to="#f8faff" glow="indigo" />
+        <WhyChooseUs />
+        <StoryDivider variant="beam-fade" from="#f3f6ff" to="#f3f6ff" glow="violet" />
+        <Faq />
+        <StoryDivider variant="beam-fade" from="#f1f5ff" to="#f5f7ff" glow="mixed" />
+        <ScopeBuilder />
+        <Contact />
         <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
-      <Footer locale="id" />
+      <Footer />
     </>
   );
 }

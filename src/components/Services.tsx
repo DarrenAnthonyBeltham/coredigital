@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   FaIndustry,
@@ -8,29 +10,24 @@ import {
   FaRocket,
 } from "react-icons/fa";
 import { corePillars, specializedServices } from "@/data/services";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import StadiumHeader from "./ui/StadiumHeader";
 import Reveal from "./ui/Reveal";
 import styles from "./Services.module.css";
 
 const SECTORS = [
-  { icon: FaIndustry, id: "Manufaktur & Distribusi", en: "Manufacturing & Distribution" },
-  { icon: FaTruck, id: "Procurement & Logistik", en: "Procurement & Logistics" },
-  { icon: FaShoppingCart, id: "Ritel & E-Commerce", en: "Retail & E-Commerce" },
-  { icon: FaBuilding, id: "Properti & Developer", en: "Property & Developers" },
-  { icon: FaBriefcase, id: "Jasa & B2B", en: "Professional B2B" },
-  { icon: FaRocket, id: "SaaS & Startup", en: "SaaS & Startups" },
+  { icon: FaIndustry, label: "Manufacturing & Distribution", labelId: "Manufaktur & Distribusi" },
+  { icon: FaTruck, label: "Procurement & Logistics", labelId: "Procurement & Logistik" },
+  { icon: FaShoppingCart, label: "Retail & E-Commerce", labelId: "Ritel & E-Commerce" },
+  { icon: FaBuilding, label: "Property & Developers", labelId: "Properti & Developer" },
+  { icon: FaBriefcase, label: "Professional B2B", labelId: "Jasa & B2B" },
+  { icon: FaRocket, label: "SaaS & Startups", labelId: "SaaS & Startup" },
 ];
 
-export default function Services({
-  showIntro = true,
-  locale = "id",
-}: {
-  showIntro?: boolean;
-  locale?: Locale;
-}) {
-  const t = copy[locale].services;
-  const isEn = locale === "en";
+export default function Services({ showIntro = true }: { showIntro?: boolean }) {
+  const { locale, isId } = useLocale();
+  const t = getCopy(locale).services;
 
   return (
     <section
@@ -52,10 +49,10 @@ export default function Services({
         {/* Clear 3-Pillar Offers with Outcomes & Deliverables */}
         <div className={styles.pillarsGrid}>
           {corePillars.map((pillar, i) => {
-            const title = isEn ? pillar.titleEn : pillar.title;
-            const desc = isEn ? pillar.descEn : pillar.desc;
-            const outcome = isEn ? pillar.outcomeEn : pillar.outcome;
-            const features = isEn ? pillar.featuresEn : pillar.features;
+            const title = isId ? pillar.titleId : pillar.title;
+            const desc = isId ? pillar.descId : pillar.desc;
+            const outcome = isId ? pillar.outcomeId : pillar.outcome;
+            const features = isId ? pillar.featuresId : pillar.features;
 
             return (
               <Reveal key={pillar.id} delay={i * 0.06} className={styles.pillarCell}>
@@ -70,7 +67,7 @@ export default function Services({
                     <p className={styles.desc}>{desc}</p>
                     {outcome && (
                       <p className={styles.pillarOutcome}>
-                        <strong>{isEn ? "Outcome:" : "Hasil:"}</strong> {outcome}
+                        <strong>{isId ? "Hasil:" : "Outcome:"}</strong> {outcome}
                       </p>
                     )}
                   </div>
@@ -98,7 +95,7 @@ export default function Services({
           <div className={styles.specializedHead}>
             <span className={styles.specializedLabel}>{t.moreLabel}</span>
             <Link href="/growth" className={styles.specializedAuditLink}>
-              {isEn ? "SEO & Conversion Audits →" : "Audit SEO & Konversi →"}
+              {isId ? "Audit SEO & Konversi →" : "SEO & Conversion Audits →"}
             </Link>
           </div>
           <div className={styles.specializedGrid}>
@@ -109,7 +106,7 @@ export default function Services({
                 className={styles.specLinkCard}
               >
                 <span className={styles.specCardTitle}>
-                  {isEn ? s.titleEn : s.title}
+                  {isId ? s.titleId : s.title}
                 </span>
                 <span className={styles.specCardMeta} aria-hidden="true">
                   ↗
@@ -119,18 +116,18 @@ export default function Services({
           </div>
         </div>
 
-        {/* Compact Cross-Industry Strip (replaces standalone 6-card Industries grid) */}
+        {/* Compact Cross-Industry Strip */}
         <div className={styles.sectorsStrip}>
           <span className={styles.sectorsLabel}>
-            {isEn ? "Industries served:" : "Lintas industri:"}
+            {isId ? "Lintas industri:" : "Industries served:"}
           </span>
           <ul className={styles.sectorsList}>
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
               return (
-                <li key={sec.en} className={styles.sectorPill}>
+                <li key={sec.label} className={styles.sectorPill}>
                   <Icon size={11} aria-hidden="true" />
-                  <span>{isEn ? sec.en : sec.id}</span>
+                  <span>{isId ? sec.labelId : sec.label}</span>
                 </li>
               );
             })}

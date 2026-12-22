@@ -7,7 +7,7 @@ import styles from "./TelemetryVisuals.module.css";
 const CODE_SNIPPET = `POST /v1/platform/deploy
 {
   "stack": "Next.js + Go + Laravel",
-  "locales": ["id", "sg", "my", "ph", "th"],
+  "markets": ["id", "sg", "my", "ph", "th"],
   "production_lcp": "< 1.2s",
   "ownership": "100% client"
 }`;

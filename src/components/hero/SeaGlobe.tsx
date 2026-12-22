@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Locale } from "@/data/i18n";
 import styles from "./SeaGlobe.module.css";
 
 interface City {
@@ -159,7 +158,7 @@ for (let i = 0; i < NUM_DOTS; i++) {
   GLOBE_DOTS.push({ v: [x, y, z], land: isLand(lat, lon) });
 }
 
-export default function SeaGlobe({ locale = "id" }: { locale?: Locale }) {
+export default function SeaGlobe() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef({
@@ -520,11 +519,7 @@ export default function SeaGlobe({ locale = "id" }: { locale?: Locale }) {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      aria-label={
-        locale === "id"
-          ? "Peta globe 3D Asia Tenggara yang menghubungkan Jakarta dan Singapura"
-          : "Interactive 3D Southeast Asia globe connecting Jakarta and Singapore"
-      }
+      aria-label="Interactive 3D Southeast Asia globe connecting Jakarta and Singapore"
       role="img"
     >
       {/* Top corridor badge */}

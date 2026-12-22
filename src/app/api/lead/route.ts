@@ -10,6 +10,7 @@ export interface LeadPayload {
   service?: string;
   websiteUrl?: string;
   features?: string[];
+  utm?: Record<string, string>;
   message: string;
   website_hp?: string; // honeypot
 }
@@ -43,24 +44,32 @@ export async function POST(req: Request) {
   const features = Array.isArray(body.features)
     ? body.features.map((f) => clean(f, 80)).filter(Boolean).slice(0, 12)
     : [];
+  const utmEntries =
+    body.utm && typeof body.utm === "object"
+      ? Object.entries(body.utm)
+          .slice(0, 6)
+          .map(([k, v]) => `${clean(k, 40)}=${clean(v, 120)}`)
+          .filter((entry) => !entry.endsWith("="))
+      : [];
 
   if (!name || !email || !email.includes("@")) {
     return NextResponse.json(
-      { ok: false, error: "Nama dan email kerja yang valid wajib diisi." },
+      { ok: false, error: "A valid name and work email are required." },
       { status: 400 }
     );
   }
 
   const summaryLines = [
-    `Halo CoreDigital, saya mengirim brief dari website (${source}):`,
-    `• Nama: ${name}`,
+    `Hi CoreDigital, I'm sending a brief from the website (${source}):`,
+    `• Name: ${name}`,
     `• Email: ${email}`,
     whatsapp ? `• WhatsApp: ${whatsapp}` : "",
-    company ? `• Perusahaan: ${company}` : "",
-    service ? `• Kebutuhan: ${service}` : "",
+    company ? `• Company: ${company}` : "",
+    service ? `• Requirement: ${service}` : "",
     websiteUrl ? `• Website: ${websiteUrl}` : "",
-    features.length ? `• Fitur: ${features.join(", ")}` : "",
-    message ? `• Catatan: ${message}` : "",
+    features.length ? `• Features: ${features.join(", ")}` : "",
+    utmEntries.length ? `• Attribution: ${utmEntries.join(", ")}` : "",
+    message ? `• Notes: ${message}` : "",
   ].filter(Boolean);
 
   const summaryText = summaryLines.join("\n");

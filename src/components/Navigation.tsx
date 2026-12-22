@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { corePillars, specializedServices } from "@/data/services";
-import { solutions } from "@/data/solutions";
 import { getWhatsAppHref } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
 import { queueCrossPageScroll, scrollToSectionId } from "@/lib/scrollToSection";
+import { useLocale } from "./LocaleProvider";
 import BrandMark from "./ui/BrandMark";
 import Button from "./ui/Button";
 import styles from "./Navigation.module.css";
@@ -36,9 +36,9 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-export default function Navigation({ locale = "id" }: { locale?: Locale }) {
-  const t = copy[locale].nav;
-  const homeBase = locale === "en" ? "/en" : "/";
+export default function Navigation() {
+  const { locale, isId, setLocale } = useLocale();
+  const t = getCopy(locale).nav;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
@@ -114,7 +114,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
   const handleSectionLink = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     setActiveMenu(null);
     setMobileOpen(false);
-    const isOnHome = pathname === homeBase;
+    const isOnHome = pathname === "/";
     if (isOnHome) {
       e.preventDefault();
       scrollToSectionId(sectionId);
@@ -124,14 +124,11 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
   };
 
   const waHref = getWhatsAppHref(
-    locale === "id"
-      ? "Halo CoreDigital, saya ingin diskusi pembuatan website atau aplikasi web custom."
-      : "Hi CoreDigital, I'd like to discuss a custom web platform or automation project."
+    "Hi CoreDigital, I'd like to discuss a custom web platform or automation project."
   );
 
   const isLightHeroRoute =
     pathname === "/" ||
-    pathname === "/en" ||
     pathname === "/services" ||
     pathname.startsWith("/services/") ||
     pathname === "/works" ||
@@ -149,7 +146,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
     >
       <div className={styles.rail}>
         <div className={styles.leftZone}>
-          <Link href={homeBase} className={styles.brand} aria-label="CoreDigital home">
+          <Link href="/" className={styles.brand} aria-label="CoreDigital home">
             <BrandMark size={30} idPrefix="cd-nav" className={styles.mark} />
             <span className={styles.wordmark}>
               core<span className={styles.wordmarkAccent}>digital</span>
@@ -174,11 +171,18 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
               <Chevron open={activeMenu === "services"} />
             </button>
 
-            {/* Work Dropdown Trigger */}
+            {/* Resources Dropdown Trigger */}
             <button
               type="button"
               className={`${styles.link} ${styles.dropdownTrigger} ${
-                isActive("/works") || activeMenu === "work" ? styles.active : ""
+                isActive("/resources") ||
+                isActive("/insights") ||
+                isActive("/glossary") ||
+                isActive("/security") ||
+                isActive("/vs") ||
+                activeMenu === "work"
+                  ? styles.active
+                  : ""
               }`.trim()}
               aria-expanded={activeMenu === "work"}
               aria-haspopup="true"
@@ -192,7 +196,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
             </button>
 
             <Link
-              href={homeBase}
+              href="/"
               className={styles.link}
               onMouseEnter={() => setActiveMenu(null)}
               onClick={(e) => handleSectionLink(e, "process")}
@@ -201,7 +205,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
             </Link>
 
             <Link
-              href={homeBase}
+              href="/"
               className={styles.link}
               onMouseEnter={() => setActiveMenu(null)}
               onClick={(e) => handleSectionLink(e, "pricing")}
@@ -213,22 +217,24 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
 
         <div className={styles.rightZone}>
           <div className={styles.localeSwitch} role="group" aria-label="Language switcher">
-            <Link
-              href="/"
-              className={`${styles.localeBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
-              hrefLang="id"
-              aria-current={locale === "id" ? "page" : undefined}
-            >
-              ID
-            </Link>
-            <Link
-              href="/en"
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
               className={`${styles.localeBtn} ${locale === "en" ? styles.localeActive : ""}`.trim()}
-              hrefLang="en"
-              aria-current={locale === "en" ? "page" : undefined}
+              style={{ border: 0, cursor: "pointer" }}
+              aria-pressed={locale === "en"}
             >
               EN
-            </Link>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocale("id")}
+              className={`${styles.localeBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
+              style={{ border: 0, cursor: "pointer" }}
+              aria-pressed={locale === "id"}
+            >
+              ID
+            </button>
           </div>
 
           <Button href="/contact" className={styles.cta}>
@@ -285,14 +291,14 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                         <div className={styles.serviceTitleRow}>
                           <span className={styles.serviceNum}>0{i + 1}</span>
                           <span className={styles.serviceTitle}>
-                            {locale === "en" ? service.titleEn : service.title}
+                            {isId ? service.titleId : service.title}
                           </span>
                           <span className={styles.serviceArrow} aria-hidden="true">
                             →
                           </span>
                         </div>
                         <p className={styles.serviceDesc}>
-                          {locale === "en" ? service.descEn : service.desc}
+                          {isId ? service.descId : service.desc}
                         </p>
                       </div>
                     </Link>
@@ -309,18 +315,16 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                       <div className={styles.serviceTitleRow}>
                         <span className={styles.serviceNum}>04</span>
                         <span className={styles.serviceTitle}>
-                          {locale === "en"
-                            ? "SEO & Conversion Audits"
-                            : "Audit SEO & Konversi"}
+                          {isId ? "Audit SEO & Konversi" : "SEO & Conversion Audits"}
                         </span>
                         <span className={styles.serviceArrow} aria-hidden="true">
                           →
                         </span>
                       </div>
                       <p className={styles.serviceDesc}>
-                        {locale === "en"
-                          ? "Technical SEO, Core Web Vitals speed tuning, and funnel conversion audits."
-                          : "Audit SEO teknis, optimasi kecepatan Core Web Vitals, dan perbaikan alur konversi."}
+                        {isId
+                          ? "Audit SEO teknis, optimasi kecepatan Core Web Vitals, dan perbaikan alur konversi."
+                          : "Technical SEO, Core Web Vitals speed tuning, and funnel conversion audits."}
                       </p>
                     </div>
                   </Link>
@@ -335,7 +339,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                       className={styles.specializedLink}
                       onClick={() => setActiveMenu(null)}
                     >
-                      {locale === "en" ? s.titleEn : s.title}
+                      {isId ? s.titleId : s.title}
                     </Link>
                   ))}
                 </div>
@@ -344,32 +348,32 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
               {/* Right: Royal-indigo Fluted Glass Feature Card */}
               <div className={`${styles.megaAside} flutedGlass`}>
                 <span className="eyebrow eyebrow-dark">
-                  {locale === "en" ? "Direct Engineering" : "Komunikasi Langsung"}
+                  {isId ? "Komunikasi Langsung" : "Direct Engineering"}
                 </span>
                 <h3 className={styles.asideTitle}>
-                  {locale === "en" ? (
+                  {isId ? (
                     <>
-                      Talk directly with the <em>builder.</em>
+                      Bicara langsung dengan <em>engineer.</em>
                     </>
                   ) : (
                     <>
-                      Bicara langsung dengan <em>engineer.</em>
+                      Talk directly with the <em>builder.</em>
                     </>
                   )}
                 </h3>
                 <p className={styles.asideText}>
-                  {locale === "en"
-                    ? "No account managers or ticket queues. Get honest scope and a private quote before committing."
-                    : "Tanpa perantara account manager atau antrean tiket. Dapatkan scope jujur dan penawaran privat sebelum mulai."}
+                  {isId
+                    ? "Tanpa account manager atau antrean tiket. Dapatkan scope jujur dan penawaran privat sebelum mulai."
+                    : "No account managers or ticket queues. Get honest scope and a private quote before committing."}
                 </p>
 
                 <div className={styles.asideLinks}>
                   <Link
-                    href={homeBase}
+                    href="/"
                     className={styles.asideQuickLink}
                     onClick={(e) => handleSectionLink(e, "pricing")}
                   >
-                    <span>{locale === "id" ? "Model kerja sama" : "Engagement models"}</span>
+                    <span>{isId ? "Model kerja sama" : "Engagement models"}</span>
                     <span aria-hidden="true">↗</span>
                   </Link>
                   <Link
@@ -377,7 +381,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                     className={styles.asideQuickLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    <span>{locale === "en" ? "Guides & insights" : "Panduan & insight"}</span>
+                    <span>{isId ? "Panduan & insight" : "Guides & insights"}</span>
                     <span aria-hidden="true">↗</span>
                   </Link>
                   <Link
@@ -385,7 +389,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                     className={styles.asideQuickLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    <span>{locale === "en" ? "About the studio" : "Tentang studio"}</span>
+                    <span>{isId ? "Tentang studio" : "About the studio"}</span>
                     <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
@@ -398,7 +402,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                     className={`btn btn-inverted ${styles.asideBtn}`}
                   >
                     <FaWhatsapp size={17} aria-hidden="true" />
-                    {locale === "en" ? "Chat on WhatsApp" : "Chat via WhatsApp"}
+                    {isId ? "Chat via WhatsApp" : "Chat on WhatsApp"}
                   </a>
                 </div>
               </div>
@@ -407,7 +411,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
         </div>
       )}
 
-      {/* Desktop Architectural Dropdown: Selected Work */}
+      {/* Desktop Architectural Dropdown: Resources & Reference Hub */}
       {activeMenu === "work" && (
         <div
           className={styles.megaBackdrop}
@@ -417,50 +421,65 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
           <div className={styles.megaRail}>
             <div className={styles.workMega}>
               <div className={styles.megaTopBar}>
-                <span className={styles.megaEyebrow}>
-                  {locale === "id" ? "Jenis Solusi & Sistem" : "Solution Blueprints"}
-                </span>
+                <span className={styles.megaEyebrow}>{t.workEyebrow}</span>
                 <Link
-                  href="/services"
+                  href="/resources"
                   className={styles.megaAllLink}
                   onClick={() => setActiveMenu(null)}
                 >
-                  {t.allServices}
+                  {t.allWork}
                 </Link>
               </div>
               <div className={styles.workGrid}>
-                {solutions.map((item, i) => {
-                  const isId = locale === "id";
-                  const h = (isId ? item.highlightsId : item.highlightsEn)[0];
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      className={styles.workItem}
-                      onClick={() => setActiveMenu(null)}
-                    >
-                      <div className={styles.workTop}>
-                        <span className={styles.serviceNum}>0{i + 1}</span>
-                        <span className={styles.workSector}>
-                          {isId ? item.categoryId : item.categoryEn}
-                        </span>
-                      </div>
-                      <span className={styles.workClient}>
-                        {isId ? item.tabTitleId : item.tabTitleEn}
+                {[
+                  {
+                    tag: isId ? "Panduan" : "Playbooks",
+                    title: isId ? "Panduan & Insights" : "Guides & Insights",
+                    desc: isId
+                      ? "Artikel praktis soal Next.js, Core Web Vitals, SEO teknis, dan otomasi AI OCR."
+                      : "Practical guides on Next.js, Core Web Vitals, technical SEO, and AI OCR workflows.",
+                    href: "/insights",
+                    foot: isId ? "Baca panduan" : "Read guides",
+                  },
+                  {
+                    tag: isId ? "Perbandingan" : "Comparisons",
+                    title: isId ? "Custom vs Template & WordPress" : "Custom vs Templates & WordPress",
+                    desc: isId
+                      ? "Perbandingan jujur kapan sistem custom lebih menguntungkan dibanding template."
+                      : "Honest breakdowns comparing custom builds, WordPress plugins, and marketplaces.",
+                    href: "/vs/wordpress",
+                    foot: isId ? "Lihat perbandingan" : "Compare options",
+                  },
+                  {
+                    tag: isId ? "Tata Kelola" : "Trust & Legal",
+                    title: isId ? "Keamanan, NDA & Kepemilikan Kode" : "Security, NDA & Ownership",
+                    desc: isId
+                      ? "Ringkasan proses NDA, kontrol akses RBAC, keamanan HTTP, dan 100% kepemilikan repo."
+                      : "Our real practices on NDAs, RBAC access control, security headers, and full repo ownership.",
+                    href: "/security",
+                    foot: isId ? "Lihat standar keamanan" : "Review security",
+                  },
+                ].map((item, i) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={styles.workItem}
+                    onClick={() => setActiveMenu(null)}
+                  >
+                    <div className={styles.workTop}>
+                      <span className={styles.serviceNum}>0{i + 1}</span>
+                      <span className={styles.workSector}>{item.tag}</span>
+                    </div>
+                    <span className={styles.workClient}>{item.title}</span>
+                    <span className={styles.workTitle}>{item.desc}</span>
+                    <div className={styles.workMetricRow}>
+                      <span className={styles.workMetricLab}>{item.foot}</span>
+                      <span className={styles.serviceArrow} aria-hidden="true">
+                        →
                       </span>
-                      <span className={styles.workTitle}>
-                        {isId ? item.titleId : item.titleEn}
-                      </span>
-                      <div className={styles.workMetricRow}>
-                        <strong className={styles.workMetricVal}>{h.value}</strong>
-                        <span className={styles.workMetricLab}>{h.label}</span>
-                        <span className={styles.serviceArrow} aria-hidden="true">
-                          →
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -471,20 +490,26 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
       <div className={`${styles.mobile} ${mobileOpen ? styles.mobileOpen : ""}`.trim()}>
         <nav className={styles.mobileNav} aria-label="Mobile">
           <div className={styles.mobileLocaleRow}>
-            <Link
-              href="/"
-              className={`${styles.mobileLocaleBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
-              onClick={() => setMobileOpen(false)}
-            >
-              Bahasa (ID)
-            </Link>
-            <Link
-              href="/en"
+            <button
+              type="button"
               className={`${styles.mobileLocaleBtn} ${locale === "en" ? styles.localeActive : ""}`.trim()}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setLocale("en");
+                setMobileOpen(false);
+              }}
             >
               English (EN)
-            </Link>
+            </button>
+            <button
+              type="button"
+              className={`${styles.mobileLocaleBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
+              onClick={() => {
+                setLocale("id");
+                setMobileOpen(false);
+              }}
+            >
+              Bahasa (ID)
+            </button>
           </div>
 
           <div className={styles.mobileGroup}>
@@ -511,7 +536,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                     onClick={() => setMobileOpen(false)}
                   >
                     <span className={styles.mobileServiceIcon}>{service.icon}</span>
-                    <span>{locale === "en" ? service.titleEn : service.title}</span>
+                    <span>{isId ? service.titleId : service.title}</span>
                   </Link>
                 ))}
                 <Link
@@ -519,9 +544,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
                   className={styles.mobileServiceLink}
                   onClick={() => setMobileOpen(false)}
                 >
-                  <span>
-                    {locale === "en" ? "SEO & Conversion Audits" : "Audit SEO & Konversi"}
-                  </span>
+                  <span>{isId ? "Audit SEO & Konversi" : "SEO & Conversion Audits"}</span>
                 </Link>
                 <Link
                   href="/services"
@@ -535,7 +558,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
           </div>
 
           <Link
-            href="/works"
+            href="/resources"
             className={styles.mobileLink}
             onClick={() => setMobileOpen(false)}
           >
@@ -544,7 +567,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
           </Link>
 
           <Link
-            href={homeBase}
+            href="/"
             className={styles.mobileLink}
             onClick={(e) => handleSectionLink(e, "process")}
           >
@@ -553,7 +576,7 @@ export default function Navigation({ locale = "id" }: { locale?: Locale }) {
           </Link>
 
           <Link
-            href={homeBase}
+            href="/"
             className={styles.mobileLink}
             onClick={(e) => handleSectionLink(e, "pricing")}
           >

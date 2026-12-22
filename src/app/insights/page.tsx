@@ -11,16 +11,16 @@ import { site } from "@/data/site";
 import styles from "./insights.module.css";
 
 export const metadata = {
-  title: "Panduan & Insight Bisnis Digital",
+  title: "Guides & Business Insights",
   description:
-    "Panduan praktis seputar website custom Next.js, otomasi AI OCR, SEO teknis Indonesia, dan optimasi konversi B2B dari engineer CoreDigital.",
+    "Practical guides on custom Next.js websites, AI OCR automation, technical SEO, and B2B conversion optimization — written by CoreDigital engineers.",
   alternates: {
     canonical: `${site.url}/insights`,
   },
   openGraph: {
-    title: "Panduan & Insight Bisnis Digital — CoreDigital",
+    title: "Guides & Business Insights — CoreDigital",
     description:
-      "Artikel teknis yang mudah dipahami untuk pemilik bisnis dan tim operasional di Indonesia & SEA.",
+      "Practical technical articles for business owners and operations teams across Southeast Asia.",
     url: `${site.url}/insights`,
     type: "website",
   },
@@ -31,8 +31,8 @@ export default function InsightsPage() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: "Beranda", path: "/" },
-          { name: "Panduan & Insight", path: "/insights" },
+          { name: "Home", path: "/" },
+          { name: "Guides & Insights", path: "/insights" },
         ]}
       />
       <Navigation />
@@ -40,14 +40,14 @@ export default function InsightsPage() {
         <section className={styles.hero}>
           <Container>
             <Reveal eager>
-              <span className="eyebrow eyebrow-dark">Panduan &amp; Insight</span>
+              <span className="eyebrow eyebrow-dark">Guides &amp; Insights</span>
               <h1 className={styles.title}>
-                Strategi web &amp; otomasi yang <em>langsung terpakai.</em>
+                Web &amp; automation strategy you can <em>put to work.</em>
               </h1>
               <p className={styles.lead}>
-                Artikel praktis bagi pemilik bisnis, manajer operasional, dan
-                tim marketing yang ingin website cepat ditemukan di Google serta
-                sistem internal yang bebas kerja manual.
+                Practical articles for business owners, operations managers, and
+                marketing teams who want a site that ranks on Google and internal
+                systems free from manual busywork.
               </p>
             </Reveal>
           </Container>
@@ -69,7 +69,7 @@ export default function InsightsPage() {
                       <p className={styles.cardExcerpt}>{article.excerpt}</p>
                     </div>
                     <div className={styles.cardFoot}>
-                      <span>Baca panduan</span>
+                      <span>Read the guide</span>
                       <FaArrowRight size={12} aria-hidden="true" />
                     </div>
                   </Link>

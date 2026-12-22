@@ -2,16 +2,18 @@
 
 import { FaWhatsapp, FaCalendarAlt } from "react-icons/fa";
 import { getWhatsAppHref, site } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
 import { scrollToSectionId } from "@/lib/scrollToSection";
+import { useLocale } from "./LocaleProvider";
 import HeroServiceStage from "./hero/HeroServiceStage";
 import Button from "./ui/Button";
 import styles from "./Hero.module.css";
 
-export default function Hero({ locale = "id" }: { locale?: Locale }) {
-  const t = copy[locale].hero;
+export default function Hero() {
+  const { locale, isId } = useLocale();
+  const t = getCopy(locale).hero;
   const waHref = getWhatsAppHref(
-    locale === "id"
+    isId
       ? "Halo CoreDigital, saya ingin diskusi proyek website atau otomasi untuk Q1 2027."
       : "Hi CoreDigital, I'd like to discuss a Q1 2027 web platform or automation project."
   );
@@ -92,22 +94,18 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
           {/* Right: Live Animated Service Capabilities Stage */}
           <div className={styles.visualCol}>
             <div className={styles.stageWrap}>
-              <HeroServiceStage locale={locale} />
+              <HeroServiceStage />
             </div>
 
             <div className={styles.visualFoot}>
-              <span className={styles.visualNote}>
-                {locale === "id"
-                  ? "Web & SEO · Otomasi AI · E-Commerce Konversi"
-                  : "Web & SEO · AI Automation · Conversion E-Commerce"}
-              </span>
+              <span className={styles.visualNote}>{t.visualNote}</span>
               <button
                 type="button"
                 className={styles.briefLink}
                 style={{ border: 0, background: "transparent", padding: 0 }}
                 onClick={() => scrollToSectionId("showcase")}
               >
-                {locale === "id" ? "Lihat demo interaktif" : "See live demos"}
+                {t.briefLink}
                 <span aria-hidden="true">↓</span>
               </button>
             </div>

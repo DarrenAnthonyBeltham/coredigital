@@ -2,11 +2,22 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
 import StoryDivider from "@/components/ui/StoryDivider";
+import { site } from "@/data/site";
 
 export const metadata = {
-  title: "Kontak & Konsultasi Proyek",
+  title: "Contact & Project Consultation",
   description:
-    "Diskusikan kebutuhan website custom, otomasi AI OCR, atau redesign konversi dengan engineer senior CoreDigital di Jakarta.",
+    "Discuss a custom website, AI OCR automation, or conversion redesign with a senior CoreDigital engineer in Jakarta.",
+  alternates: {
+    canonical: `${site.url}/contact`,
+  },
+  openGraph: {
+    title: "Contact CoreDigital — Start a Project",
+    description:
+      "Talk directly with a senior engineer about custom web platforms, AI automation, and conversion-focused builds.",
+    url: `${site.url}/contact`,
+    type: "website",
+  },
 };
 
 export default function ContactPage() {

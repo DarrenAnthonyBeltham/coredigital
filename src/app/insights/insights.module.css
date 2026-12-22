@@ -48,6 +48,7 @@
   line-height: 1.02;
   letter-spacing: -0.025em;
   max-width: 18ch;
+  color: #ffffff;
 }
 
 .title em {
@@ -159,6 +160,7 @@
   line-height: 1.08;
   letter-spacing: -0.02em;
   max-width: 24ch;
+  color: #ffffff;
 }
 
 .articleMeta {
@@ -269,6 +271,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.18;
+  color: #ffffff;
 }
 
 .sidebarCard p {

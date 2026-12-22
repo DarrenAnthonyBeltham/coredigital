@@ -52,7 +52,7 @@ export default function ServiceFeatureTour({
       onMouseLeave={() => setPaused(false)}
     >
       {/* Left Interactive Module Selector */}
-      <div className={styles.list} role="tablist" aria-label="Fitur dan modul utama">
+      <div className={styles.list} role="tablist" aria-label="Key features and modules">
         {features.map((f, i) => {
           const Icon = ICONS[i % ICONS.length];
           const isOpen = i === activeIdx;
@@ -89,7 +89,7 @@ export default function ServiceFeatureTour({
                     <div className={styles.itemMeta}>
                       <span className={styles.metaCheck}>
                         <FaCheckCircle size={11} aria-hidden="true" />
-                        Siap disesuaikan alur bisnis
+                        Adaptable to your business workflow
                       </span>
                     </div>
                   </motion.div>
@@ -112,7 +112,7 @@ export default function ServiceFeatureTour({
 
         <a href={waHref} target="_blank" rel="noreferrer" className={styles.waBar}>
           <FaWhatsapp size={16} aria-hidden="true" />
-          <span>Diskusikan modul untuk bisnis Anda</span>
+          <span>Discuss modules for your business</span>
           <FaArrowRight size={11} aria-hidden="true" />
         </a>
       </div>
@@ -124,7 +124,7 @@ export default function ServiceFeatureTour({
             <i /> <i /> <i />
           </div>
           <span className={styles.stageLabel}>
-            MODUL 0{activeIdx + 1} · {active.title.toUpperCase()}
+            MODULE 0{activeIdx + 1} · {active.title.toUpperCase()}
           </span>
           <span className={styles.liveTag}>
             <i /> Preview
@@ -148,7 +148,7 @@ export default function ServiceFeatureTour({
 
         {/* Bottom Deliverable Strip inside the stage */}
         <div className={styles.stageFoot}>
-          <span className={styles.footTag}>Termasuk:</span>
+          <span className={styles.footTag}>Included:</span>
           <div className={styles.footChips}>
             {deliverables.map((d) => (
               <span key={d}>

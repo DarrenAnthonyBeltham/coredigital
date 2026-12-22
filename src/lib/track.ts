@@ -22,3 +22,19 @@ export function trackEvent(
     // never block UX on analytics failures
   }
 }
+
+export function getUtmParams(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+    const out: Record<string, string> = {};
+    for (const k of keys) {
+      const v = sp.get(k);
+      if (v) out[k] = v.slice(0, 120);
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}

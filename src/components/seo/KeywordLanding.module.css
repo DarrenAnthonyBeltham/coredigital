@@ -58,6 +58,7 @@
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .h1 em {
@@ -180,8 +181,7 @@
 
 .softSection {
   padding-block: clamp(3.25rem, 5.5vw, 5rem);
-  background: #f5f8ff;
-  border-block: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 18%, #f5f8ff 82%, #ffffff 100%);
 }
 
 .centerHead {
@@ -301,9 +301,28 @@
 }
 
 .ctaBand {
+  position: relative;
   padding-block: clamp(3rem, 5vw, 4.25rem);
-  background: #100931;
+  background: #070e26;
   color: #ffffff;
+  overflow: hidden;
+}
+
+.ctaBand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 20% 50%, rgba(124, 58, 237, 0.3) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 70% at 84% 50%, rgba(14, 165, 233, 0.24) 0%, transparent 66%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  pointer-events: none;
+}
+
+.ctaBand > * {
+  position: relative;
+  z-index: 2;
 }
 
 .ctaInner {
@@ -321,6 +340,7 @@
   font-weight: 700;
   line-height: 1.1;
   max-width: 24ch;
+  color: #ffffff;
 }
 
 .ctaBtns {

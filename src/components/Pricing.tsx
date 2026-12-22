@@ -1,15 +1,19 @@
+"use client";
+
 import { FaWhatsapp, FaLock } from "react-icons/fa";
 import { pricingTiers } from "@/data/pricing";
 import { getWhatsAppHref } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import HatchedDivider from "./ui/HatchedDivider";
 import StadiumHeader from "./ui/StadiumHeader";
 import Reveal from "./ui/Reveal";
 import Button from "./ui/Button";
 import styles from "./Pricing.module.css";
 
-export default function Pricing({ locale = "id" }: { locale?: Locale }) {
-  const t = copy[locale].pricing;
+export default function Pricing() {
+  const { locale, isId } = useLocale();
+  const t = getCopy(locale).pricing;
 
   return (
     <section id="pricing" className={styles.section}>
@@ -25,8 +29,8 @@ export default function Pricing({ locale = "id" }: { locale?: Locale }) {
       <div className={styles.rail}>
         <div className={styles.grid}>
           {pricingTiers.map((tier, i) => {
-            const isId = locale === "id";
             const waHref = getWhatsAppHref(isId ? tier.whatsappMsgId : tier.whatsappMsg);
+            const feats = isId ? tier.featuresId : tier.features;
             return (
               <Reveal
                 key={tier.id}
@@ -51,7 +55,7 @@ export default function Pricing({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <ul className={styles.features}>
-                  {(isId ? tier.featuresId : tier.features).map((f) => (
+                  {feats.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>

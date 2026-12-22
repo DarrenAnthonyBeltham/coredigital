@@ -5,9 +5,9 @@ import { site } from "@/data/site";
 import styles from "@/components/seo/LegalPage.module.css";
 
 export const metadata = {
-  title: "Kebijakan Privasi",
+  title: "Privacy Policy",
   description:
-    "Kebijakan privasi dan pengelolaan data pribadi pada situs serta formulir konsultasi CoreDigital.",
+    "Privacy policy and handling of personal data on the CoreDigital website and consultation forms.",
   alternates: {
     canonical: `${site.url}/privacy`,
   },
@@ -20,9 +20,9 @@ export default function PrivacyPage() {
       <main>
         <section className={styles.hero}>
           <Container>
-            <span className="eyebrow eyebrow-dark">Legal &amp; Keamanan</span>
-            <h1 className={styles.title}>Kebijakan Privasi</h1>
-            <p className={styles.updated}>Terakhir diperbarui: Desember 2026</p>
+            <span className="eyebrow eyebrow-dark">Legal &amp; Security</span>
+            <h1 className={styles.title}>Privacy Policy</h1>
+            <p className={styles.updated}>Last updated: December 2026</p>
           </Container>
         </section>
 
@@ -30,55 +30,58 @@ export default function PrivacyPage() {
           <Container>
             <div className={styles.content}>
               <section>
-                <h2>1. Informasi yang Kami Kumpulkan</h2>
+                <h2>1. Information We Collect</h2>
                 <p>
-                  Saat Anda menghubungi CoreDigital melalui formulir kontak,
-                  pemintaan audit website, atau simulasi kebutuhan proyek, kami
-                  hanya mengumpulkan informasi yang Anda berikan secara sadar:
+                  When you contact CoreDigital through the contact form, a
+                  website audit request, or a project needs assessment, we only
+                  collect information that you knowingly provide:
                 </p>
                 <ul>
-                  <li>Nama lengkap dan nama perusahaan</li>
-                  <li>Alamat email kerja dan/atau nomor WhatsApp</li>
-                  <li>URL website (jika meminta audit teknis) dan ringkasan kebutuhan proyek</li>
+                  <li>Full name and company name</li>
+                  <li>Work email address and/or WhatsApp number</li>
+                  <li>
+                    Website URL (if requesting a technical audit) and a summary
+                    of project requirements
+                  </li>
                 </ul>
               </section>
 
               <section>
-                <h2>2. Penggunaan Informasi</h2>
+                <h2>2. Use of Information</h2>
                 <p>
-                  Seluruh data hanya digunakan untuk meninjau kebutuhan proyek
-                  Anda, membalas pertanyaan, menyusun proposal privat, dan
-                  melakukan komunikasi terkait proyek. Kami tidak pernah menjual,
-                  menyewakan, atau membagikan data kontak Anda kepada pihak ketiga
-                  untuk keperluan pemasaran.
+                  All data is used solely to review your project requirements,
+                  respond to inquiries, prepare private proposals, and carry out
+                  project-related communication. We never sell, rent, or share
+                  your contact data with third parties for marketing purposes.
                 </p>
               </section>
 
               <section>
-                <h2>3. Kerahasiaan &amp; Kesiapan NDA</h2>
+                <h2>3. Confidentiality &amp; NDA Readiness</h2>
                 <p>
-                  Setiap detail bisnis, alur operasional, maupun dokumen yang
-                  Anda bagikan diperlakukan secara rahasia. Untuk kebutuhan
-                  perusahaan atau procurement, CoreDigital siap menandatangani
-                  perjanjian kerahasiaan (NDA) sebelum diskusi teknis mendalam.
+                  Any business details, operational workflows, or documents you
+                  share are treated as confidential. For corporate or
+                  procurement requirements, CoreDigital is prepared to sign a
+                  non-disclosure agreement (NDA) before in-depth technical
+                  discussions.
                 </p>
               </section>
 
               <section>
-                <h2>4. Analitik &amp; Cookie</h2>
+                <h2>4. Analytics &amp; Cookies</h2>
                 <p>
-                  Situs ini dapat menggunakan analitik agregat (seperti Google
-                  Analytics / Google Tag Manager apabila diaktifkan) untuk
-                  memahami performa halaman dan klik tombol konsultasi tanpa
-                  mengumpulkan informasi sensitif pribadi.
+                  This website may use aggregate analytics (such as Google
+                  Analytics / Google Tag Manager, where enabled) to understand
+                  page performance and consultation button clicks without
+                  collecting sensitive personal information.
                 </p>
               </section>
 
               <section>
-                <h2>5. Permintaan Penghapusan Data</h2>
+                <h2>5. Data Deletion Requests</h2>
                 <p>
-                  Anda dapat meminta akses atau penghapusan data kontak Anda
-                  kapan saja dengan mengirim email ke{" "}
+                  You may request access to or deletion of your contact data at
+                  any time by sending an email to{" "}
                   <a href={`mailto:${site.email}`}>{site.email}</a>.
                 </p>
               </section>

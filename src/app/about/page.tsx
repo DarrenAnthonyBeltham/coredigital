@@ -9,12 +9,23 @@ import StadiumHeader from "@/components/ui/StadiumHeader";
 import DotMatrixCanvas from "@/components/ui/DotMatrixCanvas";
 import StoryDivider from "@/components/ui/StoryDivider";
 import StudioSnapshotCard from "@/components/about/StudioSnapshotCard";
+import { site } from "@/data/site";
 import styles from "./about.module.css";
 
 export const metadata = {
-  title: "Studio",
+  title: "About the Studio",
   description:
-    "CoreDigital is a software architecture studio. We take the problems that don't fit a template and build systems that hold under real weight.",
+    "CoreDigital is a senior-led software engineering studio in Jakarta building custom web platforms, AI automation, and high-performance Next.js sites for teams across Southeast Asia.",
+  alternates: {
+    canonical: `${site.url}/about`,
+  },
+  openGraph: {
+    title: "About CoreDigital — Software Engineering Studio · Jakarta",
+    description:
+      "A senior-led studio building custom web platforms, AI automation, and high-performance Next.js sites across Southeast Asia.",
+    url: `${site.url}/about`,
+    type: "website",
+  },
 };
 
 const meta = [
@@ -92,7 +103,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Stats locale="en" />
+        <Stats />
         <StoryDivider variant="horizon-light" from="#070e26" to="#ffffff" glow="cyan" flip />
 
         {/* Manifesto Section */}
@@ -140,7 +151,7 @@ export default function AboutPage() {
         </section>
 
         {/* Dark Royal-Indigo Principles Architectural Grid */}
-        <StoryDivider variant="horizon-dark" from="#f8faff" to="#0b1536" glow="violet" />
+        <StoryDivider variant="horizon-dark" from="#ffffff" to="#0b1536" glow="violet" />
         <section className={styles.principlesSection}>
           <HatchedDivider dark />
           <StadiumHeader
@@ -178,9 +189,9 @@ export default function AboutPage() {
         </section>
 
         <StoryDivider variant="horizon-light" from="#0b1536" to="#f8faff" glow="indigo" flip />
-        <WhyChooseUs locale="en" />
-        <StoryDivider variant="beam-fade" from="#f3f6ff" glow="violet" />
-        <Contact locale="en" />
+        <WhyChooseUs />
+        <StoryDivider variant="beam-fade" from="#f3f6ff" to="#ffffff" glow="violet" />
+        <Contact />
         <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
       <Footer />

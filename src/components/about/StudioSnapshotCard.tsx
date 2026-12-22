@@ -72,8 +72,8 @@ export default function StudioSnapshotCard() {
             <FaMapMarkerAlt size={14} aria-hidden="true" />
           </span>
           <div>
-            <strong>Jakarta HQ · ID &amp; SEA Reach</strong>
-            <p>Fluent in Bahasa Indonesia &amp; English for local enterprises and regional Singapore teams.</p>
+            <strong>Jakarta HQ · SEA Reach</strong>
+            <p>English-first delivery for local enterprises and regional Singapore teams.</p>
           </div>
         </div>
 

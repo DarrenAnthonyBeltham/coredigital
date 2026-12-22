@@ -1,5 +1,8 @@
+"use client";
+
 import Reveal from "./ui/Reveal";
-import { copy, type Locale } from "@/data/i18n";
+import { copy, getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import styles from "./Stats.module.css";
 
 export interface StatItem {
@@ -8,14 +11,7 @@ export interface StatItem {
   tag?: string;
 }
 
-export const defaultStats: StatItem[] = [...copy.id.stats];
-
-const TAGS_ID = [
-  "ID · SG · MY · PH · TH",
-  "Core Web Vitals",
-  "Google Lighthouse",
-  "Git & Cloud Penuh",
-];
+export const defaultStats: StatItem[] = [...copy.stats];
 
 const TAGS_EN = [
   "ID · SG · MY · PH · TH",
@@ -24,15 +20,16 @@ const TAGS_EN = [
   "Full Git & Cloud",
 ];
 
-export default function Stats({
-  items,
-  locale = "id",
-}: {
-  items?: StatItem[];
-  locale?: Locale;
-}) {
-  const isId = locale === "id";
-  const baseList: readonly StatItem[] = items ?? copy[locale].stats;
+const TAGS_ID = [
+  "ID · SG · MY · PH · TH",
+  "Core Web Vitals",
+  "Google Lighthouse",
+  "Git & Cloud Penuh",
+];
+
+export default function Stats({ items }: { items?: StatItem[] }) {
+  const { locale, isId } = useLocale();
+  const baseList: readonly StatItem[] = items ?? getCopy(locale).stats;
   const tags = isId ? TAGS_ID : TAGS_EN;
 
   return (

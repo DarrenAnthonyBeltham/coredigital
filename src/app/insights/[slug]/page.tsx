@@ -20,7 +20,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const article = getInsightBySlug(slug);
-  if (!article) return { title: "Artikel Tidak Ditemukan" };
+  if (!article) return { title: "Article Not Found" };
 
   return {
     title: article.metaTitle,
@@ -48,8 +48,10 @@ export default async function InsightDetailPage({
   if (!article) notFound();
 
   const waHref = getWhatsAppHref(
-    `Halo CoreDigital, saya membaca artikel "${article.title}" dan ingin diskusi penerapannya untuk bisnis kami.`
+    `Hi CoreDigital, I read "${article.title}" and would like to discuss applying it to our business.`
   );
+
+  const otherArticles = insightsArticles.filter((a) => a.slug !== article.slug);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -58,11 +60,12 @@ export default async function InsightDetailPage({
     description: article.description,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
-    inLanguage: "id-ID",
+    inLanguage: "en",
     author: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
+      "@type": "Person",
+      name: site.founder.name,
+      url: `${site.url}/about`,
+      sameAs: [site.founder.linkedin, site.founder.portfolio],
     },
     publisher: {
       "@type": "Organization",
@@ -80,8 +83,8 @@ export default async function InsightDetailPage({
       <JsonLd data={articleSchema} />
       <BreadcrumbSchema
         items={[
-          { name: "Beranda", path: "/" },
-          { name: "Panduan & Insight", path: "/insights" },
+          { name: "Home", path: "/" },
+          { name: "Guides & Insights", path: "/insights" },
           { name: article.metaTitle, path: `/insights/${article.slug}` },
         ]}
       />
@@ -91,18 +94,22 @@ export default async function InsightDetailPage({
           <Container>
             <Link href="/insights" className={styles.backLink}>
               <FaArrowLeft size={11} aria-hidden="true" />
-              Semua Panduan
+              All guides
             </Link>
             <div>
               <span className="eyebrow eyebrow-dark">{article.category}</span>
             </div>
             <h1 className={styles.articleTitle}>{article.title}</h1>
             <div className={styles.articleMeta}>
-              <span>CoreDigital Engineering</span>
+              <Link href="/about" style={{ textDecoration: "underline", color: "#bae6fd" }}>
+                {site.founder.name}
+              </Link>
               <span>·</span>
               <span>{article.readTime}</span>
               <span>·</span>
-              <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+              <span>
+                Last updated: <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+              </span>
             </div>
           </Container>
         </section>
@@ -112,12 +119,48 @@ export default async function InsightDetailPage({
             <div className={styles.articleLayout}>
               <article className={styles.prose}>
                 <div className={styles.takeaway}>
-                  <small>Ringkasan Utama</small>
+                  <small>Key takeaway</small>
                   <p>{article.keyTakeaway}</p>
                 </div>
 
-                {article.sections.map((section) => (
-                  <section key={section.heading} className={styles.section}>
+                <nav
+                  aria-label="Table of contents"
+                  style={{
+                    padding: "1rem 1.25rem",
+                    borderRadius: "12px",
+                    border: "1px solid var(--border)",
+                    background: "#f8faff",
+                  }}
+                >
+                  <small
+                    style={{
+                      display: "block",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.66rem",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.08em",
+                      color: "var(--accent)",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
+                    In this guide
+                  </small>
+                  <ul style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                    {article.sections.map((section, idx) => (
+                      <li key={section.heading}>
+                        <a
+                          href={`#sec-${idx + 1}`}
+                          style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--text-ink)" }}
+                        >
+                          {section.heading}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                {article.sections.map((section, idx) => (
+                  <section key={section.heading} id={`sec-${idx + 1}`} className={styles.section}>
                     <h2>{section.heading}</h2>
                     {section.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
@@ -131,14 +174,43 @@ export default async function InsightDetailPage({
                     )}
                   </section>
                 ))}
+                {otherArticles.length > 0 && (
+                  <div style={{ marginTop: "1rem", paddingTop: "1.5rem", borderTop: "1px solid var(--border)" }}>
+                    <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "var(--indigo-deep)" }}>
+                      Related guides
+                    </h2>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+                      {otherArticles.map((other) => (
+                        <Link
+                          key={other.slug}
+                          href={`/insights/${other.slug}`}
+                          style={{
+                            display: "block",
+                            padding: "1rem 1.15rem",
+                            borderRadius: "12px",
+                            border: "1px solid var(--border)",
+                            background: "#f8faff",
+                          }}
+                        >
+                          <small style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "var(--accent)", textTransform: "uppercase" }}>
+                            {other.category}
+                          </small>
+                          <strong style={{ display: "block", marginTop: "0.3rem", fontSize: "0.95rem", color: "var(--text-ink)" }}>
+                            {other.metaTitle}
+                          </strong>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </article>
 
               <aside className={styles.sidebarCard}>
-                <small>Layanan Terkait</small>
+                <small>Related service</small>
                 <h3>{article.relatedServiceLabel}</h3>
                 <p>
-                  Ingin menerapkan strategi ini di perusahaan Anda tanpa risiko
-                  template lambat? Diskusikan langsung dengan engineer senior.
+                  Want to apply this strategy at your company without the risk of
+                  a slow template? Talk directly with a senior engineer.
                 </p>
                 <div className={styles.sidebarBtns}>
                   <a
@@ -148,13 +220,13 @@ export default async function InsightDetailPage({
                     className="btn btn-inverted"
                   >
                     <FaWhatsapp size={16} aria-hidden="true" />
-                    Chat via WhatsApp
+                    Chat on WhatsApp
                   </a>
                   <Link
                     href={`/services/${article.relatedServiceSlug}`}
                     className="btn btn-dark-ghost"
                   >
-                    Lihat solusi <FaArrowRight size={11} aria-hidden="true" />
+                    View solution <FaArrowRight size={11} aria-hidden="true" />
                   </Link>
                 </div>
               </aside>

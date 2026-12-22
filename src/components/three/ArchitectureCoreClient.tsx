@@ -26,10 +26,15 @@ export default function ArchitectureCoreClient({
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsDesktop(mq.matches);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setIsDesktop(mq.matches && !reduced.matches);
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    reduced.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      reduced.removeEventListener("change", update);
+    };
   }, []);
 
   if (!isDesktop) {

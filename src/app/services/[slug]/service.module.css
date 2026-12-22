@@ -399,11 +399,25 @@
 
 /* Chapter 3: Alternating 50/50 Feature Spotlights */
 .featuresSection {
+  position: relative;
   padding-block: clamp(3.75rem, 6vw, 5.5rem);
-  background:
-    radial-gradient(ellipse 65% 50% at 88% 10%, rgba(79, 99, 255, 0.08) 0%, transparent 60%),
-    linear-gradient(180deg, #f5f7ff 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.featuresSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 50% at 88% 24%, rgba(79, 99, 255, 0.08) 0%, transparent 62%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  pointer-events: none;
+}
+
+.featuresSection > * {
+  position: relative;
+  z-index: 2;
 }
 
 .spotlights {
@@ -477,11 +491,25 @@
 
 /* Chapter 4: Rich Buyer Persona Cards */
 .personaSection {
+  position: relative;
   padding-block: clamp(3.75rem, 6vw, 5.25rem);
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
-    linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+  overflow: hidden;
+}
+
+.personaSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 15% 65%, rgba(14, 165, 233, 0.09) 0%, transparent 62%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  pointer-events: none;
+}
+
+.personaSection > * {
+  position: relative;
+  z-index: 2;
 }
 
 .personaGrid {
@@ -538,8 +566,7 @@
 /* Related Solutions (Balanced 2-Column) */
 .relatedSection {
   padding-block: clamp(3.5rem, 5.5vw, 4.75rem);
-  background: #ffffff;
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 100%);
 }
 
 .relatedGrid {
@@ -607,7 +634,7 @@
 .cta {
   position: relative;
   padding-block: clamp(3.5rem, 6vw, 5rem);
-  background: #0a1238;
+  background: #070e26;
   color: #ffffff;
   overflow: hidden;
 }

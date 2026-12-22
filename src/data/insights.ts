@@ -22,135 +22,135 @@ export interface InsightArticle {
 export const insightsArticles: InsightArticle[] = [
   {
     slug: "website-template-vs-custom-nextjs-b2b",
-    category: "Strategi Web & SEO",
-    title: "Website Template vs Custom Next.js: Mana yang Lebih Menguntungkan untuk Bisnis B2B?",
-    metaTitle: "Website Template vs Custom Next.js untuk Bisnis B2B",
+    category: "Web & SEO Strategy",
+    title: "Website Template vs Custom Next.js: Which Is More Profitable for B2B Businesses?",
+    metaTitle: "Website Template vs Custom Next.js for B2B Businesses",
     description:
-      "Perbandingan jujur website template penuh plugin vs platform custom Next.js dari sisi kecepatan, SEO Google Indonesia, keamanan, dan kepemilikan kode.",
+      "An honest comparison of plugin-heavy website templates vs a custom Next.js platform in terms of speed, Google SEO, security, and code ownership.",
     publishedAt: "2026-12-15",
-    readTime: "6 mnt baca",
+    readTime: "6 min read",
     excerpt:
-      "Kapan template masih masuk akal, dan kapan perusahaan Anda mulai rugi diam-diam akibat halaman lambat, plugin rentan, serta biaya iklan yang bocor.",
+      "When a template still makes sense, and when your company starts losing money silently to slow pages, vulnerable plugins, and leaking ad spend.",
     relatedServiceSlug: "web-platforms",
-    relatedServiceLabel: "Platform Web & SEO Performa Tinggi",
+    relatedServiceLabel: "High-Performance Web Platforms",
     keyTakeaway:
-      "Untuk bisnis B2B yang mengandalkan pencarian Google, iklan berbayar, atau integrasi internal, arsitektur custom Next.js memberikan kecepatan stabil, struktur SEO bersih, dan 100% kepemilikan tanpa biaya sewa template.",
+      "For B2B businesses that rely on Google search, paid ads, or internal integrations, a custom Next.js architecture delivers stable speed, clean SEO structure, and 100% ownership with no template rental fees.",
     sections: [
       {
-        heading: "1. Masalah tersembunyi di balik website template",
+        heading: "1. The hidden costs behind a template website",
         paragraphs: [
-          "Di awal berdiri, website berbasis template terlihat hemat dan cepat jadi. Namun begitu bisnis mulai menargetkan kata kunci kompetitif di Google atau memasang iklan berbayar, keterbatasan teknisnya langsung terasa.",
-          "Plugin yang menumpuk menambah puluhan file JavaScript dan CSS yang tidak terpakai. Hasilnya, halaman utama lambat terbuka di jaringan seluler Indonesia — membuat calon klien menutup tab sebelum membaca penawaran Anda.",
+          "At first, a template-based website looks affordable and quick to launch. But as soon as a business starts targeting competitive keywords on Google or running paid ads, its technical limitations become obvious.",
+          "Piling on plugins adds dozens of unused JavaScript and CSS files. As a result, the homepage loads slowly on mobile networks — leading prospective clients to close the tab before they even read your offer.",
         ],
         bullets: [
-          "Waktu muat halaman (LCP) sering melewati 3–5 detik di perangkat mobile",
-          "Pembaruan plugin berisiko merusak layout atau membuka celah keamanan",
-          "Sulit menghubungkan form langsung ke alur approval, CRM, atau WhatsApp terstruktur",
+          "Page load time (LCP) often exceeds 3–5 seconds on mobile devices",
+          "Plugin updates risk breaking layouts or opening security gaps",
+          "It is hard to connect forms directly to approval workflows, CRMs, or structured WhatsApp handoffs",
         ],
       },
       {
-        heading: "2. Mengapa arsitektur custom Next.js unggul untuk pertumbuhan jangka panjang",
+        heading: "2. Why a custom Next.js architecture wins for long-term growth",
         paragraphs: [
-          "Next.js App Router memungkinkan halaman dikirim sebagai HTML statis atau hybrid super ringan langsung dari edge server. Pengunjung dan crawler Google menerima konten utama seketika tanpa menunggu browser mengeksekusi plugin berat.",
-          "Selain kecepatan, tim Anda mendapatkan kontrol penuh atas metadata per halaman, schema JSON-LD, struktur multi-bahasa ID/EN, dan event tracking konversi WhatsApp maupun formulir.",
+          "Next.js App Router lets pages be delivered as static or hybrid HTML, ultra-lightweight, straight from edge servers. Visitors and Google crawlers receive the main content instantly without waiting for the browser to execute heavy plugins.",
+          "Beyond speed, your team gets full control over per-page metadata, JSON-LD schema, clean URL structure, and conversion tracking events for WhatsApp and forms.",
         ],
         bullets: [
-          "Standar produksi <1.2s LCP dan skor Lighthouse 95+",
-          "Struktur URL, heading, dan schema SEO terkontrol penuh",
-          "Source code, domain, dan akun cloud 100% menjadi milik perusahaan Anda",
+          "Production standard of <1.2s LCP and a Lighthouse score of 95+",
+          "Fully controlled URL, heading, and SEO schema structure",
+          "Source code, domain, and cloud accounts are 100% owned by your company",
         ],
       },
       {
-        heading: "3. Kapan saatnya perusahaan Anda beralih?",
+        heading: "3. When should your company make the switch?",
         paragraphs: [
-          "Jika website hanya berfungsi sebagai kartu nama statis tanpa target organik maupun iklan, template sederhana mungkin masih cukup. Namun bila Anda ingin website bekerja sebagai saluran prospek utama, redesign ke arsitektur custom jauh lebih efisien dalam jangka panjang.",
-          "Mulailah dengan audit teknis halaman yang saat ini menghasilkan trafik paling banyak, lalu susun ulang alur konversi menuju WhatsApp atau formulir konsultasi yang ringkas.",
+          "If your website only serves as a static business card with no organic or paid targets, a simple template may still be enough. But if you want your website to work as a primary lead-generation channel, redesigning on a custom architecture is far more efficient in the long run.",
+          "Start with a technical audit of the pages that currently generate the most traffic, then rebuild the conversion flow toward WhatsApp or a concise consultation form.",
         ],
       },
     ],
   },
   {
-    slug: "otomasi-input-invoice-approval-ai-ocr",
-    category: "Otomasi AI & Operasional",
-    title: "Cara Mengotomasi Input Invoice & Approval Pembelian dengan AI OCR",
-    metaTitle: "Otomasi Input Invoice & Approval Pembelian dengan AI OCR",
+    slug: "invoice-ocr-approval-automation",
+    category: "AI & Operations Automation",
+    title: "How to Automate Invoice Entry & Purchase Approvals with AI OCR",
+    metaTitle: "AI OCR Invoice Automation & Purchase Approval Workflow",
     description:
-      "Panduan praktis memangkas input manual faktur/PO menggunakan AI OCR, alur persetujuan berjenjang berbasis peran, dan integrasi pencairan vendor.",
+      "A practical guide to cutting manual invoice/PO entry with AI OCR, role-based multi-level approval workflows, and vendor payout integrations.",
     publishedAt: "2026-12-10",
-    readTime: "7 mnt baca",
+    readTime: "7 min read",
     excerpt:
-      "Berhenti mengejar tanda tangan lewat grup chat dan mengetik ulang PDF faktur ke Excel. Begini alur otomasi invoice modern dari unggah hingga pencairan.",
+      "Stop chasing signatures in group chats and retyping PDF invoices into Excel. Here is how a modern invoice automation workflow runs from upload to payout.",
     relatedServiceSlug: "ai-automation",
-    relatedServiceLabel: "Aplikasi Internal & Otomasi AI",
+    relatedServiceLabel: "Custom Internal Tools & AI Automation",
     keyTakeaway:
-      "Menggabungkan AI OCR dengan antrean approval berjenjang menghilangkan salah ketik nominal, mempercepat proses keuangan, dan menciptakan jejak audit otomatis bagi manajemen.",
+      "Combining AI OCR with a multi-level approval queue eliminates amount entry errors, speeds up finance operations, and creates an automatic audit trail for management.",
     sections: [
       {
-        heading: "1. Titik macet paling mahal di tim keuangan & procurement",
+        heading: "1. The most expensive bottlenecks in finance & procurement teams",
         paragraphs: [
-          "Setiap kali perusahaan tumbuh, volume invoice vendor, nota operasional, dan purchase order meningkat tajam. Ketika semuanya masih diketik ulang dari foto atau PDF ke spreadsheet, risiko selisih angka dan pembayaran ganda ikut naik.",
-          "Masalah kedua adalah visibilitas approval: manajer lupa membalas pesan di grup chat, sehingga vendor menunggu kepastian dan tim finance harus mengecek status satu per satu.",
+          "As a company grows, the volume of vendor invoices, operational receipts, and purchase orders rises sharply. When all of it is still retyped from photos or PDFs into spreadsheets, the risk of mismatched figures and duplicate payments climbs with it.",
+          "The second problem is approval visibility: managers forget to reply in group chats, so vendors wait for certainty and finance teams have to check statuses one by one.",
         ],
       },
       {
-        heading: "2. Empat tahap alur otomasi end-to-end",
+        heading: "2. The four stages of an end-to-end automation workflow",
         paragraphs: [
-          "Sistem otomasi internal yang rapi tidak harus langsung mengganti seluruh ERP Anda. Fokuslah terlebih dahulu pada satu alur bervolume tinggi:",
+          "A well-designed internal automation system does not have to replace your entire ERP right away. Start by focusing on a single high-volume workflow:",
         ],
         bullets: [
-          "Ekstraksi Otomatis (AI OCR): Unggah PDF/foto invoice, sistem membaca nama vendor, nomor faktur, tanggal jatuh tempo, PPN, dan total secara otomatis.",
-          "Validasi & Approval Berjenjang: Aturan nominal menentukan siapa yang harus menyetujui (Supervisor → Manajer Keuangan → Direktur) lengkap dengan notifikasi.",
-          "Kontrol Akses (RBAC): Setiap divisi hanya melihat dokumen sesuai wewenang, bukan satu file Excel bersama yang bebas diubah.",
-          "Pencairan & Log Audit: Setelah disetujui, instruksi pembayaran terhubung ke payment gateway atau ekspor akuntansi rapi beserta riwayat waktu.",
+          "Automatic Extraction (AI OCR): Upload invoice PDFs or photos, and the system reads the vendor name, invoice number, due date, VAT, and total automatically.",
+          "Validation & Multi-Level Approval: Amount rules determine who must approve (Supervisor → Finance Manager → Director), complete with notifications.",
+          "Access Control (RBAC): Each division only sees documents within its authority, instead of one shared, freely editable Excel file.",
+          "Payout & Audit Log: Once approved, payment instructions connect to a payment gateway or a clean accounting export with a complete timestamp history.",
         ],
       },
       {
-        heading: "3. Mulai kecil, ukur dampaknya, lalu perluas",
+        heading: "3. Start small, measure the impact, then scale",
         paragraphs: [
-          "Pendekatan terbaik adalah membangun modul inti yang langsung dipakai tim finance harian terlebih dahulu. Setelah input manual berkurang drastis dan status persetujuan transparan, Anda dapat memperluasnya ke manajemen kontrak, inventori, atau portal vendor mandiri.",
+          "The best approach is to build a core module that the finance team uses daily right away. Once manual entry drops sharply and approval status is transparent, you can expand into contract management, inventory, or a self-service vendor portal.",
         ],
       },
     ],
   },
   {
     slug: "checklist-core-web-vitals-seo-teknis",
-    category: "SEO Teknis & Performa",
-    title: "Checklist Core Web Vitals & SEO Teknis Agar Website Cepat Muncul di Google",
-    metaTitle: "Checklist Core Web Vitals & SEO Teknis Indonesia",
+    category: "Technical SEO & Performance",
+    title: "Core Web Vitals & Technical SEO Checklist to Get Your Website Ranking Fast on Google",
+    metaTitle: "Core Web Vitals & Technical SEO Checklist",
     description:
-      "Checklist praktis optimasi LCP, INP, CLS, sitemap.xml, schema JSON-LD, dan struktur halaman multi-bahasa ID/EN untuk meningkatkan peringkat organik.",
+      "A practical checklist for optimizing LCP, INP, CLS, sitemap.xml, JSON-LD schema, and site architecture to improve organic rankings.",
     publishedAt: "2026-12-05",
-    readTime: "5 mnt baca",
+    readTime: "5 min read",
     excerpt:
-      "Google menilai pengalaman halaman secara nyata. Gunakan daftar periksa ini untuk memastikan fondasi teknis website bisnis Anda tidak menghambat trafik organik.",
+      "Google evaluates real-world page experience. Use this checklist to make sure your business website's technical foundation isn't holding back organic traffic.",
     relatedServiceSlug: "performance-seo",
     relatedServiceLabel: "Core Web Vitals & SEO",
     keyTakeaway:
-      "SEO teknis yang bersih bukan trik rahasia — kombinasi kecepatan mobile, metadata akurat per halaman, schema terstruktur, dan tautan internal yang jelas adalah fondasi peringkat stabil.",
+      "Clean technical SEO isn't a secret trick — a combination of mobile speed, accurate per-page metadata, structured schema, and clear internal links is the foundation for stable rankings.",
     sections: [
       {
-        heading: "1. Performa & Core Web Vitals di perangkat seluler",
+        heading: "1. Performance & Core Web Vitals on mobile devices",
         paragraphs: [
-          "Mayoritas pencari B2B maupun konsumen di Indonesia membuka hasil Google dari ponsel. Karena itu, optimasi kecepatan harus mengutamakan layar mobile, bukan hanya layar desktop berkecepatan tinggi.",
+          "Most B2B and consumer searchers open Google results on their phones. That's why speed optimization should prioritize mobile screens, not just high-speed desktop displays.",
         ],
         bullets: [
-          "LCP (Largest Contentful Paint) di bawah 1.2–2.0 detik dengan gambar terkompresi modern (WebP/AVIF)",
-          "CLS (Cumulative Layout Shift) mendekati 0 — beri dimensi eksplisit pada gambar, ikon, dan slot embed",
-          "Tunda skrip berat seperti widget 3D atau analitik agar tidak memblokir tampilan awal",
+          "LCP (Largest Contentful Paint) under 1.2–2.0 seconds with modern compressed images (WebP/AVIF)",
+          "CLS (Cumulative Layout Shift) close to 0 — give explicit dimensions to images, icons, and embed slots",
+          "Defer heavy scripts like 3D widgets or analytics so they don't block the initial render",
         ],
       },
       {
-        heading: "2. Metadata, Canonical, dan Multi-Bahasa ID / EN",
+        heading: "2. Metadata, Canonical Tags & International Targeting",
         paragraphs: [
-          "Setiap layanan dan solusi bisnis idealnya memiliki halaman khusus yang dapat dirayapi Google — bukan hanya bertumpuk dalam satu halaman panjang. Beri <title>, <meta description>, dan struktur heading H1–H3 yang menjawab niat pencarian secara spesifik.",
-          "Jika Anda menyasar pasar Indonesia sekaligus Singapura/regional, gunakan tautan canonical yang tegas serta penanda hreflang id / en agar mesin pencari menampilkan bahasa yang tepat bagi tiap pengunjung.",
+          "Every service and business solution should ideally have its own crawlable page on Google — not just be stacked into one long page. Provide a <title>, <meta description>, and an H1–H3 heading structure that answers search intent specifically.",
+          "If you target international or regional markets, use strict canonical links and hreflang tags so search engines show the right language to each visitor.",
         ],
       },
       {
-        heading: "3. Schema JSON-LD & Pengukuran Konversi",
+        heading: "3. JSON-LD Schema & Conversion Measurement",
         paragraphs: [
-          "Lengkapi halaman dengan structured data Organization, LocalBusiness, Service, FAQPage, serta BreadcrumbList agar tampilan di hasil pencarian lebih informatif.",
-          "Terakhir, pastikan setiap klik WhatsApp, booking meeting, dan pengiriman formulir tercatat rapi di GA4/GTM sehingga Anda tahu halaman mana yang benar-benar mendatangkan prospek.",
+          "Complete your pages with Organization, LocalBusiness, Service, FAQPage, and BreadcrumbList structured data so search results appear more informative.",
+          "Finally, make sure every WhatsApp click, meeting booking, and form submission is cleanly tracked in GA4/GTM so you know which pages actually bring in leads.",
         ],
       },
     ],

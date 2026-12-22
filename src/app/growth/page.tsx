@@ -19,56 +19,56 @@ import { getWhatsAppHref, site } from "@/data/site";
 import styles from "./growth.module.css";
 
 const capabilities = [
-  "SEO Teknis",
-  "Funnel Next.js",
-  "Otomasi Prospek",
-  "Audit Core Web Vitals",
-  "Integrasi CRM & WA",
-  "Tracking GA4 & GTM",
+  "Technical SEO",
+  "Next.js Funnels",
+  "Lead Automation",
+  "Core Web Vitals Audits",
+  "CRM & WhatsApp Integration",
+  "GA4 & GTM Tracking",
 ];
 
 const services = [
   {
     icon: <FaCrosshairs />,
-    title: "Landing page berkonversi tinggi",
-    text: "Halaman kampanye super cepat dengan hierarki pesan tajam, dirancang agar pengunjung langsung menghubungi WhatsApp atau mengisi formulir.",
+    title: "High-converting landing pages",
+    text: "Sub-second campaign pages with a sharp message hierarchy, built to push visitors straight into WhatsApp or a short form.",
     span: "wide",
   },
   {
     icon: <FaSearchDollar />,
-    title: "SEO teknis & arsitektur",
-    text: "Perbaikan struktur URL, metadata, heading, schema JSON-LD, dan Core Web Vitals agar website mudah diindeks dan bersaing di Google Indonesia.",
+    title: "Technical SEO & architecture",
+    text: "URL structure, metadata, headings, JSON-LD schema, and Core Web Vitals fixes so your site is easy to index and competitive in search.",
     span: "accent",
   },
   {
     icon: <FaCogs />,
-    title: "Otomasi routing prospek",
-    text: "Setiap prospek dari form atau landing page otomatis terformat ke WhatsApp, email, atau webhook CRM tanpa input ulang manual.",
+    title: "Lead routing automation",
+    text: "Every lead from a form or landing page is automatically formatted into WhatsApp, email, or a CRM webhook — no manual re-entry.",
     span: "third",
   },
   {
     icon: <FaChartBar />,
-    title: "Tracking GA4 & GTM rapi",
-    text: "Ukur klik WhatsApp, booking call, dan pengiriman formulir agar anggaran iklan dan SEO Anda bertumpu pada data nyata.",
+    title: "Clean GA4 & GTM tracking",
+    text: "Measure WhatsApp clicks, booked calls, and form submissions so ad spend and SEO rest on real data.",
     span: "third",
   },
   {
     icon: <FaDatabase />,
-    title: "Integrasi CRM & API",
-    text: "Hubungkan funnel web Anda dengan spreadsheet, HubSpot, sistem internal, atau pipeline penjualan Anda secara aman.",
+    title: "CRM & API integration",
+    text: "Connect your web funnel to spreadsheets, HubSpot, internal systems, or your sales pipeline securely.",
     span: "third",
   },
 ];
 
 const advantage = [
-  "Kecepatan <1.2s LCP & skor 95+ Lighthouse di Next.js",
-  "Event tracking GA4/GTM rapi untuk setiap klik WhatsApp & form",
-  "Integrasi langsung ke alur kerja sales & 100% milik perusahaan Anda",
+  "Sub-1.2s LCP and 95+ Lighthouse scores on Next.js",
+  "Clean GA4/GTM event tracking on every WhatsApp click and form",
+  "Direct integration into your sales workflow — 100% owned by your company",
 ];
 
 export default function GrowthHome() {
   const waHref = getWhatsAppHref(
-    "Halo CoreDigital, saya ingin diskusi audit SEO teknis & optimasi konversi website kami."
+    "Hi CoreDigital, I'd like to discuss a technical SEO audit and conversion optimization for our website."
   );
 
   return (
@@ -81,10 +81,10 @@ export default function GrowthHome() {
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
             <Link href="/contact" className={styles.byline}>
-              Kontak
+              Contact
             </Link>
             <Link href="/" className={styles.byline}>
-              Oleh CoreDigital <span aria-hidden="true">↗</span>
+              By CoreDigital <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </Container>
@@ -101,29 +101,29 @@ export default function GrowthHome() {
         <Container>
           <div className={styles.heroGrid}>
             <div>
-              <p className="eyebrow">SEO &amp; Optimasi Konversi</p>
+              <p className="eyebrow">SEO &amp; Conversion Optimization</p>
               <h1 className={styles.heroTitle}>
-                Trafik itu penting.
+                Traffic matters.
                 <br />
-                <em>Prospek nyata</em> lebih utama.
+                <em>Real pipeline</em> matters more.
               </h1>
             </div>
             <div className={styles.heroSide}>
               <p className={styles.heroLead}>
-                Kami menggabungkan engineering web modern, SEO teknis, dan
-                pelacakan konversi rapi agar website Anda bukan sekadar brosur
-                online — melainkan mesin prospek bisnis.
+                We combine modern web engineering, technical SEO, and clean
+                conversion tracking so your website becomes a lead engine — not
+                just an online brochure.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
                 <AuditCTA variant="button" />
                 <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-ghost">
                   <FaWhatsapp size={16} aria-hidden="true" />
-                  Chat WhatsApp
+                  Chat on WhatsApp
                 </a>
               </div>
               <dl className={styles.heroStats}>
                 <div>
-                  <dt>Standar LCP</dt>
+                  <dt>LCP standard</dt>
                   <dd>&lt;1.2s</dd>
                 </div>
                 <div>
@@ -153,13 +153,13 @@ export default function GrowthHome() {
 
       <Section id="services" className={styles.section}>
         <SectionHeading
-          eyebrow="Kapabilitas"
+          eyebrow="Capabilities"
           title={
             <>
-              Pertumbuhan yang <em>terukur.</em>
+              Growth you can <em>measure.</em>
             </>
           }
-          lead="Tanpa template berat dan plugin berlebihan — fokus pada kecepatan, struktur SEO bersih, dan alur konversi yang memudahkan calon klien."
+          lead="No heavy templates or bloated plugins — just speed, clean SEO structure, and conversion flows that make it easy for prospects to reach you."
         />
 
         <div className={styles.bento}>
@@ -187,11 +187,11 @@ export default function GrowthHome() {
         <Container>
           <div className={styles.advantageGrid}>
             <Reveal>
-              <span className="eyebrow">Keunggulan Teknis</span>
+              <span className="eyebrow">Technical Advantage</span>
               <h2 className={styles.advTitle}>
-                Bukan sekadar teori.
+                Not just theory.
                 <br />
-                Kami <em>eksekusi.</em>
+                We <em>execute.</em>
               </h2>
               <ul className={styles.advList}>
                 {advantage.map((item, i) => (
@@ -208,12 +208,12 @@ export default function GrowthHome() {
                 <div className={styles.advGlow} aria-hidden="true" />
                 <FaBolt className={styles.advBolt} />
                 <span className={styles.advPanelTitle}>
-                  Dibangun oleh
+                  Built by
                   <br />
                   CoreDigital
                 </span>
                 <span className={styles.advPanelFoot}>
-                  Kecepatan × Konversi × SEO
+                  Speed × Conversion × SEO
                 </span>
               </div>
             </Reveal>
@@ -224,9 +224,9 @@ export default function GrowthHome() {
       <section id="audit" className={styles.audit}>
         <Container>
           <Reveal>
-            <span className="eyebrow">Audit Gratis</span>
+            <span className="eyebrow">Free audit</span>
             <h2 className={styles.auditTitle}>
-              Cek performa <em>website Anda.</em>
+              Check your website&apos;s <em>performance.</em>
             </h2>
             <div className={styles.auditForm}>
               <AuditCTA variant="inline-form" />
@@ -242,7 +242,7 @@ export default function GrowthHome() {
             <span>SEO &amp; Conversion</span>
           </div>
           <p className={styles.footerCopy}>
-            © {new Date().getFullYear()} — bagian dari{" "}
+            © {new Date().getFullYear()} — part of{" "}
             <Link href="/" className={styles.footerLink}>
               {site.name}
             </Link>

@@ -13,62 +13,52 @@ import {
   FaLock,
 } from "react-icons/fa";
 import { getWhatsAppHref } from "@/data/site";
-import type { Locale } from "@/data/i18n";
-import { trackEvent } from "@/lib/track";
+import { getUtmParams, trackEvent } from "@/lib/track";
 import styles from "./ScopeBuilder.module.css";
 
 interface PillarOption {
   id: string;
-  labelId: string;
-  labelEn: string;
-  descId: string;
-  descEn: string;
+  label: string;
+  desc: string;
   icon: typeof FaGlobeAsia;
 }
 
 const PILLARS: PillarOption[] = [
   {
-    id: "Website Bisnis & SEO",
-    labelId: "Website Bisnis & SEO",
-    labelEn: "Business Website & SEO",
-    descId: "Company profile Next.js cepat, multi-bahasa, & siap ranking Google.",
-    descEn: "Fast Next.js corporate site, multi-locale, built to rank & convert.",
+    id: "Business Website & SEO",
+    label: "Business Website & SEO",
+    desc: "Fast Next.js corporate site, multi-locale, built to rank & convert.",
     icon: FaGlobeAsia,
   },
   {
-    id: "Aplikasi Web & Otomasi AI",
-    labelId: "Aplikasi Web & Otomasi AI",
-    labelEn: "Web App & AI Automation",
-    descId: "Portal internal, AI OCR invoice, approval berjenjang & dashboard KPI.",
-    descEn: "Internal portals, AI OCR invoicing, multi-tier approvals & dashboards.",
+    id: "Web App & AI Automation",
+    label: "Web App & AI Automation",
+    desc: "Internal portals, AI OCR invoicing, multi-tier approvals & dashboards.",
     icon: FaRobot,
   },
   {
-    id: "E-Commerce & Katalog",
-    labelId: "E-Commerce & Katalog",
-    labelEn: "E-Commerce & Catalog",
-    descId: "Marketplace, katalog B2B/agen, checkout mobile cepat & tracking funnel.",
-    descEn: "Marketplaces, B2B catalogs, mobile-first checkout & funnel tracking.",
+    id: "E-Commerce & Catalog",
+    label: "E-Commerce & Catalog",
+    desc: "Marketplaces, B2B catalogs, mobile-first checkout & funnel tracking.",
     icon: FaShoppingCart,
   },
 ];
 
 const FEATURES = [
-  { id: "Multi-bahasa ID/EN", idLabel: "Multi-bahasa ID/EN", enLabel: "Multi-locale ID/EN" },
-  { id: "AI OCR Dokumen", idLabel: "AI OCR Dokumen", enLabel: "AI Document OCR" },
-  { id: "Approval Berjenjang", idLabel: "Approval Berjenjang", enLabel: "Multi-tier Approvals" },
-  { id: "Payment Gateway", idLabel: "Payment Gateway", enLabel: "Payment Gateway" },
-  { id: "Dashboard KPI", idLabel: "Dashboard KPI", enLabel: "KPI Dashboard" },
-  { id: "Integrasi WhatsApp", idLabel: "Integrasi WhatsApp", enLabel: "WhatsApp Integration" },
+  { id: "Multi-market localization", label: "Multi-market localization" },
+  { id: "AI Document OCR", label: "AI Document OCR" },
+  { id: "Multi-tier Approvals", label: "Multi-tier Approvals" },
+  { id: "Payment Gateway", label: "Payment Gateway" },
+  { id: "KPI Dashboard", label: "KPI Dashboard" },
+  { id: "WhatsApp Integration", label: "WhatsApp Integration" },
 ];
 
-export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
-  const isId = locale === "id";
+export default function ScopeBuilder() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedPillar, setSelectedPillar] = useState<string>(PILLARS[0].id);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
-    "Multi-bahasa ID/EN",
-    "Integrasi WhatsApp",
+    "Multi-market localization",
+    "WhatsApp Integration",
   ]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -86,19 +76,7 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
   };
 
   const buildSummaryText = () => {
-    const featText =
-      selectedFeatures.length > 0 ? selectedFeatures.join(", ") : isId ? "Belum ditentukan" : "TBD";
-    if (isId) {
-      return [
-        "Halo CoreDigital, saya ingin minta proposal privat untuk:",
-        `• Kebutuhan: ${selectedPillar}`,
-        `• Fitur utama: ${featText}`,
-        name ? `• Nama: ${name}` : null,
-        company ? `• Perusahaan: ${company}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
-    }
+    const featText = selectedFeatures.length > 0 ? selectedFeatures.join(", ") : "TBD";
     return [
       "Hi CoreDigital, I'd like a private proposal for:",
       `• Focus: ${selectedPillar}`,
@@ -128,15 +106,14 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
           whatsapp,
           company,
           service: selectedPillar,
+          features: selectedFeatures,
+          utm: getUtmParams(),
           message: buildSummaryText(),
         }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string; whatsappUrl?: string };
       if (!res.ok || !data.ok) {
-        setErrorMsg(
-          data.error ||
-            (isId ? "Gagal mengirim brief. Coba kirim via WhatsApp." : "Could not send brief. Try WhatsApp directly.")
-        );
+        setErrorMsg(data.error || "Could not send brief. Try WhatsApp directly.");
         setSubmitting(false);
         return;
       }
@@ -146,14 +123,9 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
         source: "scope_builder",
         pillar: selectedPillar,
         feature_count: selectedFeatures.length,
-        locale,
       });
     } catch {
-      setErrorMsg(
-        isId
-          ? "Koneksi bermasalah. Anda dapat mengirim ringkasan ini langsung via WhatsApp."
-          : "Network error. You can send this summary straight on WhatsApp."
-      );
+      setErrorMsg("Network error. You can send this summary straight on WhatsApp.");
     } finally {
       setSubmitting(false);
     }
@@ -173,24 +145,12 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
     <section id="scope-builder" className={styles.section}>
       <div className={styles.rail}>
         <div className={styles.head}>
-          <span className="eyebrow">
-            {isId ? "Simulasi Kebutuhan · 30 Detik" : "Interactive Brief · 30 Seconds"}
-          </span>
+          <span className="eyebrow">Interactive Brief · 30 Seconds</span>
           <h2 className={styles.title}>
-            {isId ? (
-              <>
-                Susun ringkasan proyek <em>tanpa ribet.</em>
-              </>
-            ) : (
-              <>
-                Build your project brief <em>in 3 steps.</em>
-              </>
-            )}
+            Build your project brief <em>in 3 steps.</em>
           </h2>
           <p className={styles.sub}>
-            {isId
-              ? "Pilih jenis solusi dan fitur yang Anda butuhkan. Estimasi & arsitektur kami kirim secara privat tanpa publikasi harga massal."
-              : "Pick your solution type and target modules. We reply with an honest architecture read and private quote."}
+            Pick your solution type and target modules. We reply with an honest architecture read and private quote.
           </p>
         </div>
 
@@ -199,9 +159,9 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
           <div className={styles.cardTop}>
             <div className={styles.steps}>
               {[
-                { n: 1, idLabel: "01. Jenis Solusi", enLabel: "01. Solution" },
-                { n: 2, idLabel: "02. Fitur Utama", enLabel: "02. Features" },
-                { n: 3, idLabel: "03. Kirim Brief", enLabel: "03. Send Brief" },
+                { n: 1, label: "01. Solution" },
+                { n: 2, label: "02. Features" },
+                { n: 3, label: "03. Send Brief" },
               ].map((item) => (
                 <button
                   key={item.n}
@@ -214,13 +174,13 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                   }`.trim()}
                 >
                   {step > item.n && <FaCheck size={10} aria-hidden="true" />}
-                  {isId ? item.idLabel : item.enLabel}
+                  {item.label}
                 </button>
               ))}
             </div>
             <span className={styles.privateBadge}>
               <FaLock size={10} aria-hidden="true" />
-              {isId ? "Penawaran Privat · Siap NDA" : "Private Quote · NDA-Ready"}
+              Private Quote · NDA-Ready
             </span>
           </div>
 
@@ -239,13 +199,9 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                   <span className={styles.successIcon}>
                     <FaCheck size={20} aria-hidden="true" />
                   </span>
-                  <h3>
-                    {isId ? "Ringkasan kebutuhan siap!" : "Your brief is ready!"}
-                  </h3>
+                  <h3>Your brief is ready!</h3>
                   <p>
-                    {isId
-                      ? "Kami sudah menerima data Anda. Klik tombol di bawah untuk langsung melanjutkan diskusi dengan engineer senior di WhatsApp."
-                      : "We've logged your brief. Continue in WhatsApp for the fastest direct reply from a senior engineer."}
+                    We&apos;ve logged your brief. Continue in WhatsApp for the fastest direct reply from a senior engineer.
                   </p>
                   <div className={styles.successActions}>
                     <a
@@ -256,10 +212,10 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                       onClick={() => trackEvent("whatsapp_click", { source: "scope_builder_handoff" })}
                     >
                       <FaWhatsapp size={16} aria-hidden="true" />
-                      {isId ? "Buka Ringkasan di WhatsApp →" : "Open Summary in WhatsApp →"}
+                      Open Summary in WhatsApp →
                     </a>
                     <button type="button" onClick={reset} className="btn btn-ghost">
-                      {isId ? "Buat brief baru" : "Start another"}
+                      Start another
                     </button>
                   </div>
                 </motion.div>
@@ -285,22 +241,20 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                           <span className={styles.pillarIcon}>
                             <Icon size={18} aria-hidden="true" />
                           </span>
-                          <strong>{isId ? p.labelId : p.labelEn}</strong>
-                          <p>{isId ? p.descId : p.descEn}</p>
+                          <strong>{p.label}</strong>
+                          <p>{p.desc}</p>
                         </button>
                       );
                     })}
                   </div>
                   <div className={styles.navRow}>
-                    <span className={styles.hint}>
-                      {isId ? "Langkah 1 dari 3" : "Step 1 of 3"}
-                    </span>
+                    <span className={styles.hint}>Step 1 of 3</span>
                     <button
                       type="button"
                       className="btn btn-primary"
                       onClick={() => setStep(2)}
                     >
-                      {isId ? "Pilih fitur utama" : "Select features"}
+                      Select features
                       <FaArrowRight size={12} aria-hidden="true" />
                     </button>
                   </div>
@@ -314,9 +268,7 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                   transition={{ duration: 0.2 }}
                 >
                   <p className={styles.stepPrompt}>
-                    {isId
-                      ? `Pilih modul yang relevan untuk ${selectedPillar}:`
-                      : `Toggle the modules relevant to ${selectedPillar}:`}
+                    Toggle the modules relevant to {selectedPillar}:
                   </p>
                   <div className={styles.chipGrid}>
                     {FEATURES.map((f) => {
@@ -331,7 +283,7 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                           <span className={styles.chipCheck}>
                             {active && <FaCheck size={9} aria-hidden="true" />}
                           </span>
-                          {isId ? f.idLabel : f.enLabel}
+                          {f.label}
                         </button>
                       );
                     })}
@@ -343,14 +295,14 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                       onClick={() => setStep(1)}
                     >
                       <FaArrowLeft size={11} aria-hidden="true" />
-                      {isId ? "Kembali" : "Back"}
+                      Back
                     </button>
                     <button
                       type="button"
                       className="btn btn-primary"
                       onClick={() => setStep(3)}
                     >
-                      {isId ? "Lanjut kirim brief" : "Continue to send"}
+                      Continue to send
                       <FaArrowRight size={12} aria-hidden="true" />
                     </button>
                   </div>
@@ -366,32 +318,30 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                 >
                   <div className={styles.summaryStrip}>
                     <div>
-                      <small>{isId ? "PILIHAN ANDA" : "YOUR SCOPE"}</small>
+                      <small>YOUR SCOPE</small>
                       <strong>{selectedPillar}</strong>
                     </div>
                     <p>
                       {selectedFeatures.length > 0
                         ? selectedFeatures.join(" · ")
-                        : isId
-                          ? "Fitur disesuaikan saat diskusi"
-                          : "Features scoped during discovery"}
+                        : "Features scoped during discovery"}
                     </p>
                   </div>
 
                   <div className={styles.inputGrid}>
                     <div className={styles.field}>
-                      <label htmlFor="sb-name">{isId ? "Nama" : "Name"}</label>
+                      <label htmlFor="sb-name">Name</label>
                       <input
                         id="sb-name"
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder={isId ? "Budi Santoso" : "Jane Doe"}
+                        placeholder="Jane Doe"
                       />
                     </div>
                     <div className={styles.field}>
-                      <label htmlFor="sb-email">{isId ? "Email kerja" : "Work email"}</label>
+                      <label htmlFor="sb-email">Work email</label>
                       <input
                         id="sb-email"
                         type="email"
@@ -402,7 +352,7 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                       />
                     </div>
                     <div className={styles.field}>
-                      <label htmlFor="sb-wa">{isId ? "No. WhatsApp" : "WhatsApp"}</label>
+                      <label htmlFor="sb-wa">WhatsApp</label>
                       <input
                         id="sb-wa"
                         type="tel"
@@ -412,13 +362,13 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                       />
                     </div>
                     <div className={styles.field}>
-                      <label htmlFor="sb-company">{isId ? "Perusahaan" : "Company"}</label>
+                      <label htmlFor="sb-company">Company</label>
                       <input
                         id="sb-company"
                         type="text"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        placeholder={isId ? "PT / Brand Anda" : "Company / Brand"}
+                        placeholder="Company / Brand"
                       />
                     </div>
                   </div>
@@ -432,7 +382,7 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                       onClick={() => setStep(2)}
                     >
                       <FaArrowLeft size={11} aria-hidden="true" />
-                      {isId ? "Ubah fitur" : "Edit features"}
+                      Edit features
                     </button>
                     <div className={styles.finalBtns}>
                       <a
@@ -445,20 +395,14 @@ export default function ScopeBuilder({ locale = "id" }: { locale?: Locale }) {
                         }
                       >
                         <FaWhatsapp size={15} aria-hidden="true" />
-                        {isId ? "Kirim via WA" : "Send on WA"}
+                        Send on WA
                       </a>
                       <button
                         type="submit"
                         disabled={submitting}
                         className="btn btn-primary"
                       >
-                        {submitting
-                          ? isId
-                            ? "Mengirim…"
-                            : "Sending…"
-                          : isId
-                            ? "Minta Proposal Privat →"
-                            : "Request Private Quote →"}
+                        {submitting ? "Sending…" : "Request Private Quote →"}
                       </button>
                     </div>
                   </div>

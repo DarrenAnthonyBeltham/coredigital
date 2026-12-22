@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "CoreDigital — Jasa Pembuatan Website Custom & Otomasi Bisnis · Jakarta & SEA";
+export const alt = "CoreDigital — Custom Web Development & AI Automation · Jakarta & SEA";
 export const size = {
   width: 1200,
   height: 630,
@@ -101,8 +101,8 @@ export default function OpenGraphImage() {
               flexDirection: "column",
             }}
           >
-            <span>Aplikasi Web Custom &amp; Otomasi</span>
-            <span style={{ color: "#85d8f8" }}>untuk menskalakan bisnis.</span>
+            <span>Custom web apps &amp; automation</span>
+            <span style={{ color: "#85d8f8" }}>built to scale operations.</span>
           </div>
           <div
             style={{
@@ -112,8 +112,8 @@ export default function OpenGraphImage() {
               maxWidth: "840px",
             }}
           >
-            Platform Next.js berkecepatan tinggi, alur kerja AI OCR, dan desain
-            konversi — tanpa birokrasi agensi.
+            High-performance Next.js platforms, AI OCR workflows, and
+            conversion-focused design — without agency bloat.
           </div>
         </div>
 
@@ -129,10 +129,10 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: "44px" }}>
             {[
-              { v: "5", l: "Pasar SEA" },
+              { v: "5", l: "SEA markets" },
               { v: "<1.2s", l: "Production LCP" },
               { v: "95+", l: "Lighthouse Perf" },
-              { v: "100%", l: "Milik klien" },
+              { v: "100%", l: "Client-owned" },
             ].map((item) => (
               <div key={item.l} style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span style={{ fontSize: "30px", fontWeight: 700, color: "#85d8f8" }}>
@@ -158,7 +158,7 @@ export default function OpenGraphImage() {
               color: "#ffffff",
             }}
           >
-            Menerima Proyek Q1 2027 →
+            Accepting Q1 2027 projects →
           </div>
         </div>
       </div>

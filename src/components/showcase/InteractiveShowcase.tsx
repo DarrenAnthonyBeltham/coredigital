@@ -1,16 +1,18 @@
+"use client";
+
 import { FaWhatsapp } from "react-icons/fa";
 import { getWhatsAppHref } from "@/data/site";
-import type { Locale } from "@/data/i18n";
+import { useLocale } from "../LocaleProvider";
 import HatchedDivider from "../ui/HatchedDivider";
 import StadiumHeader from "../ui/StadiumHeader";
 import SyncedDeviceFlow from "./SyncedDeviceFlow";
 import styles from "./InteractiveShowcase.module.css";
 
-export default function InteractiveShowcase({ locale = "id" }: { locale?: Locale }) {
-  const isId = locale === "id";
+export default function InteractiveShowcase() {
+  const { isId } = useLocale();
   const waHref = getWhatsAppHref(
     isId
-      ? "Halo CoreDigital, saya tertarik membangun alur otomasi HP ke dashboard untuk bisnis kami."
+      ? "Halo CoreDigital, saya tertarik membangun alur kerja otomasi HP ke dashboard untuk bisnis kami."
       : "Hi CoreDigital, I'm interested in building an automated mobile-to-dashboard workflow for our business."
   );
 
@@ -20,12 +22,12 @@ export default function InteractiveShowcase({ locale = "id" }: { locale?: Locale
       <StadiumHeader
         eyebrow={isId ? "Demo Interaktif" : "Interactive Showcase"}
         index="Live"
-        titlePrimary={isId ? "Lihat sistem bekerja," : "See it work,"}
+        titlePrimary={isId ? "Lihat cara kerjanya," : "See it work,"}
         titleSecondary={isId ? "bukan sekadar slide." : "not just slides."}
         aside={
           <p>
             {isId
-              ? "Contoh nyata bagaimana data dari lapangan atau tim operasional masuk otomatis ke dashboard manajemen secara real-time."
+              ? "Simulasi langsung bagaimana aksi dari tim atau pelanggan di HP langsung masuk ke dashboard manajemen secara real-time."
               : "A live preview of how field or team actions sync straight into an automated management dashboard in real time."}
           </p>
         }
@@ -36,7 +38,7 @@ export default function InteractiveShowcase({ locale = "id" }: { locale?: Locale
           <div className={styles.blockHead}>
             <div>
               <span className={styles.blockTag}>
-                {isId ? "OTOMASI OPERASIONAL END-TO-END" : "END-TO-END AUTOMATION"}
+                {isId ? "OTOMASI END-TO-END" : "END-TO-END AUTOMATION"}
               </span>
               <h3 className={styles.blockTitle}>
                 {isId
@@ -60,7 +62,7 @@ export default function InteractiveShowcase({ locale = "id" }: { locale?: Locale
             </a>
           </div>
 
-          <SyncedDeviceFlow locale={locale} />
+          <SyncedDeviceFlow />
         </div>
       </div>
     </section>

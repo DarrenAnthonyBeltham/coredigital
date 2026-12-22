@@ -29,8 +29,8 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>AI OCR · Ekstraksi Dokumen</span>
-              <span className={styles.pillGreen}>Akurat 99%</span>
+              <span className={styles.barTitle}>AI OCR · Document Extraction</span>
+              <span className={styles.pillGreen}>99% Accurate</span>
             </div>
             <div className={styles.ocrGrid}>
               <div className={styles.ocrDoc}>
@@ -39,25 +39,25 @@ export function FeatureMockupVisual({
                 <div className={styles.fakeLines}>
                   <i /> <i /> <i />
                 </div>
-                <span className={styles.scanTag}>Memindai otomatis…</span>
+                <span className={styles.scanTag}>Scanning automatically…</span>
               </div>
               <FaArrowRight className={styles.midArrow} aria-hidden="true" />
               <div className={styles.ocrParsed}>
                 <div>
                   <span>Vendor</span>
-                  <strong>PT Sinar Logistik</strong>
+                  <strong>Sinar Logistics</strong>
                 </div>
                 <div>
-                  <span>No. Faktur</span>
+                  <span>Invoice No.</span>
                   <strong>INV-2026-0842</strong>
                 </div>
                 <div>
-                  <span>Nominal</span>
-                  <strong className={styles.accentText}>Rp 18.450.000</strong>
+                  <span>Amount</span>
+                  <strong className={styles.accentText}>IDR 18,450,000</strong>
                 </div>
                 <div>
-                  <span>Jatuh Tempo</span>
-                  <strong>30 Hari</strong>
+                  <span>Due Date</span>
+                  <strong>30 Days</strong>
                 </div>
               </div>
             </div>
@@ -70,14 +70,14 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>Alur Approval Multi-Level</span>
-              <span className={styles.pillBlue}>Otomatis</span>
+              <span className={styles.barTitle}>Multi-Level Approval Flow</span>
+              <span className={styles.pillBlue}>Automated</span>
             </div>
             <div className={styles.chain}>
               {[
-                { lvl: "Level 1", role: "Supervisor Ops", status: "Disetujui", done: true },
-                { lvl: "Level 2", role: "Manajer Keuangan", status: "Disetujui", done: true },
-                { lvl: "Level 3", role: "Direktur", status: "Siap Cair", done: false },
+                { lvl: "Level 1", role: "Ops Supervisor", status: "Approved", done: true },
+                { lvl: "Level 2", role: "Finance Manager", status: "Approved", done: true },
+                { lvl: "Level 3", role: "Director", status: "Ready to Disburse", done: false },
               ].map((s) => (
                 <div key={s.lvl} className={`${styles.chainRow} ${s.done ? styles.chainDone : ""}`}>
                   <span className={styles.chainLvl}>{s.lvl}</span>
@@ -97,24 +97,24 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>Pencairan &amp; Sinkronisasi API</span>
-              <span className={styles.pillGreen}>Terhubung</span>
+              <span className={styles.barTitle}>Disbursement &amp; API Sync</span>
+              <span className={styles.pillGreen}>Connected</span>
             </div>
             <div className={styles.payoutBox}>
               <div className={styles.payoutTop}>
-                <span>Total Pencairan Batch #14</span>
-                <strong>Rp 64.200.000</strong>
+                <span>Total Disbursement Batch #14</span>
+                <strong>IDR 64,200,000</strong>
               </div>
               <div className={styles.apiChips}>
                 <span>Payment Gateway</span>
                 <span>→</span>
-                <span>Rekening Vendor</span>
+                <span>Vendor Account</span>
                 <span>→</span>
-                <span>Jurnal Akuntansi</span>
+                <span>Accounting Ledger</span>
               </div>
               <div className={styles.payoutRow}>
-                <span>3 vendor terverifikasi</span>
-                <span className={styles.okText}>Siap dieksekusi ✓</span>
+                <span>3 verified vendors</span>
+                <span className={styles.okText}>Ready to execute ✓</span>
               </div>
             </div>
           </div>
@@ -125,23 +125,23 @@ export function FeatureMockupVisual({
       <div className={styles.stage}>
         <div className={styles.card}>
           <div className={styles.bar}>
-            <span className={styles.barTitle}>Audit Trail &amp; Kontrol Akses</span>
+            <span className={styles.barTitle}>Audit Trail &amp; Access Control</span>
             <FaShieldAlt className={styles.shieldIcon} aria-hidden="true" />
           </div>
           <div className={styles.auditList}>
             <div>
               <strong>09:14</strong>
-              <span>Invoice diunggah &amp; dipindai AI OCR</span>
-              <em>Staf AP</em>
+              <span>Invoice uploaded &amp; scanned by AI OCR</span>
+              <em>AP Staff</em>
             </div>
             <div>
               <strong>09:18</strong>
-              <span>Nominal diverifikasi &amp; disetujui Level 1</span>
-              <em>Manajer Ops</em>
+              <span>Amount verified &amp; approved at Level 1</span>
+              <em>Ops Manager</em>
             </div>
             <div>
               <strong>09:42</strong>
-              <span>Pencairan dijadwalkan dengan log permanen</span>
+              <span>Disbursement scheduled with permanent log</span>
               <em>Finance Head</em>
             </div>
           </div>
@@ -159,9 +159,9 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>Skor Performa &amp; Core Web Vitals</span>
+              <span className={styles.barTitle}>Performance Score &amp; Core Web Vitals</span>
               <span className={styles.pillGreen}>
-                <FaBolt size={10} aria-hidden="true" /> Sangat Cepat
+                <FaBolt size={10} aria-hidden="true" /> Blazing Fast
               </span>
             </div>
             <div className={styles.scoreGrid}>
@@ -189,20 +189,20 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>CMS Praktis Tim Marketing</span>
-              <span className={styles.pillBlue}>Tanpa Coding</span>
+              <span className={styles.barTitle}>Marketer-Friendly CMS</span>
+              <span className={styles.pillBlue}>No-Code</span>
             </div>
             <div className={styles.cmsMock}>
               <div className={styles.cmsRow}>
-                <span>Judul Halaman</span>
-                <strong>Solusi Enterprise untuk Bisnis Modern</strong>
+                <span>Page Title</span>
+                <strong>Enterprise Solutions for Modern Business</strong>
               </div>
               <div className={styles.cmsRow}>
                 <span>Meta SEO</span>
-                <strong>Terisi otomatis + preview Google</strong>
+                <strong>Auto-filled + Google preview</strong>
               </div>
               <div className={styles.cmsFooter}>
-                <span className={styles.pillGreen}>Draft siap terbit</span>
+                <span className={styles.pillGreen}>Draft ready to publish</span>
                 <span className={styles.fakeBtn}>Publish Live →</span>
               </div>
             </div>
@@ -215,19 +215,19 @@ export function FeatureMockupVisual({
         <div className={styles.stage}>
           <div className={styles.card}>
             <div className={styles.bar}>
-              <span className={styles.barTitle}>SEO Multi-Bahasa &amp; Regional</span>
+              <span className={styles.barTitle}>Global Technical SEO &amp; Regional Reach</span>
               <FaGlobe className={styles.shieldIcon} aria-hidden="true" />
             </div>
             <div className={styles.localeGrid}>
               <div className={styles.localeCard}>
-                <span className={styles.localeTag}>ID · Default</span>
-                <strong>/layanan/website-custom</strong>
-                <p>Target kata kunci lokal Jakarta &amp; Indonesia</p>
+                <span className={styles.localeTag}>English · Global</span>
+                <strong>/services/web-platforms</strong>
+                <p>Targeting local and regional search intent</p>
               </div>
               <div className={styles.localeCard}>
-                <span className={styles.localeTag}>EN · Regional</span>
-                <strong>/en/services/web-platforms</strong>
-                <p>Siap menjangkau klien Singapura &amp; SEA</p>
+                <span className={styles.localeTag}>Technical SEO</span>
+                <strong>JSON-LD · Sitemaps · Core Web Vitals</strong>
+                <p>Ready to reach Singapore &amp; SEA clients</p>
               </div>
             </div>
           </div>
@@ -238,19 +238,19 @@ export function FeatureMockupVisual({
       <div className={styles.stage}>
         <div className={styles.card}>
           <div className={styles.bar}>
-            <span className={styles.barTitle}>Pelacakan Prospek &amp; WhatsApp</span>
+            <span className={styles.barTitle}>Lead Tracking &amp; WhatsApp</span>
             <span className={styles.pillGreen}>
               <FaWhatsapp size={11} aria-hidden="true" /> Live
             </span>
           </div>
           <div className={styles.leadGrid}>
             <div className={styles.leadBox}>
-              <span>Sumber Organik (Google)</span>
-              <strong>+62% prospek</strong>
+              <span>Organic Source (Google)</span>
+              <strong>+62% leads</strong>
             </div>
             <div className={styles.leadBox}>
-              <span>Klik CTA WhatsApp</span>
-              <strong>Terukur di GA4</strong>
+              <span>WhatsApp CTA Clicks</span>
+              <strong>Tracked in GA4</strong>
             </div>
           </div>
         </div>
@@ -266,14 +266,14 @@ export function FeatureMockupVisual({
       <div className={styles.stage}>
         <div className={styles.card}>
           <div className={styles.bar}>
-            <span className={styles.barTitle}>Filter Katalog Instan</span>
+            <span className={styles.barTitle}>Instant Catalog Filters</span>
             <FaSearch className={styles.shieldIcon} aria-hidden="true" />
           </div>
           <div className={styles.filterPills}>
-            <span className={styles.fpActive}>Semua</span>
-            <span>Terlaris</span>
+            <span className={styles.fpActive}>All</span>
+            <span>Best Sellers</span>
             <span>Ready Stock</span>
-            <span>Grosir B2B</span>
+            <span>B2B Wholesale</span>
           </div>
           <div className={styles.prodRow}>
             {[1, 2, 3].map((n) => (
@@ -293,21 +293,21 @@ export function FeatureMockupVisual({
       <div className={styles.stage}>
         <div className={styles.card}>
           <div className={styles.bar}>
-            <span className={styles.barTitle}>Portal B2B, Agen &amp; Multi-Seller</span>
-            <span className={styles.pillBlue}>Multi-Peran</span>
+            <span className={styles.barTitle}>B2B, Agent &amp; Multi-Seller Portal</span>
+            <span className={styles.pillBlue}>Multi-Role</span>
           </div>
           <div className={styles.chain}>
             <div className={styles.chainRow}>
               <span className={styles.chainLvl}>Retail</span>
-              <strong>Harga normal &amp; checkout cepat</strong>
+              <strong>Standard pricing &amp; fast checkout</strong>
             </div>
             <div className={styles.chainRow}>
-              <span className={styles.chainLvl}>Agen</span>
-              <strong>Harga grosir bertingkat &amp; invoice</strong>
+              <span className={styles.chainLvl}>Agent</span>
+              <strong>Tiered wholesale pricing &amp; invoicing</strong>
             </div>
             <div className={styles.chainRow}>
               <span className={styles.chainLvl}>Admin</span>
-              <strong>Kontrol stok &amp; laporan terpusat</strong>
+              <strong>Centralized stock control &amp; reporting</strong>
             </div>
           </div>
         </div>
@@ -324,15 +324,15 @@ export function FeatureMockupVisual({
           </div>
           <div className={styles.payoutBox}>
             <div className={styles.payoutTop}>
-              <span>Ringkasan Pesanan</span>
-              <strong>1 Langkah Selesai</strong>
+              <span>Order Summary</span>
+              <strong>One-Step Checkout</strong>
             </div>
             <div className={styles.apiChips}>
-              <span>Keranjang</span>
+              <span>Cart</span>
               <span>→</span>
-              <span>QRIS / VA / Kartu</span>
+              <span>QRIS / VA / Card</span>
               <span>→</span>
-              <span>Notif WA</span>
+              <span>WA Notification</span>
             </div>
           </div>
         </div>
@@ -343,7 +343,7 @@ export function FeatureMockupVisual({
     <div className={styles.stage}>
       <div className={styles.card}>
         <div className={styles.bar}>
-          <span className={styles.barTitle}>Analitik Funnel &amp; SEO Produk</span>
+          <span className={styles.barTitle}>Funnel Analytics &amp; Product SEO</span>
           <FaChartLine className={styles.shieldIcon} aria-hidden="true" />
         </div>
         <div className={styles.miniBars}>
@@ -351,7 +351,7 @@ export function FeatureMockupVisual({
             <span key={i} style={{ height: `${h}%` }} />
           ))}
         </div>
-        <p className={styles.miniNote}>Pantau produk terlaris &amp; titik drop-off pembeli secara live.</p>
+        <p className={styles.miniNote}>Track best-selling products &amp; buyer drop-off points live.</p>
       </div>
     </div>
   );

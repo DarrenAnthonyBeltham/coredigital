@@ -6,38 +6,34 @@ import Reveal from "./ui/Reveal";
 import Button from "./ui/Button";
 import DotMatrixCanvas from "./ui/DotMatrixCanvas";
 import { getWhatsAppHref, site } from "@/data/site";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
 import { trackEvent } from "@/lib/track";
+import { useLocale } from "./LocaleProvider";
 import styles from "./Contact.module.css";
 
 const BRIEF_SERVICES = [
-  { id: "Website Bisnis & SEO", en: "Business Website & SEO" },
-  { id: "Aplikasi Web & Otomasi AI", en: "Web App & AI Automation" },
-  { id: "E-Commerce & Katalog", en: "E-Commerce & Catalog" },
+  { id: "Business Website & SEO", idLabel: "Website Bisnis & SEO" },
+  { id: "Web App & AI Automation", idLabel: "Aplikasi Web & Otomasi AI" },
+  { id: "E-Commerce & Catalog", idLabel: "E-Commerce & Katalog" },
 ];
 
 const BRIEF_FEATURES = [
-  { id: "Multi-bahasa ID/EN", en: "Multi-locale ID/EN" },
-  { id: "AI OCR Dokumen", en: "AI Document OCR" },
-  { id: "Approval Berjenjang", en: "Multi-tier Approvals" },
-  { id: "Payment Gateway", en: "Payment Gateway" },
-  { id: "Dashboard KPI", en: "KPI Dashboard" },
-  { id: "Integrasi WhatsApp", en: "WhatsApp Integration" },
+  { id: "Multi-market localization", idLabel: "Multi-bahasa ID/EN" },
+  { id: "AI Document OCR", idLabel: "AI OCR Dokumen" },
+  { id: "Multi-tier Approvals", idLabel: "Approval Berjenjang" },
+  { id: "Payment Gateway", idLabel: "Payment Gateway" },
+  { id: "KPI Dashboard", idLabel: "Dashboard KPI" },
+  { id: "WhatsApp Integration", idLabel: "Integrasi WhatsApp" },
 ];
 
-export default function Contact({
-  standalone = false,
-  locale = "id",
-}: {
-  standalone?: boolean;
-  locale?: Locale;
-}) {
+export default function Contact({ standalone = false }: { standalone?: boolean }) {
+  const { locale, isId } = useLocale();
   const [mode, setMode] = useState<"quick" | "brief">("quick");
   const [briefStep, setBriefStep] = useState<1 | 2>(1);
   const [briefService, setBriefService] = useState(BRIEF_SERVICES[0].id);
   const [briefFeatures, setBriefFeatures] = useState<string[]>([
-    "Multi-bahasa ID/EN",
-    "Integrasi WhatsApp",
+    "Multi-market localization",
+    "WhatsApp Integration",
   ]);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -45,8 +41,7 @@ export default function Contact({
   const [handoffWaUrl, setHandoffWaUrl] = useState("");
 
   const Heading = standalone ? "h1" : "h2";
-  const t = copy[locale].contact;
-  const isId = locale === "id";
+  const t = getCopy(locale).contact;
   const waHref = getWhatsAppHref(
     isId
       ? "Halo CoreDigital, saya ingin diskusi proyek website atau aplikasi web custom."
@@ -250,7 +245,6 @@ export default function Contact({
                   </div>
                 ) : (
                   <>
-                    {/* Unified Dual-Mode Switcher (eliminates back-to-back forms) */}
                     <div className={styles.modeTabs} role="tablist">
                       <button
                         type="button"
@@ -280,7 +274,6 @@ export default function Contact({
                     </div>
 
                     <form onSubmit={handleSubmit} noValidate>
-                      {/* Honeypot field against bots */}
                       <input
                         type="text"
                         name="website_hp"
@@ -304,7 +297,7 @@ export default function Contact({
                                     briefService === item.id ? styles.briefOptActive : ""
                                   }`.trim()}
                                 >
-                                  {isId ? item.id : item.en}
+                                  {isId ? item.idLabel : item.id}
                                 </button>
                               ))}
                             </div>
@@ -325,7 +318,7 @@ export default function Contact({
                                     }`.trim()}
                                   >
                                     {act && <FaCheck size={9} aria-hidden="true" />}
-                                    {isId ? f.id : f.en}
+                                    {isId ? f.idLabel : f.id}
                                   </button>
                                 );
                               })}
@@ -422,17 +415,17 @@ export default function Contact({
                                 <option value="Sprint / Landing Platform">
                                   Sprint / Landing Platform
                                 </option>
-                                <option value="Aplikasi Web Custom / Otomasi AI">
+                                <option value="Custom Web App / AI Automation">
                                   {isId
                                     ? "Aplikasi Web Custom / Otomasi AI"
                                     : "Custom Web App / AI Automation"}
                                 </option>
-                                <option value="E-Commerce & Redesign Konversi">
+                                <option value="E-Commerce & Conversion Redesign">
                                   {isId
                                     ? "E-Commerce & Redesign Konversi"
                                     : "E-Commerce & Conversion Redesign"}
                                 </option>
-                                <option value="Retainer Engineering Dedikasi">
+                                <option value="Dedicated Engineering Retainer">
                                   {isId
                                     ? "Retainer Engineering Dedikasi"
                                     : "Dedicated Engineering Retainer"}

@@ -26,10 +26,14 @@ export default function StoryDivider({
   flip = false,
 }: StoryDividerProps) {
   if (variant === "beam-fade") {
+    const bg =
+      to && to !== "transparent" && to !== from
+        ? `linear-gradient(180deg, ${from} 0%, ${to} 100%)`
+        : from;
     return (
       <div
         className={styles.beamWrap}
-        style={{ background: from }}
+        style={{ background: bg }}
         aria-hidden="true"
       >
         <div

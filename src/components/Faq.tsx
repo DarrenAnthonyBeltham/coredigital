@@ -3,16 +3,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { faqItems } from "@/data/faq";
-import { copy, type Locale } from "@/data/i18n";
+import { getCopy } from "@/data/i18n";
+import { useLocale } from "./LocaleProvider";
 import HatchedDivider from "./ui/HatchedDivider";
 import StadiumHeader from "./ui/StadiumHeader";
 import styles from "./Faq.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function Faq({ locale = "id" }: { locale?: Locale }) {
-  const t = copy[locale].faq;
-  const isId = locale === "id";
+export default function Faq() {
+  const { locale, isId } = useLocale();
+  const t = getCopy(locale).faq;
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
