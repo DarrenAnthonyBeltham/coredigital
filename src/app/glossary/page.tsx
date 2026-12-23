@@ -7,14 +7,15 @@ import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import { glossaryTerms } from "@/data/glossary";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Web, SEO & AI Automation Glossary",
   description:
     "Clear, plain-English definitions for Core Web Vitals, LCP, Technical SEO, AI OCR, RBAC, Headless CMS, and modern web engineering terms.",
-  alternates: { canonical: `${site.url}/glossary` },
-};
+  path: "/glossary",
+});
 
 export default function GlossaryPage() {
   const schema = {

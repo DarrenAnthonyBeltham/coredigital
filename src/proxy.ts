@@ -1,9 +1,25 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { site } from "@/data/site";
 
 const LOCALE_COOKIE = "cd_locale";
 const BOT_UA_RE =
   /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|facebookexternalhit|twitterbot|whatsapp|linkedinbot|applebot|semrushbot|ahrefsbot/i;
+
+const CANONICAL_HOST = (() => {
+  try {
+    return new URL(site.url).host.toLowerCase();
+  } catch {
+    return "";
+  }
+})();
+
+const COOKIE_OPTIONS = {
+  path: "/",
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+};
 
 function detectCountry(req: NextRequest): string {
   const raw =
@@ -17,7 +33,25 @@ function detectCountry(req: NextRequest): string {
 
 export function proxy(req: NextRequest) {
   const url = req.nextUrl.clone();
-  const hostname = req.headers.get("host") || "";
+  const hostname = (req.headers.get("host") || "").toLowerCase();
+
+  // Canonicalize trailing slashes and duplicate leading slashes with a permanent redirect.
+  if (url.pathname.length > 1) {
+    const collapsed = url.pathname.replace(/\/+$/, "") || "/";
+    const normalized = collapsed.replace(/^\/{2,}/, "/");
+    if (normalized !== url.pathname) {
+      url.pathname = normalized;
+      return NextResponse.redirect(url, 308);
+    }
+  }
+
+  // Redirect www.<canonical-host> to the canonical host.
+  if (CANONICAL_HOST && hostname === `www.${CANONICAL_HOST}`) {
+    url.host = CANONICAL_HOST;
+    url.port = "";
+    url.protocol = "https:";
+    return NextResponse.redirect(url, 308);
+  }
 
   // Subdomain rewrite for growth.*
   if (hostname.startsWith("growth.")) {
@@ -29,11 +63,7 @@ export function proxy(req: NextRequest) {
   const langParam = url.searchParams.get("lang")?.toLowerCase();
   if (langParam === "id" || langParam === "en") {
     const res = NextResponse.next();
-    res.cookies.set(LOCALE_COOKIE, langParam, {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-    });
+    res.cookies.set(LOCALE_COOKIE, langParam, COOKIE_OPTIONS);
     return res;
   }
 
@@ -48,11 +78,7 @@ export function proxy(req: NextRequest) {
     const country = detectCountry(req);
     const detected = country === "ID" ? "id" : "en";
     const res = NextResponse.next();
-    res.cookies.set(LOCALE_COOKIE, detected, {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-    });
+    res.cookies.set(LOCALE_COOKIE, detected, COOKIE_OPTIONS);
     return res;
   }
 

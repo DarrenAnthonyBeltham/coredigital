@@ -4,24 +4,18 @@ import WorksGrid from "@/components/WorksGrid";
 import Container from "@/components/ui/Container";
 import { WorksCtaView, WorksHeroView } from "@/components/works/WorksHeroView";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./works.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Work & Case Studies",
   description:
     "A collection of web systems, AI OCR automation, e-commerce platforms, and analytics dashboards designed and built around measurable business outcomes.",
-  alternates: {
-    canonical: `${site.url}/works`,
-  },
-  openGraph: {
-    title: "Work & Case Studies — CoreDigital",
-    description:
-      "Selected systems and product builds with measurable operational outcomes.",
-    url: `${site.url}/works`,
-    type: "website",
-  },
-};
+  path: "/works",
+  ogTitle: "Work & Case Studies — CoreDigital",
+  ogDescription:
+    "Selected systems and product builds with measurable operational outcomes.",
+});
 
 export default function WorksPage() {
   const sectors = new Set(projects.map((p) => p.sector)).size;
@@ -29,7 +23,7 @@ export default function WorksPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main-content">
         <WorksHeroView count={projects.length} sectors={sectors} />
         <section className={styles.workSection}>
           <Container>

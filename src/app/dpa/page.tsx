@@ -3,14 +3,15 @@ import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Data Processing Overview (DPA)",
   description:
     "How CoreDigital processes inquiry and project data in alignment with Indonesia's PDP Law and good-faith international privacy standards.",
-  alternates: { canonical: `${site.url}/dpa` },
-};
+  path: "/dpa",
+});
 
 export default function DpaPage() {
   return (

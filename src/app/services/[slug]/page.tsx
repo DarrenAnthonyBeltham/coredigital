@@ -15,6 +15,7 @@ import {
 import { servicesData } from "@/data/services";
 import { getServiceStory } from "@/data/serviceStories";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import ServiceHero3DClient from "@/components/three/ServiceHero3DClient";
 import ServiceFeatureTour from "@/components/services/ServiceFeatureTour";
@@ -51,19 +52,12 @@ export async function generateMetadata({
 
   if (!service) return { title: "Service Not Found" };
 
-  return {
+  return pageMetadata({
     title: service.title,
     description: service.desc,
-    alternates: {
-      canonical: `${site.url}/services/${service.id}`,
-    },
-    openGraph: {
-      title: `${service.title} — CoreDigital`,
-      description: service.desc,
-      url: `${site.url}/services/${service.id}`,
-      type: "website",
-    },
-  };
+    path: `/services/${service.id}`,
+    ogTitle: `${service.title} — CoreDigital`,
+  });
 }
 
 export function generateStaticParams() {
@@ -82,7 +76,7 @@ export default async function ServiceDetail({
     return (
       <>
         <Navigation />
-        <main className={styles.notFound}>
+        <main id="main-content" className={styles.notFound}>
           <Container>
             <span className="eyebrow">Error 404</span>
             <h1 className={styles.title}>Service not found.</h1>

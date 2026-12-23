@@ -1,21 +1,15 @@
 import KeywordLanding from "@/components/seo/KeywordLanding";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "AI Automation Services — OCR Invoice & Approval Workflows",
+export const metadata = pageMetadata({
+  title: "AI Automation & Invoice OCR Services",
   description:
     "AI automation services: extract PDF and photo invoices with AI OCR, automate multi-level purchase approvals and integrate vendor payouts without spreadsheets.",
-  alternates: {
-    canonical: `${site.url}/ai-automation-services`,
-  },
-  openGraph: {
-    title: "AI Automation Services & OCR Invoice — CoreDigital",
-    description:
-      "Save finance and operations hours with AI OCR automation, multi-level approvals and clean audit logs.",
-    url: `${site.url}/ai-automation-services`,
-    type: "website",
-  },
-};
+  path: "/ai-automation-services",
+  ogTitle: "AI Automation & Invoice OCR Services — CoreDigital",
+  ogDescription:
+    "Save finance and operations hours with AI OCR automation, multi-level approvals and clean audit logs.",
+});
 
 export default function OtomasiAiPage() {
   return (

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -26,19 +27,13 @@ export async function generateMetadata({
 
   if (!project) return { title: "Case Study Not Found" };
 
-  return {
+  return pageMetadata({
     title: `${project.client} — ${project.title}`,
     description: project.outcome,
-    alternates: {
-      canonical: `${site.url}/works/${project.slug}`,
-    },
-    openGraph: {
-      title: `${project.client} — ${project.title}`,
-      description: project.outcome,
-      url: `${site.url}/works/${project.slug}`,
-      type: "article",
-    },
-  };
+    path: `/works/${project.slug}`,
+    type: "article",
+    ogTitle: `${project.client} — ${project.title}`,
+  });
 }
 
 export default async function CaseStudy({

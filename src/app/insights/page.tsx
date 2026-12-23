@@ -7,24 +7,18 @@ import Reveal from "@/components/ui/Reveal";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { insightsArticles } from "@/data/insights";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./insights.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Guides & Business Insights",
   description:
     "Practical guides on custom Next.js websites, AI OCR automation, technical SEO, and B2B conversion optimization — written by CoreDigital engineers.",
-  alternates: {
-    canonical: `${site.url}/insights`,
-  },
-  openGraph: {
-    title: "Guides & Business Insights — CoreDigital",
-    description:
-      "Practical technical articles for business owners and operations teams across Southeast Asia.",
-    url: `${site.url}/insights`,
-    type: "website",
-  },
-};
+  path: "/insights",
+  ogTitle: "Guides & Business Insights — CoreDigital",
+  ogDescription:
+    "Practical technical articles for business owners and operations teams across Southeast Asia.",
+});
 
 export default function InsightsPage() {
   return (
@@ -36,7 +30,7 @@ export default function InsightsPage() {
         ]}
       />
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.hero}>
           <Container>
             <Reveal eager>

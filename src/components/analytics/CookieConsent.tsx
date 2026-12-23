@@ -32,6 +32,8 @@ export default function CookieConsent() {
         window.gtag("consent", "update", {
           analytics_storage: choice,
           ad_storage: choice,
+          ad_user_data: choice,
+          ad_personalization: choice,
         });
       }
       window.dispatchEvent(new CustomEvent("cd-consent-change", { detail: choice }));

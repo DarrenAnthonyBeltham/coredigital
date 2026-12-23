@@ -7,15 +7,15 @@ import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { comparisonsData } from "@/data/comparisons";
 import { industriesData } from "@/data/industries";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
-export const metadata = {
-  title: "Resources Hub — Guides, Glossary & Comparisons",
+export const metadata = pageMetadata({
+  title: "Resources, Guides & Glossary",
   description:
     "Explore CoreDigital's technical guides, glossary, architecture comparisons, industry workflows, and interactive project brief builder.",
-  alternates: { canonical: `${site.url}/resources` },
-};
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

@@ -6,7 +6,9 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }
@@ -17,7 +19,12 @@ export function GlobalStudioSchema() {
     "@type": "Organization",
     name: site.name,
     url: site.url,
-    logo: `${site.url}/icon.svg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
     email: site.email,
     sameAs: site.socials.map((s) => s.href),
     contactPoint: {

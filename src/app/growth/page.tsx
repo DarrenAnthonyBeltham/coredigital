@@ -72,7 +72,7 @@ export default function GrowthHome() {
   );
 
   return (
-    <main className={styles.page}>
+    <main id="main-content" className={styles.page}>
       <header className={styles.nav}>
         <Container className={styles.navInner}>
           <Link href="/growth" className={styles.brand}>

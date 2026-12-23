@@ -1,21 +1,15 @@
 import KeywordLanding from "@/components/seo/KeywordLanding";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Custom Web Development Jakarta — Fast, SEO-Ready & 100% Client-Owned",
+export const metadata = pageMetadata({
+  title: "Custom Web Development Jakarta",
   description:
     "Custom web development in Jakarta built on Next.js. <1.2s LCP, 95+ Lighthouse scores, technical SEO and scalable architecture — no slow templates.",
-  alternates: {
-    canonical: `${site.url}/web-development-jakarta`,
-  },
-  openGraph: {
-    title: "Custom Web Development Jakarta — CoreDigital",
-    description:
-      "High-performance corporate websites, conversion landing pages and web platforms built by senior engineers in Jakarta.",
-    url: `${site.url}/web-development-jakarta`,
-    type: "website",
-  },
-};
+  path: "/web-development-jakarta",
+  ogTitle: "Custom Web Development Jakarta — CoreDigital",
+  ogDescription:
+    "High-performance corporate websites, conversion landing pages and web platforms built by senior engineers in Jakarta.",
+});
 
 export default function WebsiteJakartaPage() {
   return (

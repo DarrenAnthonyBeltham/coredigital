@@ -9,14 +9,15 @@ import Reveal from "@/components/ui/Reveal";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Engagement Models & Private Quotes",
   description:
     "How CoreDigital structures custom web platform, AI automation, and retainer engagements — comparison matrix, ownership terms, and interactive project brief builder.",
-  alternates: { canonical: `${site.url}/pricing` },
-};
+  path: "/pricing",
+});
 
 const COMPARE_ROWS = [
   {

@@ -64,6 +64,7 @@ export default function ScopeBuilder() {
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [company, setCompany] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -108,6 +109,7 @@ export default function ScopeBuilder() {
           service: selectedPillar,
           features: selectedFeatures,
           utm: getUtmParams(),
+          website_hp: honeypot,
           message: buildSummaryText(),
         }),
       });
@@ -316,6 +318,16 @@ export default function ScopeBuilder() {
                   transition={{ duration: 0.2 }}
                   onSubmit={handleSubmit}
                 >
+                  <input
+                    type="text"
+                    name="website_hp"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+                    aria-hidden="true"
+                  />
                   <div className={styles.summaryStrip}>
                     <div>
                       <small>YOUR SCOPE</small>

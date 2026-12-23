@@ -8,7 +8,8 @@ import Reveal from "@/components/ui/Reveal";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { comparisonsData } from "@/data/comparisons";
-import { getWhatsAppHref, site } from "@/data/site";
+import { getWhatsAppHref } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
 export function generateStaticParams() {
@@ -23,11 +24,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = comparisonsData.find((c) => c.slug === slug);
   if (!item) return { title: "Comparison Not Found" };
-  return {
+  return pageMetadata({
     title: item.name,
     description: item.lead,
-    alternates: { canonical: `${site.url}/vs/${item.slug}` },
-  };
+    path: `/vs/${item.slug}`,
+  });
 }
 
 export default async function ComparisonPage({

@@ -1,5 +1,5 @@
 import KeywordLanding, { type KeywordLandingConfig } from "@/components/seo/KeywordLanding";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
 const config: KeywordLandingConfig = {
   path: "/web-development-singapore",
@@ -70,11 +70,12 @@ const config: KeywordLandingConfig = {
   ],
 };
 
-export const metadata = {
-  title: config.serviceName,
+export const metadata = pageMetadata({
+  title: "Custom Web Development Singapore & SEA",
   description: config.serviceDescription,
-  alternates: { canonical: `${site.url}${config.path}` },
-};
+  path: config.path,
+  ogTitle: "Custom Web Development Singapore & SEA — CoreDigital",
+});
 
 export default function WebDevSingaporePage() {
   return <KeywordLanding config={config} />;

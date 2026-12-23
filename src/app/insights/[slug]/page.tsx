@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import { getInsightBySlug, insightsArticles } from "@/data/insights";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "../insights.module.css";
 
 export function generateStaticParams() {
@@ -22,20 +23,14 @@ export async function generateMetadata({
   const article = getInsightBySlug(slug);
   if (!article) return { title: "Article Not Found" };
 
-  return {
+  return pageMetadata({
     title: article.metaTitle,
     description: article.description,
-    alternates: {
-      canonical: `${site.url}/insights/${article.slug}`,
-    },
-    openGraph: {
-      title: `${article.metaTitle} — CoreDigital`,
-      description: article.description,
-      url: `${site.url}/insights/${article.slug}`,
-      type: "article",
-      publishedTime: article.publishedAt,
-    },
-  };
+    path: `/insights/${article.slug}`,
+    type: "article",
+    publishedTime: article.publishedAt,
+    ogTitle: `${article.metaTitle} — CoreDigital`,
+  });
 }
 
 export default async function InsightDetailPage({
@@ -89,7 +84,7 @@ export default async function InsightDetailPage({
         ]}
       />
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.articleHero}>
           <Container>
             <Link href="/insights" className={styles.backLink}>

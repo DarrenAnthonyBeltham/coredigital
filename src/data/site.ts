@@ -1,6 +1,23 @@
+const FALLBACK_SITE_URL = "https://coredigital-blush.vercel.app";
+
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || FALLBACK_SITE_URL;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return FALLBACK_SITE_URL;
+    }
+    const pathname = parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.origin}${pathname}`;
+  } catch {
+    return FALLBACK_SITE_URL;
+  }
+}
+
 export const site = {
   name: "CoreDigital",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://coredigital.com",
+  url: resolveSiteUrl(),
+  updatedAt: "2026-12-23",
   tagline: "Software engineering studio · Jakarta & SEA",
   email: "hello@coredigital.com",
   location: "Jakarta, Indonesia — serving SEA & remote",

@@ -25,6 +25,7 @@ export default function AuditCTA({ variant = "button" }: Props) {
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [goal, setGoal] = useState("seo");
+  const [honeypot, setHoneypot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [waUrl, setWaUrl] = useState("");
@@ -53,6 +54,7 @@ export default function AuditCTA({ variant = "button" }: Props) {
           websiteUrl: url,
           service: `Website & SEO Audit (${goal})`,
           utm: getUtmParams(),
+          website_hp: honeypot,
           message: `Please audit speed, technical SEO, and conversion for ${url}. Main focus: ${goal}.`,
         }),
       });
@@ -171,6 +173,16 @@ export default function AuditCTA({ variant = "button" }: Props) {
             <div className={styles.formSide}>
               {!isSuccess ? (
                 <form onSubmit={handleSubmit} className={styles.form}>
+                  <input
+                    type="text"
+                    name="website_hp"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+                    aria-hidden="true"
+                  />
                   <h4 className={styles.formTitle}>Request a free audit</h4>
                   <p className={styles.formText}>
                     Enter your website URL and contact details to receive a summary of recommendations.

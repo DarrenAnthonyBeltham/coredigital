@@ -5,13 +5,15 @@ import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Thank You — Brief Received",
   description: "We received your inquiry and will reply within one business day.",
-  robots: { index: false, follow: false },
-};
+  path: "/thank-you",
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   const waHref = getWhatsAppHref("Hi CoreDigital, I just submitted my project brief on the website.");

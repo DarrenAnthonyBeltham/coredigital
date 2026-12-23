@@ -9,24 +9,18 @@ import StadiumHeader from "@/components/ui/StadiumHeader";
 import DotMatrixCanvas from "@/components/ui/DotMatrixCanvas";
 import StoryDivider from "@/components/ui/StoryDivider";
 import StudioSnapshotCard from "@/components/about/StudioSnapshotCard";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./about.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About the Studio",
   description:
     "CoreDigital is a senior-led software engineering studio in Jakarta building custom web platforms, AI automation, and high-performance Next.js sites for teams across Southeast Asia.",
-  alternates: {
-    canonical: `${site.url}/about`,
-  },
-  openGraph: {
-    title: "About CoreDigital — Software Engineering Studio · Jakarta",
-    description:
-      "A senior-led studio building custom web platforms, AI automation, and high-performance Next.js sites across Southeast Asia.",
-    url: `${site.url}/about`,
-    type: "website",
-  },
-};
+  path: "/about",
+  ogTitle: "About CoreDigital — Software Engineering Studio · Jakarta",
+  ogDescription:
+    "A senior-led studio building custom web platforms, AI automation, and high-performance Next.js sites across Southeast Asia.",
+});
 
 const meta = [
   { label: "Location", value: "Jakarta, Indonesia & SEA" },
@@ -62,7 +56,7 @@ export default function AboutPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main-content">
         {/* Fluted Violet Glass Architectural Subpage Hero (Stric /build inspired) */}
         <section className={`${styles.hero} flutedGlass`}>
           <div className={styles.heroMatrix} aria-hidden="true">

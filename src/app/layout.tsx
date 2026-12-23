@@ -7,6 +7,7 @@ import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { GlobalStudioSchema } from "@/components/JsonLd";
 import { site } from "@/data/site";
+import { OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const darkerGrotesque = Darker_Grotesque({
@@ -27,10 +28,13 @@ const robotoMono = Roboto_Mono({
   display: "swap",
 });
 
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "CoreDigital — Custom Web Development & AI Automation Studio · Jakarta",
+    default: "CoreDigital — Web Platforms & AI Automation Studio",
     template: "%s — CoreDigital",
   },
   description:
@@ -44,8 +48,13 @@ export const metadata: Metadata = {
     "SEO web development Southeast Asia",
   ],
   alternates: {
-    canonical: site.url,
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
   },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   openGraph: {
     title: "CoreDigital — Custom Web Apps & Automation Studio · Jakarta & SEA",
     description:
@@ -54,12 +63,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     type: "website",
     locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "CoreDigital — Software Engineering Studio · Jakarta & SEA",
     description:
       "Custom web apps and automation built to scale operations. Accepting Q1 2027 projects.",
+    images: [OG_IMAGE.url],
   },
 };
 

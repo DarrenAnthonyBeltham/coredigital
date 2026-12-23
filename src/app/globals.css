@@ -322,6 +322,26 @@ ol {
   border: 0;
 }
 
+.sr-only:focus,
+.sr-only:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(7, 14, 38, 0.35);
+}
+
 @keyframes rise {
   from {
     opacity: 0;

@@ -3,14 +3,15 @@ import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Warranty & Post-Launch Support",
   description:
     "Clear terms covering post-launch bug fixes, code ownership handover, and ongoing maintenance retainers at CoreDigital.",
-  alternates: { canonical: `${site.url}/warranty` },
-};
+  path: "/warranty",
+});
 
 export default function WarrantyPage() {
   return (

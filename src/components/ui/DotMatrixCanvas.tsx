@@ -27,6 +27,8 @@ export default function DotMatrixCanvas({
     let rafId = 0;
     let width = 0;
     let height = 0;
+    let inView = true;
+    let pageVisible = document.visibilityState === "visible";
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -38,11 +40,7 @@ export default function DotMatrixCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-
-    const draw = (timeMs: number) => {
+    const drawFrame = (timeMs: number) => {
       const t = timeMs * 0.0014;
       ctx.clearRect(0, 0, width, height);
 
@@ -73,21 +71,73 @@ export default function DotMatrixCanvas({
         }
       }
       ctx.globalAlpha = 1;
+    };
 
-      if (!prefersReduced) {
-        rafId = window.requestAnimationFrame(draw);
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
       }
     };
 
-    if (prefersReduced) {
-      draw(0);
-    } else {
-      rafId = window.requestAnimationFrame(draw);
+    const tick = (timeMs: number) => {
+      rafId = 0;
+      if (!inView || !pageVisible) return;
+      drawFrame(timeMs);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (prefersReduced || rafId || !inView || !pageVisible) return;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    resize();
+    drawFrame(0);
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (prefersReduced || !inView || !pageVisible) {
+        drawFrame(0);
+      }
+    });
+    ro.observe(canvas);
+
+    let io: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          if (inView && pageVisible) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { rootMargin: "120px" }
+      );
+      io.observe(canvas);
+    }
+
+    const onVisibilityChange = () => {
+      pageVisible = document.visibilityState === "visible";
+      if (pageVisible && inView) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (!prefersReduced && inView && pageVisible) {
+      startLoop();
     }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
       ro.disconnect();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [color, accentColor, spacing]);
 

@@ -1,21 +1,15 @@
 import KeywordLanding from "@/components/seo/KeywordLanding";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Web App Development — Custom Dashboards & Internal Tools",
+export const metadata = pageMetadata({
+  title: "Custom Web App Development",
   description:
     "Full-stack web app development: internal portals, approval workflows and KPI dashboards that are secure, fast and 100% owned by your company.",
-  alternates: {
-    canonical: `${site.url}/web-app-development`,
-  },
-  openGraph: {
-    title: "Web App Development & Custom Dashboards — CoreDigital",
-    description:
-      "Build operational web apps, B2B portals and custom KPI dashboards without agency bureaucracy.",
-    url: `${site.url}/web-app-development`,
-    type: "website",
-  },
-};
+  path: "/web-app-development",
+  ogTitle: "Custom Web App Development & Dashboards — CoreDigital",
+  ogDescription:
+    "Build operational web apps, B2B portals and custom KPI dashboards without agency bureaucracy.",
+});
 
 export default function AplikasiWebPage() {
   return (

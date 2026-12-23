@@ -9,6 +9,7 @@ import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import { industriesData } from "@/data/industries";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
 export function generateStaticParams() {
@@ -23,11 +24,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = industriesData.find((i) => i.slug === slug);
   if (!item) return { title: "Industry Not Found" };
-  return {
+  return pageMetadata({
     title: `${item.name} Software & Web Solutions`,
     description: item.lead,
-    alternates: { canonical: `${site.url}/industries/${item.slug}` },
-  };
+    path: `/industries/${item.slug}`,
+  });
 }
 
 export default async function IndustryPage({

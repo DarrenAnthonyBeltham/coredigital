@@ -2,11 +2,17 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
+export const metadata = {
+  title: "Page Not Found",
+  robots: { index: false, follow: false },
+};
+
 export default function NotFound() {
   return (
     <>
       <Navigation />
       <main
+        id="main-content"
         style={{
           minHeight: "100dvh",
           display: "flex",

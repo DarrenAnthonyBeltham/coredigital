@@ -2,22 +2,21 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "Privacy policy and handling of personal data on the CoreDigital website and consultation forms.",
-  alternates: {
-    canonical: `${site.url}/privacy`,
-  },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.hero}>
           <Container>
             <span className="eyebrow eyebrow-dark">Legal &amp; Security</span>

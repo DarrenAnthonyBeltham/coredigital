@@ -2,22 +2,21 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
   description:
     "CoreDigital engagement terms, full ownership of source code (100% client IP), NDA confidentiality, and post-launch support.",
-  alternates: {
-    canonical: `${site.url}/terms`,
-  },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.hero}>
           <Container>
             <span className="eyebrow eyebrow-dark">Legal &amp; Commitment</span>

@@ -7,14 +7,15 @@ import Reveal from "@/components/ui/Reveal";
 import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { getWhatsAppHref, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/HubPage.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Security & Governance",
   description:
     "How CoreDigital handles source code ownership, NDAs, role-based access control, backups, HTTPS security headers, and client data.",
-  alternates: { canonical: `${site.url}/security` },
-};
+  path: "/security",
+});
 
 const PRACTICES = [
   {

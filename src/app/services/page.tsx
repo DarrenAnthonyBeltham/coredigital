@@ -5,29 +5,23 @@ import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import ServicesHeroView from "@/components/services/ServicesHeroView";
 import StoryDivider from "@/components/ui/StoryDivider";
-import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Services & Custom Web Solutions",
   description:
     "High-performance web platforms, AI OCR internal automation, and high-converting e-commerce redesigns — with 100% source code ownership.",
-  alternates: {
-    canonical: `${site.url}/services`,
-  },
-  openGraph: {
-    title: "Services — CoreDigital",
-    description:
-      "Web platforms, AI automation, and conversion redesigns engineered for measurable business outcomes.",
-    url: `${site.url}/services`,
-    type: "website",
-  },
-};
+  path: "/services",
+  ogTitle: "Services — CoreDigital",
+  ogDescription:
+    "Web platforms, AI automation, and conversion redesigns engineered for measurable business outcomes.",
+});
 
 export default function ServicesPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main-content">
         <ServicesHeroView />
         <StoryDivider variant="horizon-dark" from="#f5f7ff" to="#09112e" glow="mixed" />
         <Services showIntro={false} />
