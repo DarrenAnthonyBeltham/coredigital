@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "@/components/ui/Icons";
 import { getWhatsAppHref } from "@/data/site";
 import { trackEvent } from "@/lib/track";
 import { useLocale } from "../LocaleProvider";
@@ -12,94 +12,94 @@ function getContextMessage(pathname: string, isId: boolean): { text: string; lab
     return isId
       ? {
           text: "Halo CoreDigital, saya ingin diskusi otomasi AI OCR & alur approval untuk tim kami.",
-          label: "Diskusi Otomasi",
+          label: "Diskusi otomasi",
         }
       : {
           text: "Hi CoreDigital, I'd like to discuss AI OCR automation & approval workflows for our team.",
-          label: "Discuss Automation",
+          label: "Discuss automation",
         };
   }
   if (pathname.startsWith("/services/ecommerce-conversion")) {
     return isId
       ? {
           text: "Halo CoreDigital, saya ingin diskusi redesign e-commerce & optimasi konversi.",
-          label: "Diskusi E-Commerce",
+          label: "Diskusi e-commerce",
         }
       : {
           text: "Hi CoreDigital, I'd like to discuss e-commerce redesign & conversion optimization.",
-          label: "Discuss E-Commerce",
+          label: "Discuss e-commerce",
         };
   }
   if (pathname.startsWith("/services/web-platforms") || pathname.startsWith("/services/headless-cms")) {
     return isId
       ? {
           text: "Halo CoreDigital, saya ingin diskusi pembuatan platform web custom & SEO.",
-          label: "Diskusi Website",
+          label: "Diskusi website",
         }
       : {
           text: "Hi CoreDigital, I'd like to discuss a custom web platform & SEO.",
-          label: "Discuss Website",
+          label: "Discuss website",
         };
   }
   if (pathname.startsWith("/ai-automation-services")) {
     return isId
       ? {
-          text: "Halo CoreDigital, saya tertarik dengan jasa otomasi AI OCR & approval bisnis.",
+          text: "Halo CoreDigital, saya tertarik dengan otomasi AI OCR & approval bisnis.",
           label: "Konsultasi AI",
         }
       : {
           text: "Hi CoreDigital, I'm interested in AI OCR & business approval automation services.",
-          label: "AI Consultation",
+          label: "AI consultation",
         };
   }
   if (pathname.startsWith("/web-app-development")) {
     return isId
       ? {
-          text: "Halo CoreDigital, saya tertarik dengan jasa pembuatan aplikasi web & dashboard custom.",
-          label: "Konsultasi Aplikasi",
+          text: "Halo CoreDigital, saya tertarik dengan pembuatan aplikasi web & dashboard custom.",
+          label: "Konsultasi aplikasi",
         }
       : {
           text: "Hi CoreDigital, I'm interested in custom web app & dashboard development.",
-          label: "App Consultation",
+          label: "App consultation",
         };
   }
   if (pathname.startsWith("/web-development-jakarta")) {
     return isId
       ? {
-          text: "Halo CoreDigital, saya mencari jasa pembuatan website custom di Jakarta.",
-          label: "Konsultasi Web",
+          text: "Halo CoreDigital, saya mencari tim pembuatan website custom di Jakarta.",
+          label: "Konsultasi web",
         }
       : {
           text: "Hi CoreDigital, I'm looking for custom website development in Jakarta.",
-          label: "Web Consultation",
+          label: "Web consultation",
         };
   }
   if (pathname.startsWith("/growth")) {
     return isId
       ? {
           text: "Halo CoreDigital, saya ingin audit SEO teknis & kecepatan website bisnis kami.",
-          label: "Audit SEO Gratis",
+          label: "Audit SEO",
         }
       : {
           text: "Hi CoreDigital, I'd like a technical SEO & site speed audit for our business website.",
-          label: "Free SEO Audit",
+          label: "Request SEO audit",
         };
   }
   if (pathname.startsWith("/insights")) {
     return isId
       ? {
           text: "Halo CoreDigital, saya membaca panduan Anda dan ingin berdiskusi lebih lanjut.",
-          label: "Tanya Engineer",
+          label: "Tanya engineer",
         }
       : {
-          text: "Hi CoreDigital, I read your guide and would love to discuss further.",
-          label: "Ask an Engineer",
+          text: "Hi CoreDigital, I read your guide and would like to discuss further.",
+          label: "Ask an engineer",
         };
   }
   return isId
     ? {
         text: "Halo CoreDigital, saya ingin diskusi pembuatan website atau aplikasi web custom.",
-        label: "Chat WhatsApp",
+        label: "Chat di WhatsApp",
       }
     : {
         text: "Hi CoreDigital, I'd like to discuss a custom web platform or automation project.",
@@ -122,8 +122,7 @@ export default function FloatingWhatsApp() {
       aria-label={`${label} (${pathname})`}
       onClick={() => trackEvent("whatsapp_click", { source: "floating", pathname })}
     >
-      <span className={styles.pulse} aria-hidden="true" />
-      <FaWhatsapp size={22} aria-hidden="true" />
+      <FaWhatsapp size={18} aria-hidden="true" />
       <span className={styles.label}>{label}</span>
     </a>
   );

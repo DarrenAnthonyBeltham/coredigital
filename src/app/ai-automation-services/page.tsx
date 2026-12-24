@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   description:
     "AI automation services: extract PDF and photo invoices with AI OCR, automate multi-level purchase approvals and integrate vendor payouts without spreadsheets.",
   path: "/ai-automation-services",
-  ogTitle: "AI Automation & Invoice OCR Services — CoreDigital",
+  ogTitle: "AI Automation & Invoice OCR Services | CoreDigital",
   ogDescription:
     "Save finance and operations hours with AI OCR automation, multi-level approvals and clean audit logs.",
 });
@@ -17,8 +17,8 @@ export default function OtomasiAiPage() {
       config={{
         path: "/ai-automation-services",
         eyebrow: "AI Workflow Automation · Indonesia & SEA",
-        h1Main: "AI Automation Services",
-        h1Em: "& OCR Invoice.",
+        h1Main: "AI automation services",
+        h1Em: "& invoice OCR",
         lead: "Stop retyping invoice PDFs into spreadsheets and chasing approvals in group chats. We design AI OCR automation, multi-level approval flows and integrated vendor payouts that immediately save your team hours of work.",
         serviceName: "AI Automation Services & OCR Invoice",
         serviceDescription:
@@ -29,10 +29,10 @@ export default function OtomasiAiPage() {
         relatedServiceHref: "/services/ai-automation",
         relatedServiceLabel: "Explore AI OCR Automation Workflows",
         highlights: [
-          { value: "OCR", label: "Automated invoice extraction" },
-          { value: "Multi", label: "Multi-level approvals" },
-          { value: "Audit", label: "Complete timestamped trail" },
-          { value: "100%", label: "Owned by your company" },
+          { value: "AI OCR", label: "Automated invoice extraction" },
+          { value: "Multi-tier", label: "Role-based approval routing" },
+          { value: "Audit log", label: "Timestamped review trail" },
+          { value: "100%", label: "Client Git & cloud ownership" },
         ],
         painTitle: "Operational bottlenecks that AI OCR solves fastest",
         pains: [
@@ -53,7 +53,7 @@ export default function OtomasiAiPage() {
         deliverables: [
           {
             title: "Automated document scanning (AI OCR)",
-            desc: "Upload PDFs or photos of receipts and invoices — key data is extracted into structured fields ready for verification.",
+            desc: "Upload PDFs or photos of receipts and invoices. Key data is extracted into structured fields ready for verification.",
           },
           {
             title: "Approval rules by amount & division",

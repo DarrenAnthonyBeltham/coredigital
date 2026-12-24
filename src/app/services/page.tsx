@@ -10,11 +10,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Services & Custom Web Solutions",
   description:
-    "High-performance web platforms, AI OCR internal automation, and high-converting e-commerce redesigns — with 100% source code ownership.",
+    "Next.js web platforms, AI OCR internal automation, and B2B commerce rebuilds with 100% source code ownership.",
   path: "/services",
-  ogTitle: "Services — CoreDigital",
+  ogTitle: "Services | CoreDigital",
   ogDescription:
-    "Web platforms, AI automation, and conversion redesigns engineered for measurable business outcomes.",
+    "Web platforms, AI automation, and conversion redesigns engineered for measurable operational outcomes.",
 });
 
 export default function ServicesPage() {
@@ -23,13 +23,12 @@ export default function ServicesPage() {
       <Navigation />
       <main id="main-content">
         <ServicesHeroView />
-        <StoryDivider variant="horizon-dark" from="#f5f7ff" to="#09112e" glow="mixed" />
+        <StoryDivider />
         <Services showIntro={false} />
-        <StoryDivider variant="beam-fade" from="#09112e" to="#0a1238" glow="indigo" />
+        <StoryDivider dark />
         <Process />
-        <StoryDivider variant="horizon-light" from="#0a1238" to="#ffffff" glow="cyan" flip />
+        <StoryDivider />
         <Contact />
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

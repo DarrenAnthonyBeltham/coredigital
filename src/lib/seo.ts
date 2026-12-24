@@ -5,7 +5,7 @@ export const OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "CoreDigital — Custom Web App Development & AI Automation · Jakarta & SEA",
+  alt: "CoreDigital | Custom Web App Development & AI Automation · Jakarta & SEA",
 };
 
 export function absoluteUrl(path = "/"): string {
@@ -37,7 +37,7 @@ export function pageMetadata({
   noindex = false,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
-  const socialTitle = ogTitle ?? `${title} — CoreDigital`;
+  const socialTitle = ogTitle ?? `${title} | CoreDigital`;
   const socialDescription = ogDescription ?? description;
 
   return {

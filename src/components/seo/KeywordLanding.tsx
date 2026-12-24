@@ -1,11 +1,11 @@
 import Link from "next/link";
 import {
-  FaWhatsapp,
-  FaCheckCircle,
-  FaCalendarAlt,
   FaArrowRight,
+  FaCalendarAlt,
+  FaCheck,
   FaShieldAlt,
-} from "react-icons/fa";
+  FaWhatsapp,
+} from "@/components/ui/Icons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
@@ -77,13 +77,12 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
         ]}
       />
       <Navigation />
-      <main>
+      <main id="main-content">
         <section className={styles.hero}>
-          <div className={styles.gridBg} aria-hidden="true" />
           <Container>
             <div className={styles.heroGrid}>
               <Reveal eager>
-                <span className="eyebrow eyebrow-dark">{config.eyebrow}</span>
+                <p className="eyebrow eyebrow-dark">{config.eyebrow}</p>
                 <h1 className={styles.h1}>
                   {config.h1Main} <em>{config.h1Em}</em>
                 </h1>
@@ -96,61 +95,59 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                     rel="noreferrer"
                     className="btn btn-inverted"
                   >
-                    <FaWhatsapp size={17} aria-hidden="true" />
-                    Consult on WhatsApp
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    Chat on WhatsApp
                   </a>
                   <Button href="/contact" variant="dark-ghost">
-                    Request a private quote →
+                    <span>Request a private quote</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Button>
                 </div>
 
                 <ul className={styles.badges}>
                   <li>
-                    <FaShieldAlt size={12} aria-hidden="true" />
-                    100% Code Ownership
+                    <FaShieldAlt size={14} aria-hidden="true" />
+                    <span>100% code ownership</span>
                   </li>
                   <li>
-                    <FaCheckCircle size={12} aria-hidden="true" />
-                    NDA-ready &amp; post-launch warranty
+                    <FaCheck size={14} aria-hidden="true" />
+                    <span>NDA-ready &amp; post-launch warranty</span>
                   </li>
                 </ul>
               </Reveal>
 
-              <Reveal eager delay={0.1} className={styles.metricsCard}>
+              <Reveal eager delay={0.08} className={styles.metricsCard}>
                 <div className={styles.metricsHead}>
-                  <span>COREDIGITAL PRODUCTION STANDARD</span>
-                  <span className={styles.liveDot}>
-                    <i aria-hidden="true" /> Q1 2027
-                  </span>
+                  <span>Engineering specification</span>
+                  <span className={styles.windowTag}>Q1 2027</span>
                 </div>
-                <div className={styles.metricsGrid}>
+                <dl className={styles.metricsGrid}>
                   {config.highlights.map((item) => (
                     <div key={item.label} className={styles.metricBox}>
-                      <strong>{item.value}</strong>
-                      <span>{item.label}</span>
+                      <dd>{item.value}</dd>
+                      <dt>{item.label}</dt>
                     </div>
                   ))}
-                </div>
+                </dl>
                 <Link href={config.relatedServiceHref} className={styles.relatedLink}>
-                  {config.relatedServiceLabel}
-                  <FaArrowRight size={11} aria-hidden="true" />
+                  <span>{config.relatedServiceLabel}</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
                 </Link>
               </Reveal>
             </div>
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-light" from="#100931" to="#ffffff" glow="cyan" flip />
         <section className={styles.lightSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">Common challenges</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">Common challenges</p>
               <h2 className={styles.h2}>{config.painTitle}</h2>
             </div>
             <div className={styles.cardGrid}>
               {config.pains.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.05} className={styles.painCard}>
-                  <span className={styles.idx}>0{i + 1}</span>
+                <Reveal key={p.title} delay={i * 0.04} className={styles.painCard}>
+                  <span className={styles.idx}>{i + 1}</span>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                 </Reveal>
@@ -159,17 +156,18 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
           </Container>
         </section>
 
+        <StoryDivider />
         <section className={styles.softSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">What you get</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">What you receive</p>
               <h2 className={styles.h2}>{config.deliverablesTitle}</h2>
             </div>
             <div className={styles.delivGrid}>
               {config.deliverables.map((d, i) => (
-                <Reveal key={d.title} delay={i * 0.05} className={styles.delivCard}>
+                <Reveal key={d.title} delay={i * 0.04} className={styles.delivCard}>
                   <span className={styles.checkIcon}>
-                    <FaCheckCircle size={15} aria-hidden="true" />
+                    <FaCheck size={16} aria-hidden="true" />
                   </span>
                   <div>
                     <h3>{d.title}</h3>
@@ -181,12 +179,12 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
           </Container>
         </section>
 
-        <StoryDivider variant="beam-fade" from="#ffffff" glow="cyan" />
+        <StoryDivider />
         <section className={styles.lightSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">FAQ</span>
-              <h2 className={styles.h2}>Quick answers before we start</h2>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">FAQ</p>
+              <h2 className={styles.h2}>Quick answers before kickoff</h2>
             </div>
             <div className={styles.faqList}>
               {config.faqs.map((f) => (
@@ -199,15 +197,14 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="violet" />
         <section className={styles.ctaBand}>
           <Container>
             <div className={styles.ctaInner}>
               <div>
-                <span className="eyebrow eyebrow-dark">
+                <p className="eyebrow eyebrow-dark">
                   Accepting Q1 2027 projects · Private quote
-                </span>
-                <h2>Discuss your requirements directly with a senior engineer.</h2>
+                </p>
+                <h2>Discuss your requirements directly with a senior engineer</h2>
               </div>
               <div className={styles.ctaBtns}>
                 <a
@@ -216,7 +213,7 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                   rel="noreferrer"
                   className="btn btn-inverted"
                 >
-                  <FaWhatsapp size={17} aria-hidden="true" />
+                  <FaWhatsapp size={16} aria-hidden="true" />
                   Chat on WhatsApp
                 </a>
                 <a
@@ -225,8 +222,8 @@ export default function KeywordLanding({ config }: { config: KeywordLandingConfi
                   rel="noreferrer"
                   className="btn btn-dark-ghost"
                 >
-                  <FaCalendarAlt size={14} aria-hidden="true" />
-                  15-min call
+                  <FaCalendarAlt size={16} aria-hidden="true" />
+                  Book 15-min call
                 </a>
               </div>
             </div>

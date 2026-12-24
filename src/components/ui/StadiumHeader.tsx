@@ -8,7 +8,7 @@ interface Props {
   titlePrimary: ReactNode;
   titleSecondary?: ReactNode;
   aside?: ReactNode;
-  tone?: "violet" | "teal" | "dark";
+  tone?: "light" | "dark" | "violet" | "teal";
   centered?: boolean;
 }
 
@@ -18,30 +18,25 @@ export default function StadiumHeader({
   titlePrimary,
   titleSecondary,
   aside,
-  tone = "violet",
+  tone = "light",
   centered = false,
 }: Props) {
+  const isDark = tone === "dark";
+
   return (
-    <div className={`${styles.band} ${styles[tone]}`}>
+    <div className={`${styles.band} ${isDark ? styles.dark : styles.light}`}>
       <div className={styles.rail}>
         <Reveal className={`${styles.stadium} ${centered ? styles.centered : ""}`.trim()}>
           <div className={styles.left}>
             {(eyebrow || index) && (
               <div className={styles.meta}>
+                {index && <span className={styles.index}>{index}</span>}
+                {index && eyebrow && <span className={styles.sep} aria-hidden="true">/</span>}
                 {eyebrow && (
-                  <span
-                    className={
-                      tone === "dark"
-                        ? "eyebrow eyebrow-dark"
-                        : tone === "teal"
-                          ? "eyebrow eyebrow-teal"
-                          : "eyebrow"
-                    }
-                  >
+                  <span className={isDark ? "eyebrow eyebrow-dark" : "eyebrow"}>
                     {eyebrow}
                   </span>
                 )}
-                {index && <span className={styles.index}>{index}</span>}
               </div>
             )}
             <h2 className={styles.title}>

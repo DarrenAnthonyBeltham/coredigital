@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Darker_Grotesque, DM_Sans, Roboto_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import MotionRoot from "@/components/MotionRoot";
 import Analytics from "@/components/analytics/Analytics";
 import CookieConsent from "@/components/analytics/CookieConsent";
@@ -10,21 +10,17 @@ import { site } from "@/data/site";
 import { OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
-const darkerGrotesque = Darker_Grotesque({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-darker-grotesque",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const robotoMono = Roboto_Mono({
-  subsets: ["latin"],
-  variable: "--font-roboto-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -34,11 +30,11 @@ const googleVerification =
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "CoreDigital — Web Platforms & AI Automation Studio",
-    template: "%s — CoreDigital",
+    default: "CoreDigital | Web Platforms & AI Automation Studio",
+    template: "%s | CoreDigital",
   },
   description:
-    "CoreDigital is a software engineering studio in Jakarta building high-performance Next.js platforms, AI automation workflows, and conversion-focused websites — with 100% client code ownership.",
+    "CoreDigital is a senior-led software engineering studio in Jakarta building Next.js web platforms, AI invoice automation, and B2B commerce systems with full client code ownership.",
   keywords: [
     "custom web development Jakarta",
     "software engineering studio Jakarta",
@@ -56,9 +52,9 @@ export const metadata: Metadata = {
     ? { verification: { google: googleVerification } }
     : {}),
   openGraph: {
-    title: "CoreDigital — Custom Web Apps & Automation Studio · Jakarta & SEA",
+    title: "CoreDigital | Web Platforms & Automation Studio · Jakarta & SEA",
     description:
-      "Production web platforms, AI workflows, and conversion-focused builds — without agency bloat. Accepting Q1 2027 projects.",
+      "Production Next.js platforms, AI invoice workflows, and B2B commerce systems engineered directly by senior developers.",
     url: site.url,
     siteName: site.name,
     type: "website",
@@ -67,15 +63,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CoreDigital — Software Engineering Studio · Jakarta & SEA",
+    title: "CoreDigital | Software Engineering Studio · Jakarta & SEA",
     description:
-      "Custom web apps and automation built to scale operations. Accepting Q1 2027 projects.",
+      "Production Next.js platforms, AI invoice workflows, and B2B commerce systems with full client code ownership.",
     images: [OG_IMAGE.url],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fafafa",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,18 +84,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${darkerGrotesque.variable} ${dmSans.variable} ${robotoMono.variable}`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
     >
       <body>
         <a
           href="#main-content"
-          className="sr-only"
-          style={{
-            position: "fixed",
-            top: "0.75rem",
-            left: "0.75rem",
-            zIndex: 200,
-          }}
+          className="sr-only skip-link"
         >
           Skip to main content
         </a>

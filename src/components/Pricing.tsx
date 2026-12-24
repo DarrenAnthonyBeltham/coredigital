@@ -1,11 +1,10 @@
 "use client";
 
-import { FaWhatsapp, FaLock } from "react-icons/fa";
+import { FaArrowRight, FaCheck, FaLock, FaWhatsapp } from "@/components/ui/Icons";
 import { pricingTiers } from "@/data/pricing";
 import { getWhatsAppHref } from "@/data/site";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "./LocaleProvider";
-import HatchedDivider from "./ui/HatchedDivider";
 import StadiumHeader from "./ui/StadiumHeader";
 import Reveal from "./ui/Reveal";
 import Button from "./ui/Button";
@@ -17,10 +16,9 @@ export default function Pricing() {
 
   return (
     <section id="pricing" className={styles.section}>
-      <HatchedDivider />
       <StadiumHeader
         eyebrow={t.eyebrow}
-        index="04 / 06"
+        index="4 / 5"
         titlePrimary={t.titlePrimary}
         titleSecondary={t.titleSecondary}
         aside={<p>{t.aside}</p>}
@@ -34,7 +32,7 @@ export default function Pricing() {
             return (
               <Reveal
                 key={tier.id}
-                delay={i * 0.06}
+                delay={i * 0.05}
                 className={`${styles.card} ${tier.featured ? styles.featured : ""}`.trim()}
               >
                 <div className={styles.top}>
@@ -48,15 +46,18 @@ export default function Pricing() {
 
                 <div className={styles.priceBox}>
                   <span className={styles.period}>
-                    <FaLock size={10} aria-hidden="true" style={{ display: "inline", marginRight: "0.35rem" }} />
-                    {t.privateBadge}
+                    <FaLock size={14} aria-hidden="true" />
+                    <span>{t.privateBadge}</span>
                   </span>
                   <span className={styles.priceAlt}>{t.privateSub}</span>
                 </div>
 
                 <ul className={styles.features}>
                   {feats.map((f) => (
-                    <li key={f}>{f}</li>
+                    <li key={f}>
+                      <FaCheck size={14} aria-hidden="true" />
+                      <span>{f}</span>
+                    </li>
                   ))}
                 </ul>
 
@@ -66,7 +67,8 @@ export default function Pricing() {
                     variant={tier.featured ? "primary" : "ghost"}
                     className={styles.btnFull}
                   >
-                    {isId ? tier.ctaLabelId : tier.ctaLabel} →
+                    <span>{isId ? tier.ctaLabelId : tier.ctaLabel}</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Button>
                   <a
                     href={waHref}
@@ -74,8 +76,8 @@ export default function Pricing() {
                     rel="noreferrer"
                     className={styles.waLink}
                   >
-                    <FaWhatsapp size={14} aria-hidden="true" />
-                    {isId ? "Tanya via WhatsApp" : "Ask on WhatsApp"}
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    <span>{isId ? "Tanya di WhatsApp" : "Ask on WhatsApp"}</span>
                   </a>
                 </div>
               </Reveal>

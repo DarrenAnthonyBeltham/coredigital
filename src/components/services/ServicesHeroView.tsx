@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FaWhatsapp, FaArrowRight, FaCheckCircle } from "react-icons/fa";
+import { FaArrowRight, FaCheck, FaWhatsapp } from "@/components/ui/Icons";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -16,24 +16,21 @@ export default function ServicesHeroView() {
 
   return (
     <section className={styles.hero}>
-      <div className={styles.gridBg} aria-hidden="true" />
       <Container>
         <div className={styles.heroGrid}>
-          {/* Left Copy */}
           <Reveal eager>
-            <span className="eyebrow">
-              CoreDigital Services &amp; Solutions
-            </span>
+            <p className="eyebrow">CoreDigital services &amp; solutions</p>
             <h1 className={styles.title}>
-              Digital systems built for <em>real business scale.</em>
+              Engineering scopes built for <em>production operations</em>
             </h1>
             <p className={styles.lead}>
-              Pick the pillar that fits your bottleneck — from SEO-ready high-speed web platforms and AI OCR automation to conversion-focused e-commerce.
+              Pick the capability that matches your bottleneck—from SEO-ready Next.js platforms and AI OCR invoice workflows to B2B commerce.
             </p>
 
             <div className={styles.actions}>
               <Button href="/contact">
-                Free Consultation →
+                <span>Book a discovery call</span>
+                <FaArrowRight size={14} aria-hidden="true" />
               </Button>
               <a
                 href={waHref}
@@ -48,29 +45,24 @@ export default function ServicesHeroView() {
 
             <ul className={styles.checks}>
               <li>
-                <FaCheckCircle size={12} aria-hidden="true" />
-                100% code ownership
+                <FaCheck size={14} aria-hidden="true" />
+                <span>100% code ownership</span>
               </li>
               <li>
-                <FaCheckCircle size={12} aria-hidden="true" />
-                SEO &amp; Core Web Vitals
+                <FaCheck size={14} aria-hidden="true" />
+                <span>SEO &amp; Core Web Vitals</span>
               </li>
               <li>
-                <FaCheckCircle size={12} aria-hidden="true" />
-                Private quote
+                <FaCheck size={14} aria-hidden="true" />
+                <span>Private quote</span>
               </li>
             </ul>
           </Reveal>
 
-          {/* Right Visual Service Ecosystem Map */}
-          <Reveal eager delay={0.1} className={styles.mapCard}>
+          <Reveal eager delay={0.08} className={styles.mapCard}>
             <div className={styles.mapHead}>
-              <span>
-                3-PILLAR ECOSYSTEM
-              </span>
-              <span className={styles.mapLive}>
-                <i aria-hidden="true" /> Custom Build
-              </span>
+              <span>Three engineering pillars</span>
+              <span className={styles.mapTag}>Custom build</span>
             </div>
 
             <div className={styles.mapList}>
@@ -82,19 +74,17 @@ export default function ServicesHeroView() {
                 >
                   <span className={styles.mapIcon}>{p.icon}</span>
                   <div className={styles.mapText}>
-                    <small>{`PILLAR 0${i + 1}`}</small>
+                    <small>Pillar {i + 1}</small>
                     <strong>{p.title}</strong>
                   </div>
-                  <FaArrowRight className={styles.mapArrow} size={12} aria-hidden="true" />
+                  <FaArrowRight className={styles.mapArrow} size={14} aria-hidden="true" />
                 </Link>
               ))}
             </div>
 
             <div className={styles.mapFoot}>
-              <span>End result:</span>
-              <strong>
-                Fast on Google · Less Manual Ops · Higher Conversions
-              </strong>
+              <span>Engineering focus</span>
+              <strong>Fast mobile loads · Less manual ops · Clear conversion</strong>
             </div>
           </Reveal>
         </div>

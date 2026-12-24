@@ -1,29 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {
-  FaIndustry,
-  FaTruck,
-  FaShoppingCart,
-  FaBuilding,
-  FaBriefcase,
-  FaRocket,
-} from "react-icons/fa";
+import { FaArrowRight, FaCheck } from "@/components/ui/Icons";
 import { corePillars, specializedServices } from "@/data/services";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "./LocaleProvider";
 import StadiumHeader from "./ui/StadiumHeader";
 import Reveal from "./ui/Reveal";
 import styles from "./Services.module.css";
-
-const SECTORS = [
-  { icon: FaIndustry, label: "Manufacturing & Distribution", labelId: "Manufaktur & Distribusi" },
-  { icon: FaTruck, label: "Procurement & Logistics", labelId: "Procurement & Logistik" },
-  { icon: FaShoppingCart, label: "Retail & E-Commerce", labelId: "Ritel & E-Commerce" },
-  { icon: FaBuilding, label: "Property & Developers", labelId: "Properti & Developer" },
-  { icon: FaBriefcase, label: "Professional B2B", labelId: "Jasa & B2B" },
-  { icon: FaRocket, label: "SaaS & Startups", labelId: "SaaS & Startup" },
-];
 
 export default function Services({ showIntro = true }: { showIntro?: boolean }) {
   const { locale, isId } = useLocale();
@@ -38,7 +22,7 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
         <StadiumHeader
           tone="dark"
           eyebrow={t.eyebrow}
-          index="02 / 06"
+          index="2 / 5"
           titlePrimary={t.titlePrimary}
           titleSecondary={t.titleSecondary}
           aside={<p>{t.aside}</p>}
@@ -46,7 +30,6 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
       )}
 
       <div className={styles.rail}>
-        {/* Clear 3-Pillar Offers with Outcomes & Deliverables */}
         <div className={styles.pillarsGrid}>
           {corePillars.map((pillar, i) => {
             const title = isId ? pillar.titleId : pillar.title;
@@ -55,10 +38,10 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
             const features = isId ? pillar.featuresId : pillar.features;
 
             return (
-              <Reveal key={pillar.id} delay={i * 0.06} className={styles.pillarCell}>
+              <Reveal key={pillar.id} delay={i * 0.05} className={styles.pillarCell}>
                 <Link href={`/services/${pillar.id}`} className={styles.pillarCard}>
                   <div className={styles.pillarTop}>
-                    <span className={styles.num}>0{i + 1}</span>
+                    <span className={styles.num}>{i + 1}</span>
                     <span className={styles.icon}>{pillar.icon}</span>
                   </div>
 
@@ -76,13 +59,19 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
                     <span className={styles.deliverLabel}>{t.deliverablesLabel}</span>
                     <ul className={styles.deliverList}>
                       {features.map((f) => (
-                        <li key={f}>{f}</li>
+                        <li key={f}>
+                          <FaCheck size={14} aria-hidden="true" />
+                          <span>{f}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
 
                   <div className={styles.pillarFoot}>
-                    <span className={styles.pillarCta}>{t.exploreLabel}</span>
+                    <span className={styles.pillarCta}>
+                      <span>{t.exploreLabel}</span>
+                      <FaArrowRight size={14} aria-hidden="true" />
+                    </span>
                   </div>
                 </Link>
               </Reveal>
@@ -90,12 +79,12 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
           })}
         </div>
 
-        {/* Specialized Capabilities Directory */}
         <div className={styles.specializedWrap}>
           <div className={styles.specializedHead}>
             <span className={styles.specializedLabel}>{t.moreLabel}</span>
             <Link href="/growth" className={styles.specializedAuditLink}>
-              {isId ? "Audit SEO & Konversi →" : "SEO & Conversion Audits →"}
+              <span>{isId ? "Audit SEO & konversi" : "SEO & conversion audits"}</span>
+              <FaArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
           <div className={styles.specializedGrid}>
@@ -108,30 +97,10 @@ export default function Services({ showIntro = true }: { showIntro?: boolean }) 
                 <span className={styles.specCardTitle}>
                   {isId ? s.titleId : s.title}
                 </span>
-                <span className={styles.specCardMeta} aria-hidden="true">
-                  ↗
-                </span>
+                <FaArrowRight size={14} className={styles.specCardMeta} aria-hidden="true" />
               </Link>
             ))}
           </div>
-        </div>
-
-        {/* Compact Cross-Industry Strip */}
-        <div className={styles.sectorsStrip}>
-          <span className={styles.sectorsLabel}>
-            {isId ? "Lintas industri:" : "Industries served:"}
-          </span>
-          <ul className={styles.sectorsList}>
-            {SECTORS.map((sec) => {
-              const Icon = sec.icon;
-              return (
-                <li key={sec.label} className={styles.sectorPill}>
-                  <Icon size={11} aria-hidden="true" />
-                  <span>{isId ? sec.labelId : sec.label}</span>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </div>
     </section>

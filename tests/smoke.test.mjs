@@ -43,10 +43,9 @@ test("next.config.ts defines required legacy redirects and security headers", ()
   }
 });
 
-test("honeypot fields are present in Contact, ScopeBuilder, and AuditCTA", () => {
+test("honeypot fields are present in Contact and AuditCTA", () => {
   for (const file of [
     "src/components/Contact.tsx",
-    "src/components/ScopeBuilder.tsx",
     "src/components/AuditCTA.tsx",
   ]) {
     const source = fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -66,10 +65,60 @@ test("public/logo-512.png exists and is non-empty PNG", () => {
   );
 });
 
+test("hardening files exist and /api/lead uses streaming byte cap and structured logging", () => {
+  for (const relPath of [
+    "src/app/api/health/route.ts",
+    "src/lib/env.ts",
+    "src/lib/logger.ts",
+    "src/lib/leadClient.ts",
+    ".github/workflows/ci.yml",
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT, relPath)), `Missing ${relPath}`);
+  }
+
+  const leadSource = fs.readFileSync(
+    path.join(ROOT, "src/app/api/lead/route.ts"),
+    "utf8"
+  );
+  assert.ok(
+    leadSource.includes("readBodyWithLimit"),
+    "Expected streaming byte-cap helper readBodyWithLimit in /api/lead"
+  );
+  assert.ok(
+    leadSource.includes("logEvent("),
+    "Expected structured logger usage in /api/lead"
+  );
+  assert.ok(
+    !leadSource.includes("No delivery provider configured (set RESEND_API_KEY"),
+    "Unexpected raw PII fallback log left in /api/lead"
+  );
+  assert.ok(
+    !leadSource.includes("parsed as Partial<LeadPayload>"),
+    "Unchecked parsed payload cast should be removed from /api/lead"
+  );
+});
+
 const liveTestsEnabled = process.env.RUN_LIVE_TESTS === "1";
 
 test(
-  "live /api/lead validation, origin check, honeypot, and success response",
+  "live /api/health returns 200 healthy JSON with no-store",
+  { skip: !liveTestsEnabled },
+  async () => {
+    const res = await fetch(`${BASE_URL}/api/health`);
+    assert.equal(res.status, 200);
+    assert.ok(
+      (res.headers.get("cache-control") || "").includes("no-store"),
+      "Expected Cache-Control: no-store on /api/health"
+    );
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.status, "healthy");
+    assert.equal(typeof body.uptimeSeconds, "number");
+  }
+);
+
+test(
+  "live /api/lead validation, origin check, honeypot, idempotency, payload byte limit, and headers",
   { skip: !liveTestsEnabled },
   async () => {
     // Reject wrong content type
@@ -79,6 +128,7 @@ test(
       body: "hello",
     });
     assert.equal(wrongType.status, 415);
+    assert.ok(wrongType.headers.get("x-request-id"), "Missing X-Request-Id header");
 
     // Reject cross-origin requests
     const badOrigin = await fetch(`${BASE_URL}/api/lead`, {
@@ -98,6 +148,38 @@ test(
       body: JSON.stringify({ name: "Test", email: "not-an-email" }),
     });
     assert.equal(badEmail.status, 400);
+    assert.ok(badEmail.headers.get("x-ratelimit-limit"), "Missing X-RateLimit-Limit");
+    assert.ok(
+      badEmail.headers.get("x-ratelimit-remaining") !== null,
+      "Missing X-RateLimit-Remaining"
+    );
+
+    // Reject unsafe websiteUrl schemes
+    const badScheme = await fetch(`${BASE_URL}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "audit_form",
+        name: "Test",
+        email: "test@example.com",
+        websiteUrl: "javascript:alert(1)",
+      }),
+    });
+    assert.equal(badScheme.status, 400);
+
+    // Reject oversized multi-byte UTF-8 payload (> 16 KB bytes, < 16 KB UTF-16 chars)
+    const multiByteBody = JSON.stringify({
+      source: "contact_form",
+      name: "Test",
+      email: "test@example.com",
+      message: "😀".repeat(4200),
+    });
+    const oversized = await fetch(`${BASE_URL}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: multiByteBody,
+    });
+    assert.equal(oversized.status, 413);
 
     // Silently accept honeypot hit
     const hp = await fetch(`${BASE_URL}/api/lead`, {
@@ -113,10 +195,14 @@ test(
     const hpJson = await hp.json();
     assert.equal(hpJson.ok, true);
 
-    // Accept valid lead
+    // Accept valid lead + verify idempotent replay
+    const idemKey = `smoke-test-${Date.now()}`;
     const okRes = await fetch(`${BASE_URL}/api/lead`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idemKey,
+      },
       body: JSON.stringify({
         source: "contact_form",
         name: "Smoke Test",
@@ -126,9 +212,27 @@ test(
       }),
     });
     assert.equal(okRes.status, 200);
+    assert.ok(okRes.headers.get("x-request-id"), "Missing X-Request-Id header");
     const okJson = await okRes.json();
     assert.equal(okJson.ok, true);
     assert.ok(String(okJson.whatsappUrl || "").startsWith("https://wa.me/"));
+
+    const replayRes = await fetch(`${BASE_URL}/api/lead`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idemKey,
+      },
+      body: JSON.stringify({
+        source: "contact_form",
+        name: "Smoke Test",
+        email: "smoke@example.com",
+        service: "Web Platform",
+        message: "Testing lead endpoint.",
+      }),
+    });
+    assert.equal(replayRes.status, 200);
+    assert.equal(replayRes.headers.get("x-idempotent-replay"), "true");
   }
 );
 

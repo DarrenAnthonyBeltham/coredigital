@@ -1,13 +1,13 @@
 import {
-  FaWhatsapp,
-  FaMapMarkerAlt,
-  FaShieldAlt,
-  FaComments,
   FaCalendarAlt,
+  FaCheck,
+  FaComments,
   FaLinkedin,
   FaLock,
-  FaCheckCircle,
-} from "react-icons/fa";
+  FaMapMarkerAlt,
+  FaShieldAlt,
+  FaWhatsapp,
+} from "@/components/ui/Icons";
 import { getWhatsAppHref, site } from "@/data/site";
 import BrandMark from "../ui/BrandMark";
 import styles from "./StudioSnapshotCard.module.css";
@@ -19,96 +19,88 @@ export default function StudioSnapshotCard() {
 
   return (
     <div className={styles.card}>
-      {/* Studio Identity Header */}
       <div className={styles.head}>
         <div className={styles.identity}>
-          <BrandMark size={40} idPrefix="cd-about" />
+          <BrandMark size={36} />
           <div>
             <strong className={styles.name}>CoreDigital Studio</strong>
-            <span className={styles.role}>Senior-led Engineering · Jakarta</span>
+            <span className={styles.role}>Senior-led engineering · Jakarta</span>
           </div>
         </div>
-        <span className={styles.status}>
-          <i aria-hidden="true" />
-          Q1 2027 Open
-        </span>
+        <span className={styles.status}>Q1 2027</span>
       </div>
 
-      {/* Founder / Lead Engineer Verification Block */}
       <div className={styles.founderBox}>
         <div>
-          <small className={styles.founderLabel}>FOUNDER &amp; LEAD ENGINEER</small>
-          <strong className={styles.founderName}>Darren Anthony Beltham</strong>
+          <small className={styles.founderLabel}>Founder &amp; principal engineer</small>
+          <strong className={styles.founderName}>{site.founder.name}</strong>
           <span className={styles.founderMeta}>
-            Full-Stack Web &amp; Automation · Jakarta, Indonesia
+            Full-stack web &amp; automation · Jakarta, Indonesia
           </span>
         </div>
         <a
-          href="https://www.linkedin.com/in/darrenanthonybeltham"
+          href={site.founder.linkedin}
           target="_blank"
           rel="noreferrer"
           className={styles.linkedinBtn}
           aria-label="Verify on LinkedIn"
         >
-          <FaLinkedin size={15} aria-hidden="true" />
-          LinkedIn
+          <FaLinkedin size={16} aria-hidden="true" />
+          <span>LinkedIn</span>
         </a>
       </div>
 
-      {/* How the Studio Actually Works */}
       <div className={styles.pillars}>
         <div className={styles.pillar}>
           <span className={styles.icon}>
-            <FaComments size={14} aria-hidden="true" />
+            <FaComments size={16} aria-hidden="true" />
           </span>
           <div>
-            <strong>Direct Senior Access</strong>
-            <p>Work directly with the engineer architecting your platform — no account-manager layers.</p>
+            <strong>Direct senior access</strong>
+            <p>Work directly with the engineer architecting your platform, with no account-manager layers.</p>
           </div>
         </div>
 
         <div className={styles.pillar}>
           <span className={styles.icon}>
-            <FaMapMarkerAlt size={14} aria-hidden="true" />
+            <FaMapMarkerAlt size={16} aria-hidden="true" />
           </span>
           <div>
-            <strong>Jakarta HQ · SEA Reach</strong>
-            <p>English-first delivery for local enterprises and regional Singapore teams.</p>
+            <strong>Jakarta HQ · SEA reach</strong>
+            <p>Bilingual EN/ID delivery for Indonesian operations and regional Singapore teams.</p>
           </div>
         </div>
 
         <div className={styles.pillar}>
           <span className={styles.icon}>
-            <FaShieldAlt size={14} aria-hidden="true" />
+            <FaShieldAlt size={16} aria-hidden="true" />
           </span>
           <div>
-            <strong>100% Client IP Ownership</strong>
+            <strong>100% client IP ownership</strong>
             <p>Repositories, cloud billing, domains, and docs stay under your company from day one.</p>
           </div>
         </div>
       </div>
 
-      {/* Procurement & Trust Badges */}
       <div className={styles.trustRow}>
-        <span className={styles.trustPill}>
-          <FaLock size={10} aria-hidden="true" />
-          NDA-Ready
+        <span className={styles.trustTag}>
+          <FaLock size={12} aria-hidden="true" />
+          <span>NDA-ready</span>
         </span>
-        <span className={styles.trustPill}>
-          <FaCheckCircle size={10} aria-hidden="true" />
-          Post-Launch Warranty
+        <span className={styles.trustTag}>
+          <FaCheck size={12} aria-hidden="true" />
+          <span>Post-launch warranty</span>
         </span>
       </div>
 
-      {/* Low-Friction Actions */}
       <div className={styles.actions}>
-        <a href={waHref} target="_blank" rel="noreferrer" className={styles.waBtn}>
-          <FaWhatsapp size={15} aria-hidden="true" />
-          Chat on WhatsApp
+        <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-inverted">
+          <FaWhatsapp size={16} aria-hidden="true" />
+          <span>Chat on WhatsApp</span>
         </a>
-        <a href={site.bookingUrl} target="_blank" rel="noreferrer" className={styles.callBtn}>
-          <FaCalendarAlt size={12} aria-hidden="true" />
-          15-min call
+        <a href={site.bookingUrl} target="_blank" rel="noreferrer" className="btn btn-dark-ghost">
+          <FaCalendarAlt size={16} aria-hidden="true" />
+          <span>15-min call</span>
         </a>
       </div>
     </div>

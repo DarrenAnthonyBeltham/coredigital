@@ -1,69 +1,76 @@
-import Link from "next/link";
 import {
-  FaBolt,
-  FaSearchDollar,
-  FaCrosshairs,
-  FaCogs,
   FaChartBar,
+  FaCheck,
+  FaCrosshairs,
   FaDatabase,
+  FaSearchDollar,
+  FaSlidersH,
   FaWhatsapp,
-} from "react-icons/fa";
+} from "@/components/ui/Icons";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import Marquee from "@/components/ui/Marquee";
-import BrandMark from "@/components/ui/BrandMark";
+import StoryDivider from "@/components/ui/StoryDivider";
 import AuditCTA from "@/components/AuditCTA";
-import { getWhatsAppHref, site } from "@/data/site";
+import { getWhatsAppHref } from "@/data/site";
 import styles from "./growth.module.css";
 
 const capabilities = [
   "Technical SEO",
-  "Next.js Funnels",
-  "Lead Automation",
-  "Core Web Vitals Audits",
-  "CRM & WhatsApp Integration",
-  "GA4 & GTM Tracking",
+  "Next.js funnels",
+  "Lead automation",
+  "Core Web Vitals audits",
+  "CRM & WhatsApp routing",
+  "GA4 & GTM tracking",
 ];
 
 const services = [
   {
-    icon: <FaCrosshairs />,
-    title: "High-converting landing pages",
-    text: "Sub-second campaign pages with a sharp message hierarchy, built to push visitors straight into WhatsApp or a short form.",
+    icon: <FaCrosshairs size={18} />,
+    title: "Conversion landing pages",
+    text: "Fast campaign pages with a clear message hierarchy, built to move visitors straight into WhatsApp or a concise project brief.",
     span: "wide",
   },
   {
-    icon: <FaSearchDollar />,
+    icon: <FaSearchDollar size={18} />,
     title: "Technical SEO & architecture",
-    text: "URL structure, metadata, headings, JSON-LD schema, and Core Web Vitals fixes so your site is easy to index and competitive in search.",
+    text: "URL structure, metadata, semantic headings, JSON-LD schema, and Core Web Vitals fixes so search engines index your site cleanly.",
     span: "accent",
   },
   {
-    icon: <FaCogs />,
+    icon: <FaSlidersH size={18} />,
     title: "Lead routing automation",
-    text: "Every lead from a form or landing page is automatically formatted into WhatsApp, email, or a CRM webhook — no manual re-entry.",
+    text: "Every inquiry from a form or landing page is formatted straight into WhatsApp, email, or a CRM webhook with zero manual re-entry.",
     span: "third",
   },
   {
-    icon: <FaChartBar />,
+    icon: <FaChartBar size={18} />,
     title: "Clean GA4 & GTM tracking",
-    text: "Measure WhatsApp clicks, booked calls, and form submissions so ad spend and SEO rest on real data.",
+    text: "Measure WhatsApp clicks, booked calls, and form submissions so ad spend and organic SEO rest on verifiable data.",
     span: "third",
   },
   {
-    icon: <FaDatabase />,
+    icon: <FaDatabase size={18} />,
     title: "CRM & API integration",
-    text: "Connect your web funnel to spreadsheets, HubSpot, internal systems, or your sales pipeline securely.",
+    text: "Connect your web funnel cleanly to spreadsheets, HubSpot, internal tools, or your sales pipeline.",
     span: "third",
   },
 ];
 
 const advantage = [
-  "Sub-1.2s LCP and 95+ Lighthouse scores on Next.js",
-  "Clean GA4/GTM event tracking on every WhatsApp click and form",
-  "Direct integration into your sales workflow — 100% owned by your company",
+  "<1.2s LCP target and 95+ Lighthouse engineering standard on Next.js",
+  "Clean GA4/GTM event instrumentation on every WhatsApp click and form",
+  "Direct integration into your sales workflow with 100% client code ownership",
+];
+
+const auditDeliverables = [
+  { label: "Core Web Vitals", detail: "LCP, CLS & INP bottlenecks on mobile networks" },
+  { label: "Indexation & Schema", detail: "Sitemap, canonicals, headings & JSON-LD gaps" },
+  { label: "Conversion Flow", detail: "CTA hierarchy, form friction & WhatsApp routing" },
+  { label: "Tracking Hygiene", detail: "GA4, GTM & lead attribution verification" },
 ];
 
 export default function GrowthHome() {
@@ -72,183 +79,152 @@ export default function GrowthHome() {
   );
 
   return (
-    <main id="main-content" className={styles.page}>
-      <header className={styles.nav}>
-        <Container className={styles.navInner}>
-          <Link href="/growth" className={styles.brand}>
-            <BrandMark size={26} idPrefix="cd-growth-nav" />
-            <span>SEO &amp; Conversion</span>
-          </Link>
-          <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
-            <Link href="/contact" className={styles.byline}>
-              Contact
-            </Link>
-            <Link href="/" className={styles.byline}>
-              By CoreDigital <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </Container>
-      </header>
-
-      <section className={styles.hero}>
-        <div
-          className={styles.heroGlow}
-          data-parallax
-          data-speed="0.12"
-          aria-hidden="true"
-        />
-        <div className={styles.heroGridBg} aria-hidden="true" />
-        <Container>
-          <div className={styles.heroGrid}>
-            <div>
-              <p className="eyebrow">SEO &amp; Conversion Optimization</p>
-              <h1 className={styles.heroTitle}>
-                Traffic matters.
-                <br />
-                <em>Real pipeline</em> matters more.
-              </h1>
-            </div>
-            <div className={styles.heroSide}>
-              <p className={styles.heroLead}>
-                We combine modern web engineering, technical SEO, and clean
-                conversion tracking so your website becomes a lead engine — not
-                just an online brochure.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
-                <AuditCTA variant="button" />
-                <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                  <FaWhatsapp size={16} aria-hidden="true" />
-                  Chat on WhatsApp
-                </a>
-              </div>
-              <dl className={styles.heroStats}>
-                <div>
-                  <dt>LCP standard</dt>
-                  <dd>&lt;1.2s</dd>
-                </div>
-                <div>
-                  <dt>Lighthouse</dt>
-                  <dd>95+</dd>
-                </div>
-                <div>
-                  <dt>Tracking</dt>
-                  <dd>100%</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <div className={styles.strip}>
-        <Marquee duration={28}>
-          {capabilities.map((c) => (
-            <span key={c} className={styles.stripItem}>
-              {c}
-              <FaBolt className={styles.stripIcon} />
-            </span>
-          ))}
-        </Marquee>
-      </div>
-
-      <Section id="services" className={styles.section}>
-        <SectionHeading
-          eyebrow="Capabilities"
-          title={
-            <>
-              Growth you can <em>measure.</em>
-            </>
-          }
-          lead="No heavy templates or bloated plugins — just speed, clean SEO structure, and conversion flows that make it easy for prospects to reach you."
-        />
-
-        <div className={styles.bento}>
-          {services.map((s, i) => (
-            <Reveal
-              key={s.title}
-              delay={i * 0.05}
-              className={`${styles.card} ${
-                s.span === "wide"
-                  ? styles.wide
-                  : s.span === "accent"
-                    ? styles.accent
-                    : styles.third
-              }`}
-            >
-              <span className={styles.cardIcon}>{s.icon}</span>
-              <h3 className={styles.cardTitle}>{s.title}</h3>
-              <p className={styles.cardText}>{s.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      <section className={styles.advantage}>
-        <Container>
-          <div className={styles.advantageGrid}>
-            <Reveal>
-              <span className="eyebrow">Technical Advantage</span>
-              <h2 className={styles.advTitle}>
-                Not just theory.
-                <br />
-                We <em>execute.</em>
-              </h2>
-              <ul className={styles.advList}>
-                {advantage.map((item, i) => (
-                  <li key={item}>
-                    <span className={styles.advNum}>0{i + 1}</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <div className={styles.advPanel}>
-                <div className={styles.advGlow} aria-hidden="true" />
-                <FaBolt className={styles.advBolt} />
-                <span className={styles.advPanelTitle}>
-                  Built by
+    <>
+      <Navigation />
+      <main id="main-content" className={styles.page}>
+        <section className={styles.hero}>
+          <Container>
+            <div className={styles.heroGrid}>
+              <div>
+                <p className="eyebrow">SEO &amp; conversion engineering</p>
+                <h1 className={styles.heroTitle}>
+                  Traffic matters.
                   <br />
-                  CoreDigital
-                </span>
-                <span className={styles.advPanelFoot}>
-                  Speed × Conversion × SEO
-                </span>
+                  <em>Qualified pipeline</em> matters more
+                </h1>
+              </div>
+              <div className={styles.heroSide}>
+                <p className={styles.heroLead}>
+                  We pair Next.js performance engineering, technical SEO, and clean conversion tracking so your website produces measurable B2B inquiries—not just page views.
+                </p>
+                <div className={styles.heroActions}>
+                  <AuditCTA variant="button" />
+                  <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
+                <dl className={styles.heroStats}>
+                  <div>
+                    <dt>LCP target</dt>
+                    <dd>&lt;1.2s</dd>
+                  </div>
+                  <div>
+                    <dt>Lighthouse</dt>
+                    <dd>95+</dd>
+                  </div>
+                  <div>
+                    <dt>Ownership</dt>
+                    <dd>100%</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <div className={styles.strip}>
+          <Container>
+            <ul className={styles.capList}>
+              {capabilities.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+
+        <Section id="services" className={styles.section}>
+          <SectionHeading
+            eyebrow="Capabilities"
+            title={
+              <>
+                Growth you can <em>measure</em>
+              </>
+            }
+            lead="No heavy templates or bloated plugins: fast mobile delivery, clean SEO structure, and conversion flows that make it easy for prospects to reach you."
+          />
+
+          <div className={styles.bento}>
+            {services.map((s, i) => (
+              <Reveal
+                key={s.title}
+                delay={i * 0.04}
+                className={`${styles.card} ${
+                  s.span === "wide"
+                    ? styles.wide
+                    : s.span === "accent"
+                      ? styles.accent
+                      : styles.third
+                }`}
+              >
+                <span className={styles.cardIcon}>{s.icon}</span>
+                <h3 className={styles.cardTitle}>{s.title}</h3>
+                <p className={styles.cardText}>{s.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        <StoryDivider />
+        <section className={styles.advantage}>
+          <Container>
+            <div className={styles.advantageGrid}>
+              <Reveal>
+                <p className="eyebrow">Technical advantage</p>
+                <h2 className={styles.advTitle}>
+                  Not just audit slides.
+                  <br />
+                  We <em>ship the fixes</em>
+                </h2>
+                <ul className={styles.advList}>
+                  {advantage.map((item, i) => (
+                    <li key={item}>
+                      <span className={styles.advNum}>{i + 1}</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <div className={styles.advPanel}>
+                  <div className={styles.advPanelHead}>
+                    <span>Manual audit scope</span>
+                    <span>4 checkpoints</span>
+                  </div>
+                  <ul className={styles.deliverableList}>
+                    {auditDeliverables.map((d) => (
+                      <li key={d.label}>
+                        <FaCheck size={14} aria-hidden="true" />
+                        <div>
+                          <strong>{d.label}</strong>
+                          <span>{d.detail}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
+          </Container>
+        </section>
+
+        <StoryDivider />
+        <section id="audit" className={styles.audit}>
+          <Container>
+            <Reveal>
+              <p className="eyebrow">Manual site audit</p>
+              <h2 className={styles.auditTitle}>
+                Inspect your website&apos;s <em>performance</em>
+              </h2>
+              <div className={styles.auditForm}>
+                <AuditCTA variant="inline-form" />
               </div>
             </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      <section id="audit" className={styles.audit}>
-        <Container>
-          <Reveal>
-            <span className="eyebrow">Free audit</span>
-            <h2 className={styles.auditTitle}>
-              Check your website&apos;s <em>performance.</em>
-            </h2>
-            <div className={styles.auditForm}>
-              <AuditCTA variant="inline-form" />
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <footer className={styles.footer}>
-        <Container className={styles.footerInner}>
-          <div className={styles.footerBrand}>
-            <BrandMark size={24} idPrefix="cd-growth-footer" />
-            <span>SEO &amp; Conversion</span>
-          </div>
-          <p className={styles.footerCopy}>
-            © {new Date().getFullYear()} — part of{" "}
-            <Link href="/" className={styles.footerLink}>
-              {site.name}
-            </Link>
-          </p>
-        </Container>
-      </footer>
-    </main>
+          </Container>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

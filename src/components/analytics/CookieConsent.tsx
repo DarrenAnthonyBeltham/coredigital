@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "../LocaleProvider";
+import styles from "./CookieConsent.module.css";
 
 const CONSENT_KEY = "cd_cookie_consent";
 
@@ -24,6 +25,13 @@ export default function CookieConsent() {
     }, 600);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--cookie-offset", visible ? "140px" : "0px");
+    return () => {
+      document.documentElement.style.setProperty("--cookie-offset", "0px");
+    };
+  }, [visible]);
 
   const choose = (choice: ConsentChoice) => {
     try {
@@ -49,26 +57,13 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      style={{
-        position: "fixed",
-        left: "1rem",
-        right: "1rem",
-        bottom: "1rem",
-        maxWidth: "460px",
-        zIndex: 90,
-        padding: "1rem 1.15rem",
-        borderRadius: "14px",
-        background: "#070e26",
-        color: "#f8fafc",
-        border: "1px solid rgba(125, 211, 252, 0.28)",
-        boxShadow: "0 20px 50px rgba(7, 14, 38, 0.45)",
-      }}
+      className={styles.banner}
     >
-      <p style={{ fontSize: "0.84rem", lineHeight: 1.5, color: "#e2e8f0" }}>
+      <p className={styles.text}>
         {isId ? (
           <>
             Kami menggunakan cookie analitik opsional untuk memahami halaman yang paling membantu. Lihat{" "}
-            <Link href="/privacy" style={{ color: "#7dd3fc", textDecoration: "underline" }}>
+            <Link href="/privacy" className={styles.link}>
               Kebijakan Privasi
             </Link>
             .
@@ -76,27 +71,25 @@ export default function CookieConsent() {
         ) : (
           <>
             We use optional analytics cookies to understand which pages help visitors most. See our{" "}
-            <Link href="/privacy" style={{ color: "#7dd3fc", textDecoration: "underline" }}>
+            <Link href="/privacy" className={styles.link}>
               Privacy Policy
             </Link>
             .
           </>
         )}
       </p>
-      <div style={{ display: "flex", gap: "0.6rem", marginTop: "0.85rem", flexWrap: "wrap" }}>
+      <div className={styles.actions}>
         <button
           type="button"
           onClick={() => choose("granted")}
-          className="btn btn-primary"
-          style={{ height: "36px", padding: "0 1rem", fontSize: "0.82rem" }}
+          className={`btn btn-inverted ${styles.btnSm}`}
         >
           {isId ? "Terima analitik" : "Accept analytics"}
         </button>
         <button
           type="button"
           onClick={() => choose("denied")}
-          className="btn btn-dark-ghost"
-          style={{ height: "36px", padding: "0 1rem", fontSize: "0.82rem" }}
+          className={`btn btn-dark-ghost ${styles.btnSm}`}
         >
           {isId ? "Esensial saja" : "Essential only"}
         </button>

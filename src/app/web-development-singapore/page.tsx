@@ -4,19 +4,19 @@ import { pageMetadata } from "@/lib/seo";
 const config: KeywordLandingConfig = {
   path: "/web-development-singapore",
   eyebrow: "Serving Singapore & SEA · USD Invoicing",
-  h1Main: "Custom Web Platforms",
-  h1Em: "Built for Singapore & SEA.",
-  lead: "Direct access to a senior full-stack engineer in the same timezone (WIB/SGT +1h) — shipping high-speed Next.js sites, internal portals, and AI OCR automation without agency overhead.",
+  h1Main: "Custom web platforms",
+  h1Em: "for Singapore & SEA",
+  lead: "Direct access to a senior full-stack engineer in the same timezone (WIB/SGT +1h), shipping high-speed Next.js sites, internal portals, and AI OCR automation without agency overhead.",
   serviceName: "Custom Web Development Studio Serving Singapore & SEA",
   serviceDescription:
-    "Senior-led software engineering studio building fast Next.js platforms, custom web apps, and AI automation for Singapore and Southeast Asia teams — USD invoicing, 100% code ownership.",
+    "Senior-led software engineering studio building fast Next.js platforms, custom web apps, and AI automation for Singapore and Southeast Asia teams, with USD invoicing and 100% code ownership.",
   waMessage: "Hi CoreDigital, our Singapore team would like to discuss a custom web platform or automation build.",
   breadcrumbLabel: "Web Development Singapore",
   relatedServiceHref: "/services/web-platforms",
   relatedServiceLabel: "Explore High-Performance Web Platforms",
   highlights: [
-    { value: "SGT", label: "Only 1 hour offset (WIB/SGT)" },
-    { value: "<1.2s", label: "Production LCP benchmark" },
+    { value: "WIB / SGT", label: "1-hour timezone overlap" },
+    { value: "<1.2s", label: "LCP performance target" },
     { value: "USD", label: "International invoicing" },
     { value: "100%", label: "Client Git & cloud ownership" },
   ],
@@ -65,7 +65,7 @@ const config: KeywordLandingConfig = {
     },
     {
       q: "Can you sign our mutual NDA before discovery?",
-      a: "Yes — happy to sign a mutual NDA before reviewing internal workflows or architecture details.",
+      a: "Yes. We are happy to sign a mutual NDA before reviewing internal workflows or architecture details.",
     },
   ],
 };
@@ -74,7 +74,7 @@ export const metadata = pageMetadata({
   title: "Custom Web Development Singapore & SEA",
   description: config.serviceDescription,
   path: config.path,
-  ogTitle: "Custom Web Development Singapore & SEA — CoreDigital",
+  ogTitle: "Custom Web Development Singapore & SEA | CoreDigital",
 });
 
 export default function WebDevSingaporePage() {

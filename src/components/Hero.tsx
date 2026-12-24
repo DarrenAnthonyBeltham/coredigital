@@ -1,7 +1,7 @@
 "use client";
 
-import { FaWhatsapp, FaCalendarAlt } from "react-icons/fa";
-import { getWhatsAppHref, site } from "@/data/site";
+import { FaArrowDown, FaArrowRight, FaWhatsapp } from "@/components/ui/Icons";
+import { getWhatsAppHref } from "@/data/site";
 import { getCopy } from "@/data/i18n";
 import { scrollToSectionId } from "@/lib/scrollToSection";
 import { useLocale } from "./LocaleProvider";
@@ -25,24 +25,20 @@ export default function Hero() {
           {/* Left Editorial Column */}
           <div className={styles.copyCol}>
             <div className={styles.copyTop}>
-              <span className="eyebrow rise" style={{ animationDelay: "0.04s" }}>
-                {t.eyebrow}
-              </span>
+              <p className="eyebrow">{t.eyebrow}</p>
 
-              <h1 className={`${styles.title} rise`} style={{ animationDelay: "0.1s" }}>
+              <h1 className={styles.title}>
                 {t.headlineLine1}{" "}
                 <span className={styles.accent}>{t.headlineAccent}</span>{" "}
                 {t.headlineLine2}
               </h1>
 
-              <p className={`${styles.lead} rise`} style={{ animationDelay: "0.16s" }}>
-                {t.lead}
-              </p>
+              <p className={styles.lead}>{t.lead}</p>
 
-              <div className={`${styles.actions} rise`} style={{ animationDelay: "0.22s" }}>
+              <div className={styles.actions}>
                 <Button href="/contact">
                   {t.primaryCta}
-                  <span aria-hidden="true">→</span>
+                  <FaArrowRight size={15} aria-hidden="true" />
                 </Button>
                 <a
                   href={waHref}
@@ -50,36 +46,14 @@ export default function Hero() {
                   rel="noreferrer"
                   className="btn btn-ghost"
                 >
-                  <FaWhatsapp size={17} aria-hidden="true" />
+                  <FaWhatsapp size={16} aria-hidden="true" />
                   {t.whatsappCta}
                 </a>
               </div>
-
-              <div className={`${styles.subActions} rise`} style={{ animationDelay: "0.26s" }}>
-                <a
-                  href={site.bookingUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.callLink}
-                >
-                  <FaCalendarAlt size={12} aria-hidden="true" />
-                  {t.callCta} →
-                </a>
-                <span className={styles.status}>
-                  <span className={styles.pulse} aria-hidden="true" />
-                  {t.status}
-                </span>
-              </div>
             </div>
 
-            {/* Flush hairline system.overview strip */}
-            <aside className={`${styles.specPanel} rise`} style={{ animationDelay: "0.32s" }}>
-              <div className={styles.specHead}>
-                <span className={styles.dots} aria-hidden="true">
-                  <i /> <i /> <i />
-                </span>
-                <span>system.overview</span>
-              </div>
+            {/* Flush Hairline Spec Strip */}
+            <aside className={styles.specPanel}>
               <dl className={styles.specGrid}>
                 {t.specs.map((s) => (
                   <div key={s.label} className={styles.specCell}>
@@ -91,7 +65,7 @@ export default function Hero() {
             </aside>
           </div>
 
-          {/* Right: Live Animated Service Capabilities Stage */}
+          {/* Right: Interactive Capability Workbench */}
           <div className={styles.visualCol}>
             <div className={styles.stageWrap}>
               <HeroServiceStage />
@@ -102,11 +76,10 @@ export default function Hero() {
               <button
                 type="button"
                 className={styles.briefLink}
-                style={{ border: 0, background: "transparent", padding: 0 }}
                 onClick={() => scrollToSectionId("showcase")}
               >
-                {t.briefLink}
-                <span aria-hidden="true">↓</span>
+                <span>{t.briefLink}</span>
+                <FaArrowDown size={14} aria-hidden="true" />
               </button>
             </div>
           </div>

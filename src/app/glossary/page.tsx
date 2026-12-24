@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { FaArrowRight } from "@/components/ui/Icons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
 import { glossaryTerms } from "@/data/glossary";
 import { site } from "@/data/site";
@@ -45,9 +45,9 @@ export default function GlossaryPage() {
         <section className={styles.hero}>
           <Container>
             <Reveal eager>
-              <span className="eyebrow eyebrow-dark">Technical Glossary</span>
+              <p className="eyebrow eyebrow-dark">Technical glossary</p>
               <h1 className={styles.title}>
-                Plain-English terms for <em>modern web &amp; automation.</em>
+                Plain-English terms for <em>web &amp; automation</em>
               </h1>
               <p className={styles.lead}>
                 No jargon walls. Quick reference definitions for decision-makers evaluating web platforms, SEO performance, and AI workflows.
@@ -56,7 +56,6 @@ export default function GlossaryPage() {
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-light" from="#070e26" to="#f8faff" glow="cyan" flip />
         <section className={styles.softSection}>
           <Container>
             <div className={styles.grid2}>
@@ -64,18 +63,17 @@ export default function GlossaryPage() {
                 <article key={item.slug} id={item.slug} className={styles.card}>
                   <span className={styles.idx}>{item.category}</span>
                   <h3>{item.term}</h3>
-                  <p style={{ fontWeight: 600, color: "var(--text-ink)" }}>{item.short}</p>
+                  <p className={styles.leadStrong}>{item.short}</p>
                   <p>{item.definition}</p>
                   <Link href={item.relatedHref} className={styles.cardLink}>
-                    {item.relatedLabel} →
+                    <span>{item.relatedLabel}</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </article>
               ))}
             </div>
           </Container>
         </section>
-
-        <StoryDivider variant="horizon-dark" from="#f5f7ff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

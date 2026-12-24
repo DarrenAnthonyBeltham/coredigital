@@ -44,18 +44,18 @@ export const solutions: SolutionBlueprint[] = [
     tabTitle: "E-Commerce & Marketplace",
     title: "High-Speed E-Commerce, B2B Catalogs & Mobile-First Checkout",
     summary:
-      "Custom storefronts, distributor ordering portals, and two-sided marketplaces engineered for search visibility and frictionless mobile conversion.",
+      "Custom storefronts, distributor ordering portals, and two-sided marketplaces engineered for search visibility and clear mobile conversion.",
     problem:
       "Slow mobile catalogs, clunky product filtering, and checkout friction that quietly costs qualified orders.",
     outcome:
       "Faster product discovery, stronger organic SEO reach across catalog pages, and higher inquiry-to-order conversion on mobile.",
     highlights: [
       { value: "SEO-Ready", label: "Indexable catalog pages" },
-      { value: "Mobile 1st", label: "Fast responsive checkout" },
+      { value: "Mobile-first", label: "Fast responsive checkout" },
       { value: "Multi-role", label: "Buyer, seller & admin" },
     ],
     features: [
-      "Instant Catalog Filtering",
+      "Fast Catalog Filtering",
       "Checkout & Payment Sync",
       "Product Page SEO Schema",
       "Agent / Reseller Portal",

@@ -1,15 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { faqItems } from "@/data/faq";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "./LocaleProvider";
-import HatchedDivider from "./ui/HatchedDivider";
 import StadiumHeader from "./ui/StadiumHeader";
 import styles from "./Faq.module.css";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Faq() {
   const { locale, isId } = useLocale();
@@ -18,10 +14,9 @@ export default function Faq() {
 
   return (
     <section id="faq" className={styles.section}>
-      <HatchedDivider />
       <StadiumHeader
         eyebrow={t.eyebrow}
-        index="05 / 06"
+        index="5 / 5"
         titlePrimary={t.titlePrimary}
         titleSecondary={t.titleSecondary}
         aside={<p>{t.aside}</p>}
@@ -47,36 +42,29 @@ export default function Faq() {
                   aria-controls={panelId}
                   onClick={() => setOpenIdx(isOpen ? null : i)}
                 >
-                  <span className={styles.num}>0{i + 1}</span>
+                  <span className={styles.num}>{i + 1}</span>
                   <span className={styles.qText}>{isId ? item.qId : item.q}</span>
-                  <motion.span
+                  <span
                     className={`${styles.plus} ${isOpen ? styles.plusOpen : ""}`.trim()}
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.25, ease: EASE }}
                     aria-hidden="true"
                   >
                     +
-                  </motion.span>
+                  </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={btnId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: EASE }}
-                      className={styles.answerWrap}
-                    >
-                      <div className={styles.answer}>
-                        <p>{isId ? item.aId : item.a}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={btnId}
+                  aria-hidden={!isOpen}
+                  className={`${styles.answerWrap} ${isOpen ? styles.answerOpen : ""}`.trim()}
+                >
+                  <div className={styles.answerInner}>
+                    <div className={styles.answer}>
+                      <p>{isId ? item.aId : item.a}</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}

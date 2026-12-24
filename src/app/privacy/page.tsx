@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
+import { BreadcrumbSchema } from "@/components/JsonLd";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
@@ -15,11 +16,17 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ]}
+      />
       <Navigation />
       <main id="main-content">
         <section className={styles.hero}>
           <Container>
-            <span className="eyebrow eyebrow-dark">Legal &amp; Security</span>
+            <p className="eyebrow eyebrow-dark">Legal &amp; security</p>
             <h1 className={styles.title}>Privacy Policy</h1>
             <p className={styles.updated}>Last updated: December 2026</p>
           </Container>

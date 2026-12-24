@@ -7,7 +7,7 @@ interface Props {
   title: ReactNode;
   lead?: ReactNode;
   align?: "left" | "center";
-  tone?: "violet" | "teal" | "dark";
+  tone?: "light" | "dark" | "violet" | "teal";
   className?: string;
   index?: string;
 }
@@ -17,25 +17,24 @@ export default function SectionHeading({
   title,
   lead,
   align = "left",
-  tone = "violet",
+  tone = "light",
   className = "",
   index,
 }: Props) {
-  const eyebrowClass =
-    tone === "dark"
-      ? "eyebrow eyebrow-dark"
-      : tone === "teal"
-        ? "eyebrow eyebrow-teal"
-        : "eyebrow";
+  const isDark = tone === "dark";
 
   return (
     <Reveal
-      className={`${styles.wrap} ${align === "center" ? styles.center : ""} ${styles[tone]} ${className}`.trim()}
+      className={`${styles.wrap} ${align === "center" ? styles.center : ""} ${isDark ? styles.dark : ""} ${className}`.trim()}
     >
       {(eyebrow || index) && (
         <div className={styles.top}>
-          {eyebrow && <span className={eyebrowClass}>{eyebrow}</span>}
           {index && <span className={styles.index}>{index}</span>}
+          {eyebrow && (
+            <span className={isDark ? "eyebrow eyebrow-dark" : "eyebrow"}>
+              {eyebrow}
+            </span>
+          )}
         </div>
       )}
       <h2 className={styles.title}>{title}</h2>

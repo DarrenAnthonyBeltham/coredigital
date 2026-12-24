@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
-import Reveal from "./ui/Reveal";
 import styles from "./WorksGrid.module.css";
 
 export default function WorksGrid() {
@@ -40,15 +39,13 @@ export default function WorksGrid() {
         ))}
       </div>
 
-      <div className={styles.grid} key={active}>
+      <div className={`${styles.grid} panelEnter`} key={active}>
         {list.map((project, i) => (
           <div
             key={project.slug}
             className={i === 0 ? styles.full : ""}
           >
-            <Reveal delay={i * 0.06}>
-              <ProjectCard project={project} index={i} large={i === 0} />
-            </Reveal>
+            <ProjectCard project={project} index={i} large={i === 0} />
           </div>
         ))}
       </div>

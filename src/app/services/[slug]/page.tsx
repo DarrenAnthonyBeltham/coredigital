@@ -2,22 +2,23 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import {
-  FaWhatsapp,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaExclamationTriangle,
+  FaArrowLeft,
   FaArrowRight,
   FaCalendarAlt,
+  FaCheck,
+  FaChartLine,
+  FaExclamationTriangle,
+  FaSlidersH,
+  FaTimes,
   FaUserTie,
-  FaCogs,
-  FaBullhorn,
-} from "react-icons/fa";
+  FaWhatsapp,
+} from "@/components/ui/Icons";
 import { servicesData } from "@/data/services";
 import { getServiceStory } from "@/data/serviceStories";
 import { getWhatsAppHref, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, JsonLd } from "@/components/JsonLd";
-import ServiceHero3DClient from "@/components/three/ServiceHero3DClient";
+import ServiceHero3D from "@/components/three/ServiceHero3D";
 import ServiceFeatureTour from "@/components/services/ServiceFeatureTour";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
@@ -25,15 +26,15 @@ import Button from "@/components/ui/Button";
 import StoryDivider from "@/components/ui/StoryDivider";
 import styles from "./service.module.css";
 
-const PERSONA_ICONS = [FaUserTie, FaCogs, FaBullhorn];
+const PERSONA_ICONS = [FaUserTie, FaSlidersH, FaChartLine];
 
 const RELATED_COPY: Record<string, { title: string; desc: string }> = {
   "web-platforms": {
-    title: "Multi-Market Web Platforms & SEO",
-    desc: "High-speed corporate sites with clean SEO architecture, practical CMS workflows, and WhatsApp & GA4 lead tracking.",
+    title: "Next.js Web Platforms & SEO",
+    desc: "Fast corporate sites with clean SEO architecture, practical CMS workflows, and WhatsApp & GA4 lead tracking.",
   },
   "ai-automation": {
-    title: "Internal Automation & AI OCR",
+    title: "Internal Tools & AI Automation",
     desc: "Procurement portals, AI OCR invoice extraction, multi-tier approvals, and integrated vendor payouts.",
   },
   "ecommerce-conversion": {
@@ -56,7 +57,7 @@ export async function generateMetadata({
     title: service.title,
     description: service.desc,
     path: `/services/${service.id}`,
-    ogTitle: `${service.title} — CoreDigital`,
+    ogTitle: `${service.title} | CoreDigital`,
   });
 }
 
@@ -78,13 +79,12 @@ export default async function ServiceDetail({
         <Navigation />
         <main id="main-content" className={styles.notFound}>
           <Container>
-            <span className="eyebrow">Error 404</span>
-            <h1 className={styles.title}>Service not found.</h1>
-            <p className={styles.lead} style={{ marginTop: "1rem" }}>
-              The service page you are looking for isn&apos;t available yet.
-              Explore our full list of solutions below.
+            <p className="eyebrow">Error 404</p>
+            <h1 className={styles.title}>Service not found</h1>
+            <p className={styles.lead}>
+              The service page you are looking for is not available. Explore our full list of engineering scopes below.
             </p>
-            <div style={{ marginTop: "2rem" }}>
+            <div className={styles.actions}>
               <Button href="/services">View all services</Button>
             </div>
           </Container>
@@ -132,10 +132,10 @@ export default async function ServiceDetail({
         : "/works/planify-workspace";
   const relatedWorkLabel =
     visualKind === "automation"
-      ? "See BoxQ procurement automation in production →"
+      ? "See BoxQ procurement automation case study"
       : visualKind === "commerce"
-        ? "See Grailify marketplace in production →"
-        : "See Planify web workspace in production →";
+        ? "See Grailify marketplace case study"
+        : "See Planify web workspace case study";
 
   return (
     <>
@@ -149,28 +149,31 @@ export default async function ServiceDetail({
       />
       <Navigation />
       <main id="main-content">
-        {/* 1. STORY HERO + BESPOKE THREE.JS VISUAL */}
+        {/* 1. Service Specification Hero */}
         <section className={styles.hero}>
-          <div className={styles.gridBg} aria-hidden="true" />
           <Container>
             <Reveal eager>
               <Link href="/services" className={styles.back}>
-                <span aria-hidden="true">←</span> All services
+                <FaArrowLeft size={14} aria-hidden="true" />
+                <span>All services</span>
               </Link>
               <div className={styles.heroGrid}>
                 <div>
-                  <span className="eyebrow">{story.eyebrow}</span>
+                  <p className="eyebrow">{story.eyebrow}</p>
                   <h1 className={styles.title}>{service.title}</h1>
                   <p className={styles.lead}>{service.longDesc}</p>
 
                   {service.outcome && (
                     <div className={styles.outcomeBanner}>
-                      <strong>Primary business outcome:</strong> {service.outcome}
+                      <strong>Primary outcome:</strong> {service.outcome}
                     </div>
                   )}
 
                   <div className={styles.actions}>
-                    <Button href="/contact">Book a free consultation →</Button>
+                    <Button href="/contact">
+                      <span>Book a discovery call</span>
+                      <FaArrowRight size={14} aria-hidden="true" />
+                    </Button>
                     <a
                       href={waHref}
                       target="_blank"
@@ -184,44 +187,44 @@ export default async function ServiceDetail({
 
                   <ul className={styles.trustChecks}>
                     <li>
-                      <FaCheckCircle size={12} aria-hidden="true" />
-                      100% code ownership
+                      <FaCheck size={14} aria-hidden="true" />
+                      <span>100% code ownership</span>
                     </li>
                     <li>
-                      <FaCheckCircle size={12} aria-hidden="true" />
-                      SEO &amp; mobile-first
+                      <FaCheck size={14} aria-hidden="true" />
+                      <span>SEO &amp; mobile-first</span>
                     </li>
                     <li>
-                      <FaCheckCircle size={12} aria-hidden="true" />
-                      Private quote
+                      <FaCheck size={14} aria-hidden="true" />
+                      <span>Private quote</span>
                     </li>
                   </ul>
                 </div>
 
-                <ServiceHero3DClient kind={visualKind} />
+                <ServiceHero3D kind={visualKind} />
               </div>
             </Reveal>
           </Container>
         </section>
 
-        {/* 2. CHAPTER 1: THE PROBLEM */}
-        <StoryDivider variant="wave-tilt" from="#f5f7ff" to="#ffffff" glow="cyan" />
+        {/* 2. Chapter 1: Problem */}
+        <StoryDivider />
         <section className={styles.painSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">01 · The Business Challenge</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">1 / Operational bottleneck</p>
               <h2 className={styles.sectionTitle}>{story.painTitle}</h2>
               <p className={styles.sectionSub}>{story.painSubtitle}</p>
             </div>
 
             <div className={styles.painGrid}>
               {story.pains.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.06} className={styles.painCard}>
+                <Reveal key={p.title} delay={i * 0.05} className={styles.painCard}>
                   <div className={styles.painTop}>
                     <span className={styles.painIcon}>
                       <FaExclamationTriangle size={16} aria-hidden="true" />
                     </span>
-                    <span className={styles.painIdx}>0{i + 1}</span>
+                    <span className={styles.painIdx}>{i + 1}</span>
                   </div>
                   <h3 className={styles.painTitle}>{p.title}</h3>
                   <p className={styles.painDesc}>{p.desc}</p>
@@ -231,35 +234,34 @@ export default async function ServiceDetail({
           </Container>
         </section>
 
-        {/* 3. CHAPTER 2: DRAMATIC SIDE-BY-SIDE TRANSFORMATION STAGE */}
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#09112e" glow="violet" />
+        {/* 3. Chapter 2: Side-by-Side Comparison */}
         <section className={styles.compareSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow eyebrow-dark">02 · Transformation</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow eyebrow-dark">2 / Before &amp; after</p>
               <h2 className={styles.sectionTitleLight}>{story.compareTitle}</h2>
             </div>
 
             <div className={styles.transformStage}>
-              {/* Left Card: Cara Lama */}
               <Reveal className={styles.beforeCard}>
                 <div className={styles.stageCardHead}>
-                  <span className={styles.beforePill}>The old way · Manual</span>
-                  <span className={styles.stageSub}>Error-prone by design</span>
+                  <span className={styles.beforeTag}>Legacy workflow</span>
+                  <span className={styles.stageSub}>Manual &amp; fragmented</span>
                 </div>
                 <div className={styles.flowStripBad} aria-hidden="true">
-                  <span>PDF / Chat</span>
-                  <i>→</i>
-                  <span>Type into Excel</span>
-                  <i>→</i>
-                  <span>Chase sign-offs</span>
-                  <i>→</i>
-                  <span>Delayed</span>
+                  {story.beforeFlow.map((step, i) => (
+                    <span key={step} className={styles.flowItem}>
+                      <span>{step}</span>
+                      {i < story.beforeFlow.length - 1 && (
+                        <FaArrowRight size={12} className={styles.flowSep} />
+                      )}
+                    </span>
+                  ))}
                 </div>
                 <ul className={styles.stageList}>
                   {story.compareRows.map((row) => (
                     <li key={row.aspect}>
-                      <FaTimesCircle size={16} aria-hidden="true" />
+                      <FaTimes size={14} aria-hidden="true" />
                       <div>
                         <strong>{row.aspect}</strong>
                         <p>{row.before}</p>
@@ -269,30 +271,25 @@ export default async function ServiceDetail({
                 </ul>
               </Reveal>
 
-              {/* Center Arrow Divider */}
-              <div className={styles.arrowBridge} aria-hidden="true">
-                <FaArrowRight size={18} />
-              </div>
-
-              {/* Right Card: Solusi CoreDigital */}
-              <Reveal delay={0.1} className={styles.afterCard}>
+              <Reveal delay={0.08} className={styles.afterCard}>
                 <div className={styles.stageCardHead}>
-                  <span className={styles.afterPill}>With CoreDigital</span>
-                  <span className={styles.stageSubLight}>Automated &amp; auditable</span>
+                  <span className={styles.afterTag}>With CoreDigital</span>
+                  <span className={styles.stageSubLight}>Structured &amp; auditable</span>
                 </div>
                 <div className={styles.flowStripGood} aria-hidden="true">
-                  <span>Input / Scan</span>
-                  <i>→</i>
-                  <span>Automated</span>
-                  <i>→</i>
-                  <span>Verified</span>
-                  <i>→</i>
-                  <span>Live ✓</span>
+                  {story.afterFlow.map((step, i) => (
+                    <span key={step} className={styles.flowItem}>
+                      <span>{step}</span>
+                      {i < story.afterFlow.length - 1 && (
+                        <FaArrowRight size={12} className={styles.flowSep} />
+                      )}
+                    </span>
+                  ))}
                 </div>
                 <ul className={styles.stageList}>
                   {story.compareRows.map((row) => (
                     <li key={row.aspect}>
-                      <FaCheckCircle size={16} aria-hidden="true" />
+                      <FaCheck size={14} aria-hidden="true" />
                       <div>
                         <strong>{row.aspect}</strong>
                         <p>{row.after}</p>
@@ -305,16 +302,14 @@ export default async function ServiceDetail({
           </Container>
         </section>
 
-        {/* 4. CHAPTER 3: INTERACTIVE PRODUCT FEATURE TOUR */}
-        <StoryDivider variant="horizon-light" from="#09112e" to="#f8faff" glow="cyan" flip />
+        {/* 4. Chapter 3: Interactive Feature Tour */}
         <section className={styles.featuresSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">03 · Features &amp; Benefits</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">3 / Modules &amp; deliverables</p>
               <h2 className={styles.sectionTitle}>{story.featuresTitle}</h2>
               <p className={styles.sectionSub}>
-                Click any module below to preview how it works inside your
-                day-to-day operational flow.
+                Select any module below to inspect how it fits into your day-to-day operational workflow.
               </p>
             </div>
 
@@ -327,24 +322,36 @@ export default async function ServiceDetail({
           </Container>
         </section>
 
-        {/* 5. CHAPTER 4: BUYER PERSONAS */}
+        {/* 5. Chapter 4: Buyer Personas */}
+        <StoryDivider />
         <section className={styles.personaSection}>
           <Container>
-            <div className={styles.centerHead}>
-              <span className="eyebrow">04 · Use Cases</span>
+            <div className={styles.sectionHead}>
+              <p className="eyebrow">4 / Who this fits</p>
               <h2 className={styles.sectionTitle}>{story.personasTitle}</h2>
             </div>
 
-            <div className={styles.personaGrid}>
+            <div className={styles.personaMatrix}>
               {story.personas.map((p, i) => {
                 const Icon = PERSONA_ICONS[i % PERSONA_ICONS.length];
                 return (
-                  <Reveal key={p.role} delay={i * 0.06} className={styles.personaCard}>
-                    <span className={styles.personaIcon}>
-                      <Icon size={18} aria-hidden="true" />
-                    </span>
-                    <h3 className={styles.personaRole}>{p.role}</h3>
+                  <Reveal
+                    key={p.role}
+                    delay={i * 0.05}
+                    className={`${styles.personaRow} ${i === 0 ? styles.personaRowLead : ""}`.trim()}
+                  >
+                    <div className={styles.personaLeadCol}>
+                      <span className={styles.personaNum}>0{i + 1}</span>
+                      <span className={styles.personaIcon}>
+                        <Icon size={16} aria-hidden="true" />
+                      </span>
+                      <h3 className={styles.personaRole}>{p.role}</h3>
+                    </div>
                     <p className={styles.personaText}>{p.scenario}</p>
+                    <span className={styles.personaFitTag}>
+                      <FaCheck size={12} aria-hidden="true" />
+                      <span>{i === 0 ? "Primary fit" : i === 1 ? "High leverage" : "Scale ready"}</span>
+                    </span>
                   </Reveal>
                 );
               })}
@@ -352,51 +359,65 @@ export default async function ServiceDetail({
           </Container>
         </section>
 
-        {/* 6. RELATED SOLUTIONS (Balanced 2-Column Grid) */}
+        {/* 6. Related Solutions */}
         {related.length > 0 && (
-          <section className={styles.relatedSection}>
-            <Container>
-              <div className={styles.centerHead}>
-                <span className="eyebrow">Related solutions</span>
-                <h2 className={styles.sectionTitle}>Complete your digital stack</h2>
-              </div>
-              <div className={styles.relatedGrid}>
-                {related.map((r, i) => {
-                  const loc = RELATED_COPY[r.id];
-                  return (
-                    <Reveal key={r.id} delay={i * 0.06}>
-                      <Link href={`/services/${r.id}`} className={styles.relatedCard}>
-                        <span className={styles.relatedIcon}>{r.icon}</span>
-                        <div>
-                          <h3 className={styles.relatedName}>{loc?.title ?? r.title}</h3>
-                          <p className={styles.relatedDesc}>{loc?.desc ?? r.desc}</p>
-                        </div>
-                        <span className={styles.relatedArrow}>
-                          Explore solution <FaArrowRight size={11} aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </Reveal>
-                  );
-                })}
-              </div>
-              <div style={{ textAlign: "center", marginTop: "2rem" }}>
-                <Link href={relatedWorkHref} className="btn-link">
-                  {relatedWorkLabel}
-                </Link>
-              </div>
-            </Container>
-          </section>
+          <>
+            <StoryDivider />
+            <section className={styles.relatedSection}>
+              <Container>
+                <div className={styles.sectionHead}>
+                  <p className="eyebrow">Related scopes</p>
+                  <h2 className={styles.sectionTitle}>Adjacent engineering pillars</h2>
+                </div>
+                <div className={styles.relatedGrid}>
+                  {related.map((r, i) => {
+                    const loc = RELATED_COPY[r.id];
+                    const isDark = i === 0;
+                    return (
+                      <Reveal key={r.id} delay={i * 0.05}>
+                        <Link
+                          href={`/services/${r.id}`}
+                          className={`${styles.relatedCard} ${isDark ? styles.relatedCardDark : ""}`.trim()}
+                        >
+                          <div className={styles.relatedTop}>
+                            <span className={styles.relatedIdx}>0{i + 1} / Pillar</span>
+                            <span className={styles.relatedIcon}>{r.icon}</span>
+                          </div>
+                          <div>
+                            <h3 className={styles.relatedName}>{loc?.title ?? r.title}</h3>
+                            <p className={styles.relatedDesc}>{loc?.desc ?? r.desc}</p>
+                          </div>
+                          <div className={styles.relatedChips}>
+                            {r.features.slice(0, 3).map((feat) => (
+                              <span key={feat}>{feat}</span>
+                            ))}
+                          </div>
+                          <span className={styles.relatedArrow}>
+                            <span>Explore solution</span>
+                            <FaArrowRight size={14} aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </Reveal>
+                    );
+                  })}
+                </div>
+                <div className={styles.relatedWorkWrap}>
+                  <Link href={relatedWorkHref} className="btn-link">
+                    <span>{relatedWorkLabel}</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </Container>
+            </section>
+          </>
         )}
 
-        {/* 7. EXECUTIVE CTA BANNER */}
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="indigo" />
+        {/* 7. Bottom CTA */}
         <section className={styles.cta}>
           <Container>
             <Reveal className={styles.ctaInner}>
               <div className={styles.ctaCopy}>
-                <span className="eyebrow eyebrow-dark">
-                  Accepting Q1 2027 projects · Private quote
-                </span>
+                <p className="eyebrow eyebrow-dark">Accepting Q1 2027 projects · Private quote</p>
                 <h2 className={styles.ctaTitle}>{story.ctaHeadline}</h2>
                 <p className={styles.ctaSub}>{story.ctaSub}</p>
               </div>
@@ -407,7 +428,7 @@ export default async function ServiceDetail({
                   rel="noreferrer"
                   className="btn btn-inverted"
                 >
-                  <FaWhatsapp size={17} aria-hidden="true" />
+                  <FaWhatsapp size={16} aria-hidden="true" />
                   Chat on WhatsApp
                 </a>
                 <a
@@ -416,8 +437,8 @@ export default async function ServiceDetail({
                   rel="noreferrer"
                   className="btn btn-dark-ghost"
                 >
-                  <FaCalendarAlt size={14} aria-hidden="true" />
-                  15-min call
+                  <FaCalendarAlt size={16} aria-hidden="true" />
+                  Book 15-min call
                 </a>
               </div>
             </Reveal>

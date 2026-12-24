@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   description:
     "Full-stack web app development: internal portals, approval workflows and KPI dashboards that are secure, fast and 100% owned by your company.",
   path: "/web-app-development",
-  ogTitle: "Custom Web App Development & Dashboards — CoreDigital",
+  ogTitle: "Custom Web App Development & Dashboards | CoreDigital",
   ogDescription:
     "Build operational web apps, B2B portals and custom KPI dashboards without agency bureaucracy.",
 });
@@ -17,8 +17,8 @@ export default function AplikasiWebPage() {
       config={{
         path: "/web-app-development",
         eyebrow: "Custom Web Applications · Jakarta & SEA",
-        h1Main: "Web App Development",
-        h1Em: "& Custom Dashboards.",
+        h1Main: "Custom web app development",
+        h1Em: "& operational dashboards",
         lead: "Replace messy spreadsheets and scattered group chats with internal web apps, customer portals or KPI dashboards that are clean, fast and engineered around your company's workflows.",
         serviceName: "Web App Development & Custom Dashboards",
         serviceDescription:
@@ -30,9 +30,9 @@ export default function AplikasiWebPage() {
         relatedServiceLabel: "Explore Full-Stack Web Apps",
         highlights: [
           { value: "RBAC", label: "Role-based access control" },
-          { value: "API", label: "Third-party integrations ready" },
-          { value: "KPI", label: "Real-time dashboards" },
-          { value: "100%", label: "Source code owned by you" },
+          { value: "REST API", label: "ERP & payment gateway hooks" },
+          { value: "Live KPI", label: "Real-time operations consoles" },
+          { value: "100%", label: "Client Git & cloud ownership" },
         ],
         painTitle: "Signs your business needs a custom web app",
         pains: [

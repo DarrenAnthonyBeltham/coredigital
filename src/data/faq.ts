@@ -14,9 +14,9 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "How do I get a quote for my project?",
-    a: "We prepare private, tailored proposals after a quick 15-minute alignment call or WhatsApp chat so pricing reflects your exact scope, integrations, and goals — with zero hidden fees or generic tier markups.",
+    a: "We prepare private, tailored proposals after a quick 15-minute alignment call or WhatsApp chat so pricing reflects your exact scope, integrations, and goals, with zero hidden fees or generic tier markups.",
     qId: "Bagaimana cara mendapatkan estimasi biaya proyek?",
-    aId: "Kami menyiapkan proposal privat setelah diskusi singkat 15 menit atau chat WhatsApp agar estimasi sesuai ruang lingkup, integrasi, dan tujuan Anda — tanpa biaya tersembunyi.",
+    aId: "Kami menyiapkan proposal privat setelah diskusi singkat 15 menit atau chat WhatsApp agar estimasi sesuai ruang lingkup, integrasi, dan tujuan Anda, tanpa biaya tersembunyi.",
   },
   {
     q: "Do you build template websites?",
@@ -26,7 +26,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "Can we communicate on WhatsApp and work across time zones?",
-    a: "Absolutely. We are based in Jakarta and collaborate daily with teams across Southeast Asia and beyond — via WhatsApp, Slack, or quick Google Meet check-ins in both English and Bahasa Indonesia.",
+    a: "Absolutely. We are based in Jakarta and collaborate daily with teams across Southeast Asia and beyond via WhatsApp, Slack, or quick Google Meet check-ins in both English and Bahasa Indonesia.",
     qId: "Apakah diskusi proyek bisa lewat WhatsApp?",
     aId: "Tentu saja. Kami berbasis di Jakarta dan terbiasa berkoordinasi cepat lewat WhatsApp, Slack, maupun Google Meet singkat dalam Bahasa Indonesia dan Inggris.",
   },

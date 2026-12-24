@@ -20,10 +20,10 @@ export const industriesData: IndustryPageData[] = [
     slug: "manufacturing",
     name: "Manufacturing & Distribution",
     nameId: "Manufaktur & Distribusi",
-    shortDesc: "Operations portals, multi-warehouse inventory, and approval automation.",
-    shortDescId: "Portal operasional, inventaris multi-gudang, dan otomasi approval.",
-    eyebrow: "Industry Solutions · Manufacturing",
-    headline: "Replace plant spreadsheets with reliable internal web systems.",
+    shortDesc: "Operations portals, multi-warehouse inventory, and approval automation",
+    shortDescId: "Portal operasional, inventaris multi-gudang, dan otomasi approval",
+    eyebrow: "Industry solutions · Manufacturing",
+    headline: "Replace plant spreadsheets with reliable internal web systems",
     lead: "We design custom operations portals, supplier workflows, and approval queues tailored to factories and distributors managing complex multi-branch processes.",
     challenges: [
       {
@@ -56,16 +56,16 @@ export const industriesData: IndustryPageData[] = [
     relatedServiceSlug: "ai-automation",
     relatedServiceLabel: "Custom Internal Tools & AI Automation",
     relatedWorkSlug: "boxq-procurement",
-    relatedWorkLabel: "BoxQ — Automated Procurement & AI OCR",
+    relatedWorkLabel: "BoxQ: Automated Procurement & AI OCR",
   },
   {
     slug: "logistics",
     name: "Procurement & Logistics",
     nameId: "Procurement & Logistik",
-    shortDesc: "AI OCR invoice capture, PO workflows, and automated vendor payouts.",
-    shortDescId: "Scan invoice AI OCR, alur PO, dan pembayaran vendor otomatis.",
-    eyebrow: "Industry Solutions · Procurement & Logistics",
-    headline: "Cut manual invoice entry and compress vendor approval cycles.",
+    shortDesc: "AI OCR invoice capture, PO workflows, and automated vendor payouts",
+    shortDescId: "Scan invoice AI OCR, alur PO, dan pembayaran vendor otomatis",
+    eyebrow: "Industry solutions · Procurement & Logistics",
+    headline: "Cut manual invoice entry and compress vendor approval cycles",
     lead: "For procurement and logistics teams handling high invoice volume, we engineer AI OCR capture, structured verification queues, and direct payout integrations.",
     challenges: [
       {
@@ -98,17 +98,17 @@ export const industriesData: IndustryPageData[] = [
     relatedServiceSlug: "ai-automation",
     relatedServiceLabel: "AI OCR & Workflow Automation",
     relatedWorkSlug: "boxq-procurement",
-    relatedWorkLabel: "BoxQ — End-to-End Automated Procurement",
+    relatedWorkLabel: "BoxQ: End-to-End Automated Procurement",
   },
   {
     slug: "ecommerce",
     name: "Retail & E-Commerce",
     nameId: "Ritel & E-Commerce",
-    shortDesc: "Two-sided marketplaces, fast catalogs, and mobile-first checkout.",
-    shortDescId: "Marketplace dua sisi, katalog cepat, dan checkout mobile-first.",
-    eyebrow: "Industry Solutions · Retail & E-Commerce",
-    headline: "Fast storefronts and marketplaces built to convert mobile buyers.",
-    lead: "We build custom e-commerce platforms, curated catalogs, and two-sided marketplaces engineered for snappy filtering, technical SEO, and clean order states.",
+    shortDesc: "Two-sided marketplaces, fast catalogs, and mobile-first checkout",
+    shortDescId: "Marketplace dua sisi, katalog cepat, dan checkout mobile-first",
+    eyebrow: "Industry solutions · Retail & E-Commerce",
+    headline: "Fast storefronts and marketplaces built to convert mobile buyers",
+    lead: "We build custom e-commerce platforms, curated catalogs, and two-sided marketplaces engineered for responsive filtering, technical SEO, and clean order states.",
     challenges: [
       {
         title: "Sluggish mobile catalogs",
@@ -140,16 +140,16 @@ export const industriesData: IndustryPageData[] = [
     relatedServiceSlug: "ecommerce-conversion",
     relatedServiceLabel: "E-Commerce & Conversion Redesign",
     relatedWorkSlug: "grailify-marketplace",
-    relatedWorkLabel: "Grailify — Curated Two-Sided Marketplace",
+    relatedWorkLabel: "Grailify: Curated Two-Sided Marketplace",
   },
   {
     slug: "property",
     name: "Property & Developers",
     nameId: "Properti & Developer",
-    shortDesc: "High-speed project sites, local SEO, and interactive showcases.",
-    shortDescId: "Website proyek berkecepatan tinggi, SEO lokal, dan katalog interaktif.",
-    eyebrow: "Industry Solutions · Property & Developers",
-    headline: "Showcase listings fast, capture local search, and qualify leads.",
+    shortDesc: "Fast project sites, local SEO, and interactive unit catalogs",
+    shortDescId: "Website proyek cepat, SEO lokal, dan katalog unit interaktif",
+    eyebrow: "Industry solutions · Property & Developers",
+    headline: "Showcase listings fast, capture local search, and qualify leads",
     lead: "Property buyers browse on mobile and message on WhatsApp. We build fast project microsites, structured unit catalogs, and SEO-ready developer platforms.",
     challenges: [
       {
@@ -182,16 +182,16 @@ export const industriesData: IndustryPageData[] = [
     relatedServiceSlug: "web-platforms",
     relatedServiceLabel: "High-Performance Web Platforms",
     relatedWorkSlug: "carshroom-dealership",
-    relatedWorkLabel: "CarShroom — Showroom & Inventory Catalog",
+    relatedWorkLabel: "CarShroom: Showroom & Inventory Catalog",
   },
   {
     slug: "b2b-services",
     name: "Professional B2B Services",
     nameId: "Jasa & B2B",
-    shortDesc: "Corporate platforms built for technical SEO and qualified lead flow.",
-    shortDescId: "Platform korporat yang siap SEO teknis dan aliran prospek berkualitas.",
-    eyebrow: "Industry Solutions · Professional B2B",
-    headline: "Credible web platforms that turn search intent into booked calls.",
+    shortDesc: "Corporate platforms built for technical SEO and qualified lead flow",
+    shortDescId: "Platform korporat yang siap SEO teknis dan aliran prospek berkualitas",
+    eyebrow: "Industry solutions · Professional B2B",
+    headline: "Credible web platforms that turn search intent into booked calls",
     lead: "Consultancies, law firms, agencies, and B2B vendors need websites that earn executive trust quickly, rank for service queries, and route inquiries cleanly.",
     challenges: [
       {
@@ -210,7 +210,7 @@ export const industriesData: IndustryPageData[] = [
     solutions: [
       {
         title: "Multi-page SEO architecture",
-        desc: "Dedicated crawlable pages for each service, sector, and guide — backed by JSON-LD schema.",
+        desc: "Dedicated crawlable pages for each service, sector, and guide backed by JSON-LD schema.",
       },
       {
         title: "Bilingual EN / ID readiness",
@@ -228,10 +228,10 @@ export const industriesData: IndustryPageData[] = [
     slug: "saas-startups",
     name: "SaaS & Startups",
     nameId: "SaaS & Startup",
-    shortDesc: "Full-stack MVP builds, analytics dashboards, and clean API systems.",
-    shortDescId: "Pengembangan MVP full-stack, dashboard analitik, dan arsitektur API rapi.",
-    eyebrow: "Industry Solutions · SaaS & Startups",
-    headline: "Ship production MVPs and workspaces without technical debt traps.",
+    shortDesc: "Full-stack MVP builds, analytics dashboards, and clean API systems",
+    shortDescId: "Pengembangan MVP full-stack, dashboard analitik, dan arsitektur API rapi",
+    eyebrow: "Industry solutions · SaaS & Startups",
+    headline: "Ship production MVPs and workspaces without technical debt traps",
     lead: "We partner directly with founders to architect clean full-stack web apps, real-time dashboards, and role-based SaaS workspaces you can keep scaling in-house.",
     challenges: [
       {
@@ -264,6 +264,6 @@ export const industriesData: IndustryPageData[] = [
     relatedServiceSlug: "web-platforms",
     relatedServiceLabel: "Full-Stack Web Applications",
     relatedWorkSlug: "planify-workspace",
-    relatedWorkLabel: "Planify — Real-Time Kanban Workspace",
+    relatedWorkLabel: "Planify: Real-Time Kanban Workspace",
   },
 ];

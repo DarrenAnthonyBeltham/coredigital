@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { FaWhatsapp, FaCalendarAlt, FaCheck, FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { useRef, useState } from "react";
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaCalendarAlt,
+  FaCheck,
+  FaWhatsapp,
+} from "@/components/ui/Icons";
 import Reveal from "./ui/Reveal";
 import Button from "./ui/Button";
-import DotMatrixCanvas from "./ui/DotMatrixCanvas";
 import { getWhatsAppHref, site } from "@/data/site";
 import { getCopy } from "@/data/i18n";
+import { createIdempotencyKey, submitLead } from "@/lib/leadClient";
 import { trackEvent } from "@/lib/track";
 import { useLocale } from "./LocaleProvider";
 import styles from "./Contact.module.css";
@@ -26,9 +32,17 @@ const BRIEF_FEATURES = [
   { id: "WhatsApp Integration", idLabel: "Integrasi WhatsApp" },
 ];
 
-export default function Contact({ standalone = false }: { standalone?: boolean }) {
+export default function Contact({
+  standalone = false,
+  defaultMode = "quick",
+  id = "contact",
+}: {
+  standalone?: boolean;
+  defaultMode?: "quick" | "brief";
+  id?: string;
+}) {
   const { locale, isId } = useLocale();
-  const [mode, setMode] = useState<"quick" | "brief">("quick");
+  const [mode, setMode] = useState<"quick" | "brief">(defaultMode);
   const [briefStep, setBriefStep] = useState<1 | 2>(1);
   const [briefService, setBriefService] = useState(BRIEF_SERVICES[0].id);
   const [briefFeatures, setBriefFeatures] = useState<string[]>([
@@ -38,7 +52,10 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fallbackWaUrl, setFallbackWaUrl] = useState("");
   const [handoffWaUrl, setHandoffWaUrl] = useState("");
+  const submittingRef = useRef(false);
+  const idempotencyKeyRef = useRef("");
 
   const Heading = standalone ? "h1" : "h2";
   const t = getCopy(locale).contact;
@@ -56,6 +73,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     const form = e.currentTarget;
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -82,56 +100,59 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
       website_hp: String(fd.get("website_hp") || ""),
     };
 
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = createIdempotencyKey();
+    }
+
+    submittingRef.current = true;
     setSubmitting(true);
     setErrorMsg("");
+    setFallbackWaUrl("");
 
     try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        whatsappUrl?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setErrorMsg(
-          data.error ||
-            (isId
-              ? "Gagal mengirim pesan. Silakan coba via WhatsApp."
-              : "Failed to send message. Please reach out on WhatsApp.")
-        );
-        setSubmitting(false);
+      const result = await submitLead(payload, idempotencyKeyRef.current);
+      if (!result.ok) {
+        if (result.whatsappUrl) setFallbackWaUrl(result.whatsappUrl);
+        if (result.timedOut) {
+          setErrorMsg(
+            isId
+              ? "Permintaan terlalu lama (timeout). Silakan coba lagi atau kirim lewat WhatsApp."
+              : "Request timed out. Please try again or reach us directly on WhatsApp."
+          );
+        } else if (result.status === 0) {
+          setErrorMsg(
+            isId
+              ? "Koneksi bermasalah. Anda dapat langsung menghubungi kami di WhatsApp."
+              : "Network error. Feel free to message us directly on WhatsApp."
+          );
+        } else {
+          setErrorMsg(
+            result.error ||
+              (isId
+                ? "Gagal mengirim pesan. Silakan coba lewat WhatsApp."
+                : "Failed to send message. Please reach out on WhatsApp.")
+          );
+        }
         return;
       }
-      setHandoffWaUrl(data.whatsappUrl || waHref);
+      idempotencyKeyRef.current = "";
+      setHandoffWaUrl(result.whatsappUrl || waHref);
       setSubmitted(true);
       trackEvent("lead_submit", { source: payload.source, locale });
       form.reset();
-    } catch {
-      setErrorMsg(
-        isId
-          ? "Koneksi bermasalah. Anda dapat langsung menghubungi kami via WhatsApp."
-          : "Network error. Feel free to message us directly on WhatsApp."
-      );
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
 
   return (
     <section
-      id="contact"
+      id={id}
       className={`${styles.section} ${standalone ? styles.standalone : ""}`.trim()}
     >
       <div className={styles.rail}>
         <div className={`${styles.banner} flutedGlass`}>
-          <div className={styles.matrixBackdrop} aria-hidden="true">
-            <DotMatrixCanvas spacing={16} />
-          </div>
-
           <div className={styles.wrap}>
             <div className={styles.info}>
               <Reveal eager={standalone}>
@@ -149,7 +170,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                     className="btn btn-inverted"
                     onClick={() => trackEvent("whatsapp_click", { source: "contact_banner" })}
                   >
-                    <FaWhatsapp size={17} aria-hidden="true" />
+                    <FaWhatsapp size={16} aria-hidden="true" />
                     {t.whatsappBtn}
                   </a>
                   <a
@@ -159,13 +180,13 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                     className="btn btn-dark-ghost"
                     onClick={() => trackEvent("booking_click", { source: "contact_banner" })}
                   >
-                    <FaCalendarAlt size={14} aria-hidden="true" />
+                    <FaCalendarAlt size={16} aria-hidden="true" />
                     {t.callBtn}
                   </a>
                 </div>
               </Reveal>
 
-              <Reveal eager={standalone} delay={0.1}>
+              <Reveal eager={standalone} delay={0.08}>
                 <ul className={styles.details}>
                   <li>
                     <span className={styles.detailLabel}>{t.whatsappLabel}</span>
@@ -197,30 +218,22 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               </Reveal>
             </div>
 
-            <Reveal eager={standalone} delay={0.15}>
+            <Reveal eager={standalone} delay={0.12}>
               <div className={styles.formCard}>
                 {submitted ? (
                   <div className={styles.success}>
                     <span className={styles.successIcon} aria-hidden="true">
-                      ✓
+                      <FaCheck size={20} />
                     </span>
                     <h3 className={styles.successTitle}>
-                      {isId ? "Ringkasan proyek diterima." : "Brief received."}
+                      {isId ? "Ringkasan proyek diterima" : "Brief received"}
                     </h3>
                     <p className={styles.successText}>
                       {isId
-                        ? "Terima kasih! Untuk respons paling cepat, kirim ringkasan yang sudah terformat ini langsung ke WhatsApp kami."
-                        : "Thanks! For the fastest reply, continue in WhatsApp with your pre-formatted brief."}
+                        ? "Terima kasih. Untuk respons paling cepat, kirim ringkasan yang sudah terformat ini langsung ke WhatsApp kami."
+                        : "For the fastest reply, continue in WhatsApp with your pre-formatted brief."}
                     </p>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "0.65rem",
-                        width: "100%",
-                        maxWidth: "20rem",
-                      }}
-                    >
+                    <div className={styles.successActions}>
                       <a
                         href={handoffWaUrl || waHref}
                         target="_blank"
@@ -229,7 +242,8 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                         onClick={() => trackEvent("whatsapp_click", { source: "contact_handoff" })}
                       >
                         <FaWhatsapp size={16} aria-hidden="true" />
-                        {isId ? "Lanjutkan di WhatsApp →" : "Continue on WhatsApp →"}
+                        <span>{isId ? "Lanjutkan di WhatsApp" : "Continue on WhatsApp"}</span>
+                        <FaArrowRight size={14} aria-hidden="true" />
                       </a>
                       <button
                         type="button"
@@ -256,7 +270,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                           setErrorMsg("");
                         }}
                       >
-                        {isId ? "Pesan Cepat" : "Quick Inquiry"}
+                        {isId ? "Pesan cepat" : "Quick inquiry"}
                       </button>
                       <button
                         type="button"
@@ -269,7 +283,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                           setErrorMsg("");
                         }}
                       >
-                        {isId ? "Susun Brief 2 Langkah" : "Guided 2-Step Brief"}
+                        {isId ? "Susun brief 2 langkah" : "Guided 2-step brief"}
                       </button>
                     </div>
 
@@ -279,7 +293,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                         name="website_hp"
                         tabIndex={-1}
                         autoComplete="off"
-                        style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+                        className={styles.honeypot}
                         aria-hidden="true"
                       />
 
@@ -304,7 +318,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                           </div>
 
                           <div className={styles.field}>
-                            <label>{isId ? "2. Pilih fitur yang relevan" : "2. Select target modules"}</label>
+                            <label>{isId ? "2. Pilih modul yang relevan" : "2. Select target modules"}</label>
                             <div className={styles.briefChips}>
                               {BRIEF_FEATURES.map((f) => {
                                 const act = briefFeatures.includes(f.id);
@@ -317,8 +331,8 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                                       act ? styles.briefChipActive : ""
                                     }`.trim()}
                                   >
-                                    {act && <FaCheck size={9} aria-hidden="true" />}
-                                    {isId ? f.idLabel : f.id}
+                                    {act && <FaCheck size={12} aria-hidden="true" />}
+                                    <span>{isId ? f.idLabel : f.id}</span>
                                   </button>
                                 );
                               })}
@@ -330,8 +344,8 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                             className={styles.submit}
                             onClick={() => setBriefStep(2)}
                           >
-                            {isId ? "Lanjut ke detail kontak" : "Continue to contact"}
-                            <FaArrowRight size={12} aria-hidden="true" />
+                            <span>{isId ? "Lanjut ke detail kontak" : "Continue to contact"}</span>
+                            <FaArrowRight size={14} aria-hidden="true" />
                           </Button>
                         </div>
                       ) : (
@@ -347,28 +361,28 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                                 onClick={() => setBriefStep(1)}
                                 className={styles.briefEditBtn}
                               >
-                                <FaArrowLeft size={10} aria-hidden="true" />
-                                {isId ? "Ubah" : "Edit"}
+                                <FaArrowLeft size={12} aria-hidden="true" />
+                                <span>{isId ? "Ubah" : "Edit"}</span>
                               </button>
                             </div>
                           )}
 
                           <div className={styles.row}>
                             <div className={styles.field}>
-                              <label htmlFor="name">{isId ? "Nama" : "Name"}</label>
+                              <label htmlFor={`${id}-name`}>{isId ? "Nama" : "Name"}</label>
                               <input
-                                id="name"
+                                id={`${id}-name`}
                                 name="name"
                                 type="text"
                                 autoComplete="name"
-                                placeholder={isId ? "Budi Santoso" : "Jane Doe"}
+                                placeholder={isId ? "Nama Anda" : "Your name"}
                                 required
                               />
                             </div>
                             <div className={styles.field}>
-                              <label htmlFor="email">{isId ? "Email kerja" : "Work email"}</label>
+                              <label htmlFor={`${id}-email`}>{isId ? "Email kerja" : "Work email"}</label>
                               <input
-                                id="email"
+                                id={`${id}-email`}
                                 name="email"
                                 type="email"
                                 autoComplete="email"
@@ -380,21 +394,21 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
 
                           <div className={styles.row}>
                             <div className={styles.field}>
-                              <label htmlFor="whatsapp">
+                              <label htmlFor={`${id}-whatsapp`}>
                                 {isId ? "No. WhatsApp (opsional)" : "WhatsApp (optional)"}
                               </label>
                               <input
-                                id="whatsapp"
+                                id={`${id}-whatsapp`}
                                 name="whatsapp"
                                 type="tel"
                                 autoComplete="tel"
-                                placeholder="0812-xxxx-xxxx"
+                                placeholder="+62 812-xxxx-xxxx"
                               />
                             </div>
                             <div className={styles.field}>
-                              <label htmlFor="company">{isId ? "Perusahaan" : "Company"}</label>
+                              <label htmlFor={`${id}-company`}>{isId ? "Perusahaan" : "Company"}</label>
                               <input
-                                id="company"
+                                id={`${id}-company`}
                                 name="company"
                                 type="text"
                                 autoComplete="organization"
@@ -405,10 +419,10 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
 
                           {mode === "quick" && (
                             <div className={styles.field}>
-                              <label htmlFor="budget">
+                              <label htmlFor={`${id}-budget`}>
                                 {isId ? "Jenis kebutuhan" : "Engagement type"}
                               </label>
-                              <select id="budget" name="budget" defaultValue="">
+                              <select id={`${id}-budget`} name="budget" defaultValue="">
                                 <option value="" disabled>
                                   {isId ? "Pilih model kerja sama" : "Select engagement type"}
                                 </option>
@@ -427,7 +441,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                                 </option>
                                 <option value="Dedicated Engineering Retainer">
                                   {isId
-                                    ? "Retainer Engineering Dedikasi"
+                                    ? "Retainer Engineering Khusus"
                                     : "Dedicated Engineering Retainer"}
                                 </option>
                               </select>
@@ -435,7 +449,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                           )}
 
                           <div className={styles.field}>
-                            <label htmlFor="message">
+                            <label htmlFor={`${id}-message`}>
                               {mode === "brief"
                                 ? isId
                                   ? "Catatan tambahan (opsional)"
@@ -445,41 +459,55 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                                   : "What are you building?"}
                             </label>
                             <textarea
-                              id="message"
+                              id={`${id}-message`}
                               name="message"
                               rows={mode === "brief" ? 3 : 4}
                               placeholder={
                                 isId
-                                  ? "Ceritakan singkat masalah operasional atau target website Anda."
-                                  : "A sentence or two on your operational bottleneck or project goal."
+                                  ? "Ceritakan singkat masalah operasional atau target website Anda"
+                                  : "A sentence or two on your operational bottleneck or project goal"
                               }
                               required={mode === "quick"}
                             />
                           </div>
 
                           {errorMsg && (
-                            <p style={{ color: "#dc2626", fontSize: "0.82rem", marginBottom: "0.75rem" }}>
-                              {errorMsg}
+                            <p className={styles.error}>
+                              {errorMsg}{" "}
+                              {fallbackWaUrl && (
+                                <a
+                                  href={fallbackWaUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className={styles.errorLink}
+                                  onClick={() => trackEvent("whatsapp_click", { source: "contact_error_fallback" })}
+                                >
+                                  {isId ? "Kirim lewat WhatsApp" : "Send on WhatsApp instead"}
+                                </a>
+                              )}
                             </p>
                           )}
 
                           <Button type="submit" className={styles.submit} disabled={submitting}>
-                            {submitting
-                              ? isId
-                                ? "Mengirim…"
-                                : "Sending…"
-                              : mode === "brief"
+                            <span>
+                              {submitting
                                 ? isId
-                                  ? "Minta Proposal Privat →"
-                                  : "Request Private Proposal →"
-                                : isId
-                                  ? "Kirim ringkasan proyek →"
-                                  : "Send the brief →"}
+                                  ? "Mengirim…"
+                                  : "Sending…"
+                                : mode === "brief"
+                                  ? isId
+                                    ? "Minta proposal privat"
+                                    : "Request private proposal"
+                                  : isId
+                                    ? "Kirim ringkasan proyek"
+                                    : "Send project brief"}
+                            </span>
+                            {!submitting && <FaArrowRight size={14} aria-hidden="true" />}
                           </Button>
                           <p className={styles.note}>
                             {isId
-                              ? "Data Anda aman & rahasia (siap NDA). Dibalas langsung oleh engineer senior."
-                              : "Confidential & NDA-ready. Direct reply from a senior engineer."}
+                              ? "Data Anda aman dan siap NDA. Dibalas langsung oleh engineer senior."
+                              : "Confidential and NDA-ready. Direct reply from a senior engineer."}
                           </p>
                         </>
                       )}

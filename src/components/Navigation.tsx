@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaWhatsapp } from "@/components/ui/Icons";
 import { corePillars, specializedServices } from "@/data/services";
 import { getWhatsAppHref } from "@/data/site";
 import { getCopy } from "@/data/i18n";
@@ -28,7 +28,7 @@ function Chevron({ open }: { open: boolean }) {
       <path
         d="M2.5 4.25L6 7.75L9.5 4.25"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -74,10 +74,23 @@ export default function Navigation() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let rafId: number | null = null;
+    const update = () => {
+      rafId = null;
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -132,6 +145,7 @@ export default function Navigation() {
     pathname === "/services" ||
     pathname.startsWith("/services/") ||
     pathname === "/works" ||
+    pathname === "/growth" ||
     pathname === "/contact";
 
   return (
@@ -147,14 +161,13 @@ export default function Navigation() {
       <div className={styles.rail}>
         <div className={styles.leftZone}>
           <Link href="/" className={styles.brand} aria-label="CoreDigital home">
-            <BrandMark size={30} idPrefix="cd-nav" className={styles.mark} />
+            <BrandMark size={28} />
             <span className={styles.wordmark}>
               core<span className={styles.wordmarkAccent}>digital</span>
             </span>
           </Link>
 
           <nav className={styles.nav} aria-label="Primary">
-            {/* Services Mega-Menu Trigger */}
             <button
               type="button"
               className={`${styles.link} ${styles.dropdownTrigger} ${
@@ -171,7 +184,6 @@ export default function Navigation() {
               <Chevron open={activeMenu === "services"} />
             </button>
 
-            {/* Resources Dropdown Trigger */}
             <button
               type="button"
               className={`${styles.link} ${styles.dropdownTrigger} ${
@@ -221,7 +233,6 @@ export default function Navigation() {
               type="button"
               onClick={() => setLocale("en")}
               className={`${styles.localeBtn} ${locale === "en" ? styles.localeActive : ""}`.trim()}
-              style={{ border: 0, cursor: "pointer" }}
               aria-pressed={locale === "en"}
             >
               EN
@@ -230,7 +241,6 @@ export default function Navigation() {
               type="button"
               onClick={() => setLocale("id")}
               className={`${styles.localeBtn} ${locale === "id" ? styles.localeActive : ""}`.trim()}
-              style={{ border: 0, cursor: "pointer" }}
               aria-pressed={locale === "id"}
             >
               ID
@@ -239,9 +249,6 @@ export default function Navigation() {
 
           <Button href="/contact" className={styles.cta}>
             {t.cta}
-            <span className={styles.ctaArrow} aria-hidden="true">
-              →
-            </span>
           </Button>
           <button
             type="button"
@@ -256,7 +263,7 @@ export default function Navigation() {
         </div>
       </div>
 
-      {/* Desktop Architectural Mega-Dropdown: Services */}
+      {/* Desktop Services Dropdown */}
       {activeMenu === "services" && (
         <div
           className={styles.megaBackdrop}
@@ -273,29 +280,27 @@ export default function Navigation() {
                     className={styles.megaAllLink}
                     onClick={() => setActiveMenu(null)}
                   >
-                    {t.allServices}
+                    <span>{t.allServices}</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
 
-                {/* 3 Core Pillars */}
                 <div className={styles.servicesGrid}>
                   {corePillars.map((service, i) => (
                     <Link
                       key={service.id}
                       href={`/services/${service.id}`}
-                      className={`${styles.serviceItem} ${styles.servicePillar}`.trim()}
+                      className={styles.serviceItem}
                       onClick={() => setActiveMenu(null)}
                     >
                       <span className={styles.serviceIcon}>{service.icon}</span>
                       <div className={styles.serviceMeta}>
                         <div className={styles.serviceTitleRow}>
-                          <span className={styles.serviceNum}>0{i + 1}</span>
+                          <span className={styles.serviceNum}>{i + 1}</span>
                           <span className={styles.serviceTitle}>
                             {isId ? service.titleId : service.title}
                           </span>
-                          <span className={styles.serviceArrow} aria-hidden="true">
-                            →
-                          </span>
+                          <FaArrowRight size={14} className={styles.serviceArrow} aria-hidden="true" />
                         </div>
                         <p className={styles.serviceDesc}>
                           {isId ? service.descId : service.desc}
@@ -304,22 +309,21 @@ export default function Navigation() {
                     </Link>
                   ))}
 
-                  {/* Plainly named SEO & Conversion Optimization entry */}
                   <Link
                     href="/growth"
                     className={styles.serviceItem}
                     onClick={() => setActiveMenu(null)}
                   >
-                    <span className={styles.serviceIcon}>↗</span>
+                    <span className={styles.serviceIcon}>
+                      <FaArrowRight size={16} aria-hidden="true" />
+                    </span>
                     <div className={styles.serviceMeta}>
                       <div className={styles.serviceTitleRow}>
-                        <span className={styles.serviceNum}>04</span>
+                        <span className={styles.serviceNum}>4</span>
                         <span className={styles.serviceTitle}>
                           {isId ? "Audit SEO & Konversi" : "SEO & Conversion Audits"}
                         </span>
-                        <span className={styles.serviceArrow} aria-hidden="true">
-                          →
-                        </span>
+                        <FaArrowRight size={14} className={styles.serviceArrow} aria-hidden="true" />
                       </div>
                       <p className={styles.serviceDesc}>
                         {isId
@@ -330,7 +334,6 @@ export default function Navigation() {
                   </Link>
                 </div>
 
-                {/* Compact specialized links */}
                 <div className={styles.specializedRow}>
                   {specializedServices.slice(0, 4).map((s) => (
                     <Link
@@ -345,21 +348,12 @@ export default function Navigation() {
                 </div>
               </div>
 
-              {/* Right: Royal-indigo Fluted Glass Feature Card */}
               <div className={`${styles.megaAside} flutedGlass`}>
                 <span className="eyebrow eyebrow-dark">
-                  {isId ? "Komunikasi Langsung" : "Direct Engineering"}
+                  {isId ? "Komunikasi langsung" : "Direct engineering"}
                 </span>
                 <h3 className={styles.asideTitle}>
-                  {isId ? (
-                    <>
-                      Bicara langsung dengan <em>engineer.</em>
-                    </>
-                  ) : (
-                    <>
-                      Talk directly with the <em>builder.</em>
-                    </>
-                  )}
+                  {isId ? "Bicara langsung dengan engineer" : "Talk directly with the builder"}
                 </h3>
                 <p className={styles.asideText}>
                   {isId
@@ -374,7 +368,7 @@ export default function Navigation() {
                     onClick={(e) => handleSectionLink(e, "pricing")}
                   >
                     <span>{isId ? "Model kerja sama" : "Engagement models"}</span>
-                    <span aria-hidden="true">↗</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                   <Link
                     href="/insights"
@@ -382,7 +376,7 @@ export default function Navigation() {
                     onClick={() => setActiveMenu(null)}
                   >
                     <span>{isId ? "Panduan & insight" : "Guides & insights"}</span>
-                    <span aria-hidden="true">↗</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                   <Link
                     href="/about"
@@ -390,7 +384,7 @@ export default function Navigation() {
                     onClick={() => setActiveMenu(null)}
                   >
                     <span>{isId ? "Tentang studio" : "About the studio"}</span>
-                    <span aria-hidden="true">↗</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
 
@@ -401,8 +395,8 @@ export default function Navigation() {
                     rel="noreferrer"
                     className={`btn btn-inverted ${styles.asideBtn}`}
                   >
-                    <FaWhatsapp size={17} aria-hidden="true" />
-                    {isId ? "Chat via WhatsApp" : "Chat on WhatsApp"}
+                    <FaWhatsapp size={16} aria-hidden="true" />
+                    {isId ? "Chat di WhatsApp" : "Chat on WhatsApp"}
                   </a>
                 </div>
               </div>
@@ -411,7 +405,7 @@ export default function Navigation() {
         </div>
       )}
 
-      {/* Desktop Architectural Dropdown: Resources & Reference Hub */}
+      {/* Desktop Resources Dropdown */}
       {activeMenu === "work" && (
         <div
           className={styles.megaBackdrop}
@@ -427,7 +421,8 @@ export default function Navigation() {
                   className={styles.megaAllLink}
                   onClick={() => setActiveMenu(null)}
                 >
-                  {t.allWork}
+                  <span>{t.allWork}</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
               <div className={styles.workGrid}>
@@ -445,13 +440,13 @@ export default function Navigation() {
                     tag: isId ? "Perbandingan" : "Comparisons",
                     title: isId ? "Custom vs Template & WordPress" : "Custom vs Templates & WordPress",
                     desc: isId
-                      ? "Perbandingan jujur kapan sistem custom lebih menguntungkan dibanding template."
+                      ? "Perbandingan jujur kapan sistem custom lebih tepat dibanding template."
                       : "Honest breakdowns comparing custom builds, WordPress plugins, and marketplaces.",
                     href: "/vs/wordpress",
                     foot: isId ? "Lihat perbandingan" : "Compare options",
                   },
                   {
-                    tag: isId ? "Tata Kelola" : "Trust & Legal",
+                    tag: isId ? "Tata kelola" : "Trust & governance",
                     title: isId ? "Keamanan, NDA & Kepemilikan Kode" : "Security, NDA & Ownership",
                     desc: isId
                       ? "Ringkasan proses NDA, kontrol akses RBAC, keamanan HTTP, dan 100% kepemilikan repo."
@@ -467,16 +462,14 @@ export default function Navigation() {
                     onClick={() => setActiveMenu(null)}
                   >
                     <div className={styles.workTop}>
-                      <span className={styles.serviceNum}>0{i + 1}</span>
+                      <span className={styles.serviceNum}>{i + 1}</span>
                       <span className={styles.workSector}>{item.tag}</span>
                     </div>
-                    <span className={styles.workClient}>{item.title}</span>
-                    <span className={styles.workTitle}>{item.desc}</span>
+                    <span className={styles.workTitle}>{item.title}</span>
+                    <p className={styles.workDesc}>{item.desc}</p>
                     <div className={styles.workMetricRow}>
                       <span className={styles.workMetricLab}>{item.foot}</span>
-                      <span className={styles.serviceArrow} aria-hidden="true">
-                        →
-                      </span>
+                      <FaArrowRight size={14} className={styles.serviceArrow} aria-hidden="true" />
                     </div>
                   </Link>
                 ))}
@@ -520,7 +513,7 @@ export default function Navigation() {
               onClick={() => setMobileServicesOpen((v) => !v)}
             >
               <span className={styles.mobileLinkLeft}>
-                <span className={styles.mobileNum}>01</span>
+                <span className={styles.mobileNum}>1</span>
                 <span>{t.services}</span>
               </span>
               <Chevron open={mobileServicesOpen} />
@@ -562,7 +555,7 @@ export default function Navigation() {
             className={styles.mobileLink}
             onClick={() => setMobileOpen(false)}
           >
-            <span className={styles.mobileNum}>02</span>
+            <span className={styles.mobileNum}>2</span>
             {t.work}
           </Link>
 
@@ -571,7 +564,7 @@ export default function Navigation() {
             className={styles.mobileLink}
             onClick={(e) => handleSectionLink(e, "process")}
           >
-            <span className={styles.mobileNum}>03</span>
+            <span className={styles.mobileNum}>3</span>
             {t.process}
           </Link>
 
@@ -580,22 +573,21 @@ export default function Navigation() {
             className={styles.mobileLink}
             onClick={(e) => handleSectionLink(e, "pricing")}
           >
-            <span className={styles.mobileNum}>04</span>
+            <span className={styles.mobileNum}>4</span>
             {t.pricing}
           </Link>
 
           <div onClick={() => setMobileOpen(false)} className={styles.mobileCtaWrap}>
             <Button href="/contact" variant="primary" className={styles.mobileCta}>
-              {t.cta} →
+              {t.cta}
             </Button>
             <a
               href={waHref}
               target="_blank"
               rel="noreferrer"
               className={`btn btn-ghost ${styles.mobileCta}`}
-              style={{ marginTop: "0.65rem" }}
             >
-              <FaWhatsapp size={17} aria-hidden="true" />
+              <FaWhatsapp size={16} aria-hidden="true" />
               {t.whatsapp}
             </a>
           </div>

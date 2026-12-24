@@ -1,65 +1,34 @@
 .fab {
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 45;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  height: 48px;
-  padding: 0 1.05rem 0 0.85rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--ink-dark);
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    0 12px 28px -8px rgba(21, 128, 61, 0.52),
-    0 4px 10px -2px rgba(9, 17, 46, 0.22);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border-dark-strong);
+  box-shadow: var(--shadow);
   transition:
-    transform 0.22s var(--ease),
-    box-shadow 0.22s var(--ease),
-    background 0.22s var(--ease);
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
 .fab:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 16px 34px -8px rgba(21, 128, 61, 0.6),
-    0 6px 14px -2px rgba(9, 17, 46, 0.26);
-  background: linear-gradient(135deg, #19b352 0%, #168740 100%);
+  background: var(--ink-raised);
+  border-color: rgba(248, 250, 252, 0.28);
 }
 
-.pulse {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #86efac;
-  flex-shrink: 0;
-}
-
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(134, 239, 172, 0.7);
-  animation: waPulse 2.2s ease-out infinite;
-}
-
-@keyframes waPulse {
-  0% {
-    transform: scale(0.75);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.85);
-    opacity: 0;
-  }
+.fab:active {
+  transform: scale(0.98);
 }
 
 .label {
@@ -68,22 +37,20 @@
 
 @media (max-width: 640px) {
   .fab {
-    height: 52px;
-    width: 52px;
+    height: 44px;
+    width: 44px;
     padding: 0;
     justify-content: center;
-    right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--cookie-offset, 0px));
+    transition:
+      bottom var(--dur) var(--ease),
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
   }
 
-  .pulse,
   .label {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse::after {
-    animation: none;
   }
 }

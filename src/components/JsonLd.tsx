@@ -40,7 +40,7 @@ export function GlobalStudioSchema() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "CoreDigital — Software Engineering Studio",
+    name: "CoreDigital | Software Engineering Studio",
     url: site.url,
     image: `${site.url}/opengraph-image`,
     email: site.email,

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import {
-  FaIndustry,
-  FaTruck,
-  FaShoppingCart,
-  FaBuilding,
+  FaArrowRight,
   FaBriefcase,
-  FaRocket,
-} from "react-icons/fa";
+  FaBuilding,
+  FaIndustry,
+  FaLayerGroup,
+  FaShoppingCart,
+  FaTruck,
+} from "@/components/ui/Icons";
 import { industriesData } from "@/data/industries";
 import { useLocale } from "./LocaleProvider";
 import Reveal from "./ui/Reveal";
@@ -20,7 +21,7 @@ const ICONS = [
   FaShoppingCart,
   FaBuilding,
   FaBriefcase,
-  FaRocket,
+  FaLayerGroup,
 ];
 
 export default function Industries() {
@@ -31,7 +32,7 @@ export default function Industries() {
       <div className={styles.rail}>
         <div className={styles.head}>
           <span className="eyebrow">
-            {isId ? "Solusi per Industri" : "Industry Solutions"}
+            {isId ? "Solusi per industri" : "Industry solutions"}
           </span>
           <h2 className={styles.title}>
             {isId
@@ -40,8 +41,8 @@ export default function Industries() {
           </h2>
           <p className={styles.lead}>
             {isId
-              ? "Dari otomasi keuangan hingga platform web multi-pasar — setiap sistem disesuaikan dengan alur kerja industri Anda."
-              : "From finance automation to multi-market web platforms — every system is engineered around your industry's exact workflow."}
+              ? "Dari otomasi keuangan hingga platform web multi-pasar, setiap sistem disesuaikan dengan alur kerja industri Anda."
+              : "From finance automation to multi-market web platforms, every system is engineered around your industry's exact workflow."}
           </p>
         </div>
 
@@ -49,14 +50,10 @@ export default function Industries() {
           {industriesData.map((item, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <Reveal key={item.slug} delay={i * 0.04}>
-                <Link
-                  href={`/industries/${item.slug}`}
-                  className={styles.card}
-                  style={{ height: "100%" }}
-                >
+              <Reveal key={item.slug} delay={i * 0.04} className={styles.cell}>
+                <Link href={`/industries/${item.slug}`} className={styles.card}>
                   <span className={styles.icon}>
-                    <Icon size={18} aria-hidden="true" />
+                    <Icon size={16} aria-hidden="true" />
                   </span>
                   <h3 className={styles.cardTitle}>
                     {isId ? item.nameId : item.name}
@@ -64,15 +61,9 @@ export default function Industries() {
                   <p className={styles.cardDesc}>
                     {isId ? item.shortDescId : item.shortDesc}
                   </p>
-                  <span
-                    style={{
-                      marginTop: "auto",
-                      fontSize: "0.82rem",
-                      fontWeight: 600,
-                      color: "var(--accent)",
-                    }}
-                  >
-                    {isId ? "Lihat solusi →" : "Explore sector →"}
+                  <span className={styles.cardLink}>
+                    <span>{isId ? "Lihat solusi" : "Explore sector"}</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
               </Reveal>

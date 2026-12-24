@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaArrowLeft, FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaWhatsapp } from "@/components/ui/Icons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
@@ -29,7 +29,7 @@ export async function generateMetadata({
     path: `/insights/${article.slug}`,
     type: "article",
     publishedTime: article.publishedAt,
-    ogTitle: `${article.metaTitle} — CoreDigital`,
+    ogTitle: `${article.metaTitle} | CoreDigital`,
   });
 }
 
@@ -67,7 +67,7 @@ export default async function InsightDetailPage({
       name: site.name,
       logo: {
         "@type": "ImageObject",
-        url: `${site.url}/icon.svg`,
+        url: `${site.url}/logo-512.png`,
       },
     },
     mainEntityOfPage: `${site.url}/insights/${article.slug}`,
@@ -88,15 +88,15 @@ export default async function InsightDetailPage({
         <section className={styles.articleHero}>
           <Container>
             <Link href="/insights" className={styles.backLink}>
-              <FaArrowLeft size={11} aria-hidden="true" />
-              All guides
+              <FaArrowLeft size={14} aria-hidden="true" />
+              <span>All guides</span>
             </Link>
             <div>
-              <span className="eyebrow eyebrow-dark">{article.category}</span>
+              <p className="eyebrow eyebrow-dark">{article.category}</p>
             </div>
             <h1 className={styles.articleTitle}>{article.title}</h1>
             <div className={styles.articleMeta}>
-              <Link href="/about" style={{ textDecoration: "underline", color: "#bae6fd" }}>
+              <Link href="/about" className={styles.authorLink}>
                 {site.founder.name}
               </Link>
               <span>·</span>
@@ -118,37 +118,12 @@ export default async function InsightDetailPage({
                   <p>{article.keyTakeaway}</p>
                 </div>
 
-                <nav
-                  aria-label="Table of contents"
-                  style={{
-                    padding: "1rem 1.25rem",
-                    borderRadius: "12px",
-                    border: "1px solid var(--border)",
-                    background: "#f8faff",
-                  }}
-                >
-                  <small
-                    style={{
-                      display: "block",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.66rem",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.08em",
-                      color: "var(--accent)",
-                      marginBottom: "0.5rem",
-                    }}
-                  >
-                    In this guide
-                  </small>
-                  <ul style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                <nav aria-label="Table of contents" className={styles.toc}>
+                  <small>In this guide</small>
+                  <ul>
                     {article.sections.map((section, idx) => (
                       <li key={section.heading}>
-                        <a
-                          href={`#sec-${idx + 1}`}
-                          style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--text-ink)" }}
-                        >
-                          {section.heading}
-                        </a>
+                        <a href={`#sec-${idx + 1}`}>{section.heading}</a>
                       </li>
                     ))}
                   </ul>
@@ -169,30 +144,19 @@ export default async function InsightDetailPage({
                     )}
                   </section>
                 ))}
+
                 {otherArticles.length > 0 && (
-                  <div style={{ marginTop: "1rem", paddingTop: "1.5rem", borderTop: "1px solid var(--border)" }}>
-                    <h2 style={{ fontSize: "1.2rem", marginBottom: "0.85rem", color: "var(--indigo-deep)" }}>
-                      Related guides
-                    </h2>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+                  <div className={styles.relatedWrap}>
+                    <h2 className={styles.relatedHeading}>Related guides</h2>
+                    <div className={styles.relatedGrid}>
                       {otherArticles.map((other) => (
                         <Link
                           key={other.slug}
                           href={`/insights/${other.slug}`}
-                          style={{
-                            display: "block",
-                            padding: "1rem 1.15rem",
-                            borderRadius: "12px",
-                            border: "1px solid var(--border)",
-                            background: "#f8faff",
-                          }}
+                          className={styles.relatedCard}
                         >
-                          <small style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", color: "var(--accent)", textTransform: "uppercase" }}>
-                            {other.category}
-                          </small>
-                          <strong style={{ display: "block", marginTop: "0.3rem", fontSize: "0.95rem", color: "var(--text-ink)" }}>
-                            {other.metaTitle}
-                          </strong>
+                          <small>{other.category}</small>
+                          <strong>{other.metaTitle}</strong>
                         </Link>
                       ))}
                     </div>
@@ -204,8 +168,7 @@ export default async function InsightDetailPage({
                 <small>Related service</small>
                 <h3>{article.relatedServiceLabel}</h3>
                 <p>
-                  Want to apply this strategy at your company without the risk of
-                  a slow template? Talk directly with a senior engineer.
+                  Want to apply this architecture at your company without template trade-offs? Talk directly with a senior engineer.
                 </p>
                 <div className={styles.sidebarBtns}>
                   <a
@@ -221,7 +184,8 @@ export default async function InsightDetailPage({
                     href={`/services/${article.relatedServiceSlug}`}
                     className="btn btn-dark-ghost"
                   >
-                    View solution <FaArrowRight size={11} aria-hidden="true" />
+                    <span>View solution</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
               </aside>

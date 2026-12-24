@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
-import StoryDivider from "@/components/ui/StoryDivider";
+import { BreadcrumbSchema } from "@/components/JsonLd";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/seo/LegalPage.module.css";
@@ -16,13 +16,19 @@ export const metadata = pageMetadata({
 export default function WarrantyPage() {
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Warranty & Support", path: "/warranty" },
+        ]}
+      />
       <Navigation />
       <main id="main-content">
         <section className={styles.hero}>
           <Container>
-            <span className="eyebrow eyebrow-dark">Client Protection</span>
+            <p className="eyebrow eyebrow-dark">Client protection</p>
             <h1 className={styles.title}>Warranty &amp; Post-Launch Support</h1>
-            <p className={styles.updated}>Effective: December 2026</p>
+            <p className={styles.updated}>Last updated: December 2026</p>
           </Container>
         </section>
         <section className={styles.body}>
@@ -57,7 +63,6 @@ export default function WarrantyPage() {
             </div>
           </Container>
         </section>
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

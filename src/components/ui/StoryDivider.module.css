@@ -1,98 +1,14 @@
-.wrap {
-  position: relative;
+.rule {
   width: 100%;
-  height: clamp(44px, 4.8vw, 72px);
-  overflow: hidden;
-  line-height: 0;
-  pointer-events: none;
-  margin-block: -2px;
-  z-index: 3;
-}
-
-.flip {
-  transform: scaleX(-1);
-}
-
-.svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Luminous seam bridge (for subtle light-to-light or dark-to-dark chapter shifts) */
-.beamWrap {
-  position: relative;
-  width: 100%;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.beamLine {
-  width: min(92%, 1240px);
   height: 1px;
-  border-radius: 99px;
-  opacity: 0.78;
+  border: 0;
+  pointer-events: none;
 }
 
-.beamNode {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  animation: nodeBreathe 3.2s ease-in-out infinite;
+.ruleLight {
+  background: var(--border);
 }
 
-.glow_cyan.beamLine {
-  background: linear-gradient(90deg, transparent, #38bdf8 30%, #0ea5e9 50%, #6366f1 70%, transparent);
-}
-.glow_cyan.beamNode {
-  background: #38bdf8;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
-}
-
-.glow_violet.beamLine {
-  background: linear-gradient(90deg, transparent, #7c3aed 30%, #a855f7 50%, #38bdf8 70%, transparent);
-}
-.glow_violet.beamNode {
-  background: #a855f7;
-  box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
-}
-
-.glow_indigo.beamLine {
-  background: linear-gradient(90deg, transparent, #3547e8 30%, #6366f1 50%, #38bdf8 70%, transparent);
-}
-.glow_indigo.beamNode {
-  background: #6366f1;
-  box-shadow: 0 0 14px rgba(99, 102, 241, 0.7);
-}
-
-.glow_mixed.beamLine {
-  background: linear-gradient(90deg, transparent, #3547e8 22%, #38bdf8 50%, #a855f7 78%, transparent);
-}
-.glow_mixed.beamNode {
-  background: #38bdf8;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8), 0 0 28px rgba(124, 58, 237, 0.45);
-}
-
-@keyframes nodeBreathe {
-  0%,
-  100% {
-    transform: scale(0.85);
-    opacity: 0.65;
-  }
-  50% {
-    transform: scale(1.25);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .beamNode {
-    animation: none;
-  }
+.ruleDark {
+  background: var(--border-dark);
 }

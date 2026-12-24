@@ -1,81 +1,69 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import {
-  FaGlobeAsia,
-  FaRobot,
-  FaShoppingCart,
-  FaCheckCircle,
   FaArrowRight,
+  FaCheck,
   FaFileInvoiceDollar,
-  FaWhatsapp,
-  FaSearch,
-} from "react-icons/fa";
+  FaGlobeAsia,
+  FaShoppingCart,
+} from "@/components/ui/Icons";
 import { useLocale } from "../LocaleProvider";
 import styles from "./HeroServiceStage.module.css";
 
 interface StageSlide {
-  id: string;
+  id: "ai" | "web" | "ecom";
   slug: string;
   tab: string;
   tabId: string;
-  tag: string;
-  tagId: string;
+  coord: string;
   title: string;
   titleId: string;
   metricLabel: string;
   metricLabelId: string;
   metricValue: string;
-  metricValueId: string;
-  icon: typeof FaGlobeAsia;
+  icon: typeof FaFileInvoiceDollar;
 }
 
 const SLIDES: StageSlide[] = [
+  {
+    id: "ai",
+    slug: "ai-automation",
+    tab: "AI OCR Ledger",
+    tabId: "Ledger AI OCR",
+    coord: "INV-2027-084",
+    title: "Invoice extraction & multi-tier approval",
+    titleId: "Ekstraksi faktur & approval berjenjang",
+    metricLabel: "Status",
+    metricLabelId: "Status",
+    metricValue: "PO #4492",
+    icon: FaFileInvoiceDollar,
+  },
   {
     id: "web",
     slug: "web-platforms",
     tab: "Web & SEO",
     tabId: "Web & SEO",
-    tag: "NEXT.JS WEB PLATFORM",
-    tagId: "PLATFORM WEB NEXT.JS",
-    title: "Fast on Google, built to rank & convert",
-    titleId: "Cepat di Google, siap konversi ID · EN",
-    metricLabel: "Lighthouse Perf",
-    metricLabelId: "Lighthouse Perf",
-    metricValue: "98",
-    metricValueId: "98",
+    coord: "Next.js App Router",
+    title: "Edge-cached pages & structured metadata",
+    titleId: "Halaman edge-cached & metadata terstruktur",
+    metricLabel: "Target LCP",
+    metricLabelId: "Target LCP",
+    metricValue: "<1.2s",
     icon: FaGlobeAsia,
-  },
-  {
-    id: "ai",
-    slug: "ai-automation",
-    tab: "AI Automation",
-    tabId: "Otomasi AI",
-    tag: "AI OCR & APPROVALS",
-    tagId: "OCR INVOICE & APPROVAL",
-    title: "Scan invoices & approve without Excel",
-    titleId: "Scan faktur & approval tanpa input manual",
-    metricLabel: "Extraction",
-    metricLabelId: "Ekstraksi Data",
-    metricValue: "Auto",
-    metricValueId: "Otomatis",
-    icon: FaRobot,
   },
   {
     id: "ecom",
     slug: "ecommerce-conversion",
-    tab: "E-Commerce",
-    tabId: "E-Commerce",
-    tag: "CATALOG & CHECKOUT",
-    tagId: "KATALOG & KONVERSI",
-    title: "Fast mobile checkout & WA orders",
-    titleId: "Checkout mobile ringkas & order ke WA",
-    metricLabel: "Mobile LCP",
-    metricLabelId: "LCP Mobile",
-    metricValue: "0.9s",
-    metricValueId: "0.9s",
+    tab: "B2B Commerce",
+    tabId: "Commerce B2B",
+    coord: "ORD-9041",
+    title: "Mobile catalog & direct WhatsApp sync",
+    titleId: "Katalog mobile & sinkron order WhatsApp",
+    metricLabel: "Order rail",
+    metricLabelId: "Jalur order",
+    metricValue: "QRIS / VA",
     icon: FaShoppingCart,
   },
 ];
@@ -83,34 +71,14 @@ const SLIDES: StageSlide[] = [
 export default function HeroServiceStage() {
   const { isId } = useLocale();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % SLIDES.length);
-    }, 4800);
-    return () => window.clearInterval(id);
-  }, [paused]);
-
   const current = SLIDES[active];
 
   return (
-    <div
-      className={styles.stage}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className={styles.ambient} aria-hidden="true" />
-
-      {/* Top Interactive Service Switcher */}
+    <div className={styles.stage}>
       <div
         className={styles.tabs}
         role="tablist"
-        aria-label={isId ? "Layanan utama" : "Core services"}
+        aria-label={isId ? "Pratinjau kapabilitas" : "Capability previews"}
       >
         {SLIDES.map((s, i) => {
           const Icon = s.icon;
@@ -124,180 +92,164 @@ export default function HeroServiceStage() {
               onClick={() => setActive(i)}
               className={`${styles.tab} ${isAct ? styles.tabActive : ""}`.trim()}
             >
-              <Icon size={12} aria-hidden="true" />
+              <Icon size={16} aria-hidden="true" />
               <span>{isId ? s.tabId : s.tab}</span>
-              {isAct && (
-                <motion.span
-                  key={`${s.id}-${paused ? "p" : "r"}`}
-                  className={styles.progress}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: paused ? 0.45 : 1 }}
-                  transition={{ duration: paused ? 0.25 : 4.8, ease: "linear" }}
-                />
-              )}
             </button>
           );
         })}
       </div>
 
-      {/* Animated Service Preview Body */}
       <div className={styles.viewport}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            className={styles.slide}
-            initial={{ opacity: 0, y: 14, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.985 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          >
+        <div key={current.id} className={`${styles.slide} panelEnter`}>
             <div className={styles.slideHead}>
               <div>
-                <span className={styles.slideTag}>
-                  {isId ? current.tagId : current.tag}
-                </span>
-                <h3 className={styles.slideTitle}>
+                <span className={styles.slideCoord}>{current.coord}</span>
+                <h2 className={styles.slideTitle}>
                   {isId ? current.titleId : current.title}
-                </h3>
+                </h2>
               </div>
-              <div className={styles.metricBadge}>
-                <strong>{isId ? current.metricValueId : current.metricValue}</strong>
+              <div className={styles.metricReadout}>
+                <strong>{current.metricValue}</strong>
                 <span>{isId ? current.metricLabelId : current.metricLabel}</span>
               </div>
             </div>
 
-            {current.id === "web" && (
-              <div className={styles.mockup}>
-                <div className={styles.serpCard}>
-                  <div className={styles.serpUrl}>
-                    <FaSearch size={10} aria-hidden="true" />
-                    <span>{isId ? "bisnisanda.co.id › layanan" : "yourcompany.com › solutions"}</span>
-                    <em className={styles.rankChip}>#1 SEO</em>
-                  </div>
-                  <strong>
-                    {isId
-                      ? "Solusi B2B Terpercaya — Platform Cepat & Profesional"
-                      : "Trusted B2B Partner — Fast, Modern Web Platform"}
-                  </strong>
-                  <p>
-                    {isId
-                      ? "Halaman terbuka seketika di ponsel dengan struktur schema JSON-LD & multi-bahasa."
-                      : "Instant mobile rendering with clean JSON-LD schema & localized SEO."}
-                  </p>
+            {current.id === "ai" && (
+              <div className={styles.body}>
+                <div className={styles.flowStrip} aria-hidden="true">
+                  <span>1 · PDF Input</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span>2 · AI OCR</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span className={styles.flowOut}>{isId ? "3 · Siap bayar" : "3 · Payout queue"}</span>
                 </div>
+                <dl className={styles.ledger}>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "Vendor" : "Vendor"}</dt>
+                    <dd>PT Sinar Logistik</dd>
+                  </div>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "Subtotal" : "Subtotal"}</dt>
+                    <dd>Rp 16.621.622</dd>
+                  </div>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "PPN (11%)" : "VAT (11%)"}</dt>
+                    <dd>Rp 1.828.378</dd>
+                  </div>
+                  <div className={`${styles.ledgerRow} ${styles.ledgerTotal}`.trim()}>
+                    <dt>{isId ? "Total tagihan" : "Total due"}</dt>
+                    <dd>Rp 18.450.000</dd>
+                  </div>
+                </dl>
 
-                <div className={styles.vitalsRow}>
-                  {[
-                    { k: "LCP", v: "0.9s", pct: 92 },
-                    { k: "SEO", v: "100", pct: 100 },
-                    { k: "Perf", v: "98", pct: 98 },
-                  ].map((m) => (
-                    <div key={m.k} className={styles.vitalItem}>
-                      <div className={styles.vitalTop}>
-                        <span>{m.k}</span>
-                        <strong>{m.v}</strong>
-                      </div>
-                      <div className={styles.barTrack}>
-                        <motion.span
-                          className={styles.barFill}
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: m.pct / 100 }}
-                          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                <div className={styles.approvalRow}>
+                  <span className={styles.stepDone}>
+                    <FaCheck size={12} aria-hidden="true" />
+                    Supervisor
+                  </span>
+                  <span className={styles.stepDone}>
+                    <FaCheck size={12} aria-hidden="true" />
+                    Finance
+                  </span>
+                  <span className={styles.stepNext}>
+                    {isId ? "Antrean Xendit" : "Queued for Xendit"}
+                  </span>
                 </div>
               </div>
             )}
 
-            {current.id === "ai" && (
-              <div className={styles.mockup}>
-                <div className={styles.ocrGrid}>
-                  <div className={styles.pdfBox}>
-                    <FaFileInvoiceDollar size={22} aria-hidden="true" />
-                    <span>INV-2027-084.pdf</span>
-                    <span className={styles.scanLine} aria-hidden="true" />
+            {current.id === "web" && (
+              <div className={styles.body}>
+                <div className={styles.flowStrip} aria-hidden="true">
+                  <span>1 · Next.js SSR</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span>2 · Schema</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span className={styles.flowOut}>{isId ? "3 · Indeks Google" : "3 · Search traffic"}</span>
+                </div>
+                <div className={styles.serpCard}>
+                  <div className={styles.serpUrl}>
+                    <span>{isId ? "bisnisanda.co.id / layanan" : "yourcompany.com / solutions"}</span>
+                    <span className={styles.metaTag}>JSON-LD</span>
                   </div>
-                  <div className={styles.ocrFields}>
-                    <div>
-                      <small>Vendor</small>
-                      <strong>PT Sinar Logistik</strong>
-                    </div>
-                    <div>
-                      <small>Total</small>
-                      <strong className={styles.cyanText}>Rp 18.450.000</strong>
-                    </div>
-                    <div>
-                      <small>Status</small>
-                      <strong className={styles.greenText}>
-                        {isId ? "✓ Data Valid" : "✓ Verified"}
-                      </strong>
-                    </div>
-                  </div>
+                  <strong>
+                    {isId
+                      ? "Platform Web B2B Cepat & Terstruktur"
+                      : "Fast, Structured B2B Web Platform"}
+                  </strong>
+                  <p>
+                    {isId
+                      ? "Rendering SSR/ISR bersih dengan sitemap otomatis, metadata per halaman, dan pelacakan GA4."
+                      : "Clean SSR/ISR delivery with automatic sitemap, per-route metadata, and GA4 event tracking."}
+                  </p>
                 </div>
 
-                <div className={styles.approvalStrip}>
-                  <span className={styles.appDone}>
-                    <FaCheckCircle size={11} aria-hidden="true" /> Supervisor
-                  </span>
-                  <i aria-hidden="true">→</i>
-                  <span className={styles.appDone}>
-                    <FaCheckCircle size={11} aria-hidden="true" /> Finance
-                  </span>
-                  <i aria-hidden="true">→</i>
-                  <span className={styles.appReady}>
-                    {isId ? "Siap Cair" : "Approved"}
-                  </span>
-                </div>
+                <dl className={styles.vitalsGrid}>
+                  <div className={styles.vitalCell}>
+                    <dt>LCP target</dt>
+                    <dd>&lt;1.2s</dd>
+                  </div>
+                  <div className={styles.vitalCell}>
+                    <dt>Lighthouse</dt>
+                    <dd>95+</dd>
+                  </div>
+                  <div className={styles.vitalCell}>
+                    <dt>Ownership</dt>
+                    <dd>100% Git</dd>
+                  </div>
+                </dl>
               </div>
             )}
 
             {current.id === "ecom" && (
-              <div className={styles.mockup}>
-                <div className={styles.shopCard}>
-                  <div className={styles.prodRow}>
-                    <div className={styles.prodThumb} aria-hidden="true" />
-                    <div className={styles.prodMeta}>
-                      <small>{isId ? "KATALOG MOBILE-FIRST" : "MOBILE-FIRST CATALOG"}</small>
-                      <strong>
-                        {isId ? "Paket Produk Enterprise B2B" : "Enterprise Product Bundle"}
-                      </strong>
-                      <div className={styles.prodTags}>
-                        <span>{isId ? "Filter Cepat" : "Fast Filter"}</span>
-                        <span>{isId ? "Multi-varian" : "Variants"}</span>
-                      </div>
-                    </div>
+              <div className={styles.body}>
+                <div className={styles.flowStrip} aria-hidden="true">
+                  <span>1 · Mobile cart</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span>2 · QRIS / VA</span>
+                  <span className={styles.flowArrow}>→</span>
+                  <span className={styles.flowOut}>{isId ? "3 · Sync WA" : "3 · WhatsApp sync"}</span>
+                </div>
+                <dl className={styles.ledger}>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "Pesanan" : "Order"}</dt>
+                    <dd>ORD-9041 · Jakarta Selatan</dd>
                   </div>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "Item" : "Items"}</dt>
+                    <dd>{isId ? "Paket Grosir A × 4" : "Wholesale Pack A × 4"}</dd>
+                  </div>
+                  <div className={styles.ledgerRow}>
+                    <dt>{isId ? "Pembayaran" : "Payment"}</dt>
+                    <dd>QRIS · {isId ? "Terkonfirmasi" : "Confirmed"}</dd>
+                  </div>
+                  <div className={`${styles.ledgerRow} ${styles.ledgerTotal}`.trim()}>
+                    <dt>{isId ? "Total dibayar" : "Total paid"}</dt>
+                    <dd>Rp 3.720.000</dd>
+                  </div>
+                </dl>
 
-                  <div className={styles.waOrderBar}>
-                    <div className={styles.waOrderLeft}>
-                      <FaWhatsapp size={15} aria-hidden="true" />
-                      <span>
-                        {isId
-                          ? "Checkout 1-klik langsung terhubung ke tim sales"
-                          : "1-click checkout synced straight to sales"}
-                      </span>
-                    </div>
-                    <strong className={styles.orderBadge}>Live ✓</strong>
-                  </div>
+                <div className={styles.approvalRow}>
+                  <span className={styles.stepDone}>
+                    <FaCheck size={12} aria-hidden="true" />
+                    {isId ? "Stok dikunci" : "Stock reserved"}
+                  </span>
+                  <span className={styles.stepNext}>
+                    {isId ? "Notifikasi WA ke tim sales" : "WhatsApp alert sent to sales"}
+                  </span>
                 </div>
               </div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
 
-      {/* Action Footer */}
       <div className={styles.foot}>
         <span className={styles.footHint}>
-          {isId
-            ? "01–03 · Klik tab untuk melihat kapabilitas"
-            : "01–03 · Click tabs to inspect capabilities"}
+          {active + 1} / {SLIDES.length} · {isId ? "Pilih tab untuk memeriksa" : "Select tab to inspect"}
         </span>
         <Link href={`/services/${current.slug}`} className={styles.footLink}>
-          {isId ? "Pelajari layanan" : "Explore service"}
-          <FaArrowRight size={11} aria-hidden="true" />
+          <span>{isId ? "Pelajari layanan" : "Explore service"}</span>
+          <FaArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </div>

@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight } from "@/components/ui/Icons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
-import StoryDivider from "@/components/ui/StoryDivider";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { insightsArticles } from "@/data/insights";
 import { pageMetadata } from "@/lib/seo";
@@ -13,9 +12,9 @@ import styles from "./insights.module.css";
 export const metadata = pageMetadata({
   title: "Guides & Business Insights",
   description:
-    "Practical guides on custom Next.js websites, AI OCR automation, technical SEO, and B2B conversion optimization — written by CoreDigital engineers.",
+    "Practical guides on custom Next.js websites, AI OCR automation, technical SEO, and B2B conversion optimization written by CoreDigital engineers.",
   path: "/insights",
-  ogTitle: "Guides & Business Insights — CoreDigital",
+  ogTitle: "Guides & Business Insights | CoreDigital",
   ogDescription:
     "Practical technical articles for business owners and operations teams across Southeast Asia.",
 });
@@ -34,25 +33,22 @@ export default function InsightsPage() {
         <section className={styles.hero}>
           <Container>
             <Reveal eager>
-              <span className="eyebrow eyebrow-dark">Guides &amp; Insights</span>
+              <p className="eyebrow eyebrow-dark">Guides &amp; insights</p>
               <h1 className={styles.title}>
-                Web &amp; automation strategy you can <em>put to work.</em>
+                Web &amp; automation strategy you can <em>put to work</em>
               </h1>
               <p className={styles.lead}>
-                Practical articles for business owners, operations managers, and
-                marketing teams who want a site that ranks on Google and internal
-                systems free from manual busywork.
+                Practical articles for business owners, operations managers, and marketing teams who want a site that ranks cleanly and internal systems free from manual busywork.
               </p>
             </Reveal>
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-light" from="#162463" to="#f8faff" glow="cyan" flip />
         <section className={styles.gridSection}>
           <Container>
             <div className={styles.grid}>
               {insightsArticles.map((article, i) => (
-                <Reveal key={article.slug} delay={i * 0.06}>
+                <Reveal key={article.slug} delay={i * 0.05} className={styles.cell}>
                   <Link href={`/insights/${article.slug}`} className={styles.card}>
                     <div>
                       <div className={styles.metaRow}>
@@ -64,7 +60,7 @@ export default function InsightsPage() {
                     </div>
                     <div className={styles.cardFoot}>
                       <span>Read the guide</span>
-                      <FaArrowRight size={12} aria-hidden="true" />
+                      <FaArrowRight size={14} aria-hidden="true" />
                     </div>
                   </Link>
                 </Reveal>

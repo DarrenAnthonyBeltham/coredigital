@@ -21,8 +21,8 @@ export const comparisonsData: ComparisonPageData[] = [
     slug: "wordpress",
     eyebrow: "Comparison · Architecture",
     name: "Custom Next.js vs WordPress",
-    headline: "When to outgrow WordPress plugins for custom engineering.",
-    lead: "WordPress is great for quick editorial blogs — until plugin bloat drags down mobile speed, breaks updates, or blocks custom operational workflows.",
+    headline: "When to outgrow WordPress plugins for custom engineering",
+    lead: "WordPress is great for quick editorial blogs, until plugin bloat drags down mobile speed, breaks updates, or blocks custom operational workflows.",
     alternativeLabel: "Typical WordPress Plugin Stack",
     rows: [
       {
@@ -66,8 +66,8 @@ export const comparisonsData: ComparisonPageData[] = [
     slug: "templates",
     eyebrow: "Comparison · Build Strategy",
     name: "Custom Build vs Pre-Made Templates",
-    headline: "Why serious B2B teams outgrow off-the-shelf site templates.",
-    lead: "Templates lower day-one cost — and raise long-term friction when your messaging, workflows, and search strategy diverge from the preset layout.",
+    headline: "Why B2B teams outgrow off-the-shelf site templates",
+    lead: "Templates lower day-one cost, then raise long-term friction when your messaging, workflows, and search strategy diverge from the preset layout.",
     alternativeLabel: "Off-the-Shelf Template",
     rows: [
       {
@@ -105,7 +105,7 @@ export const comparisonsData: ComparisonPageData[] = [
     slug: "freelance-marketplace",
     eyebrow: "Comparison · Working Model",
     name: "CoreDigital vs Marketplace Freelancers",
-    headline: "Senior studio execution vs rolling the dice on lowest bids.",
+    headline: "Senior studio execution vs rolling the dice on lowest bids",
     lead: "Marketplaces work well for isolated micro-tasks. Multi-page platforms and business-critical web systems need architectural accountability and clean handover.",
     alternativeLabel: "Low-Bid Marketplace Gig",
     rows: [

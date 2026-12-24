@@ -42,9 +42,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
   trailingSlash: false,
-  experimental: {
-    optimizePackageImports: ["react-icons"],
-  },
   async headers() {
     return [
       {
@@ -66,7 +63,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Legacy /work -> /works redirects
       { source: "/work", destination: "/works", permanent: true },
+      { source: "/work/boxq", destination: "/works/boxq-procurement", permanent: true },
+      { source: "/work/grailify", destination: "/works/grailify-marketplace", permanent: true },
+      { source: "/work/planify", destination: "/works/planify-workspace", permanent: true },
+      { source: "/work/carshroom", destination: "/works/carshroom-dealership", permanent: true },
+      { source: "/work/coinlens", destination: "/works/coinlens-tracker", permanent: true },
       // Legacy locale routes -> English-only site
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },

@@ -28,11 +28,11 @@ export const insightsArticles: InsightArticle[] = [
     description:
       "An honest comparison of plugin-heavy website templates vs a custom Next.js platform in terms of speed, Google SEO, security, and code ownership.",
     publishedAt: "2026-12-15",
-    readTime: "6 min read",
+    readTime: "2 min read",
     excerpt:
       "When a template still makes sense, and when your company starts losing money silently to slow pages, vulnerable plugins, and leaking ad spend.",
     relatedServiceSlug: "web-platforms",
-    relatedServiceLabel: "High-Performance Web Platforms",
+    relatedServiceLabel: "Next.js Web Platforms & SEO",
     keyTakeaway:
       "For B2B businesses that rely on Google search, paid ads, or internal integrations, a custom Next.js architecture delivers stable speed, clean SEO structure, and 100% ownership with no template rental fees.",
     sections: [
@@ -40,7 +40,7 @@ export const insightsArticles: InsightArticle[] = [
         heading: "1. The hidden costs behind a template website",
         paragraphs: [
           "At first, a template-based website looks affordable and quick to launch. But as soon as a business starts targeting competitive keywords on Google or running paid ads, its technical limitations become obvious.",
-          "Piling on plugins adds dozens of unused JavaScript and CSS files. As a result, the homepage loads slowly on mobile networks — leading prospective clients to close the tab before they even read your offer.",
+          "Piling on plugins adds dozens of unused JavaScript and CSS files. As a result, the homepage loads slowly on mobile networks, causing prospective clients to close the tab before reading your offer.",
         ],
         bullets: [
           "Page load time (LCP) often exceeds 3–5 seconds on mobile devices",
@@ -51,11 +51,11 @@ export const insightsArticles: InsightArticle[] = [
       {
         heading: "2. Why a custom Next.js architecture wins for long-term growth",
         paragraphs: [
-          "Next.js App Router lets pages be delivered as static or hybrid HTML, ultra-lightweight, straight from edge servers. Visitors and Google crawlers receive the main content instantly without waiting for the browser to execute heavy plugins.",
+          "Next.js App Router delivers static or hybrid HTML directly from edge servers with minimal client JavaScript. Visitors and search crawlers receive the main content without waiting for heavy plugins to execute.",
           "Beyond speed, your team gets full control over per-page metadata, JSON-LD schema, clean URL structure, and conversion tracking events for WhatsApp and forms.",
         ],
         bullets: [
-          "Production standard of <1.2s LCP and a Lighthouse score of 95+",
+          "Target standard of <1.2s LCP and 95+ Lighthouse performance",
           "Fully controlled URL, heading, and SEO schema structure",
           "Source code, domain, and cloud accounts are 100% owned by your company",
         ],
@@ -77,11 +77,11 @@ export const insightsArticles: InsightArticle[] = [
     description:
       "A practical guide to cutting manual invoice/PO entry with AI OCR, role-based multi-level approval workflows, and vendor payout integrations.",
     publishedAt: "2026-12-10",
-    readTime: "7 min read",
+    readTime: "2 min read",
     excerpt:
       "Stop chasing signatures in group chats and retyping PDF invoices into Excel. Here is how a modern invoice automation workflow runs from upload to payout.",
     relatedServiceSlug: "ai-automation",
-    relatedServiceLabel: "Custom Internal Tools & AI Automation",
+    relatedServiceLabel: "Internal Tools & AI Automation",
     keyTakeaway:
       "Combining AI OCR with a multi-level approval queue eliminates amount entry errors, speeds up finance operations, and creates an automatic audit trail for management.",
     sections: [
@@ -120,13 +120,13 @@ export const insightsArticles: InsightArticle[] = [
     description:
       "A practical checklist for optimizing LCP, INP, CLS, sitemap.xml, JSON-LD schema, and site architecture to improve organic rankings.",
     publishedAt: "2026-12-05",
-    readTime: "5 min read",
+    readTime: "2 min read",
     excerpt:
       "Google evaluates real-world page experience. Use this checklist to make sure your business website's technical foundation isn't holding back organic traffic.",
     relatedServiceSlug: "performance-seo",
     relatedServiceLabel: "Core Web Vitals & SEO",
     keyTakeaway:
-      "Clean technical SEO isn't a secret trick — a combination of mobile speed, accurate per-page metadata, structured schema, and clear internal links is the foundation for stable rankings.",
+      "Clean technical SEO isn't a secret trick. A combination of mobile speed, accurate per-page metadata, structured schema, and clear internal links is the foundation for stable rankings.",
     sections: [
       {
         heading: "1. Performance & Core Web Vitals on mobile devices",
@@ -134,15 +134,15 @@ export const insightsArticles: InsightArticle[] = [
           "Most B2B and consumer searchers open Google results on their phones. That's why speed optimization should prioritize mobile screens, not just high-speed desktop displays.",
         ],
         bullets: [
-          "LCP (Largest Contentful Paint) under 1.2–2.0 seconds with modern compressed images (WebP/AVIF)",
-          "CLS (Cumulative Layout Shift) close to 0 — give explicit dimensions to images, icons, and embed slots",
+          "LCP (Largest Contentful Paint) under 1.2s (well below Google's 2.5s Good threshold) using compressed WebP/AVIF assets",
+          "CLS (Cumulative Layout Shift) close to 0: give explicit dimensions to images, icons, and embed slots",
           "Defer heavy scripts like 3D widgets or analytics so they don't block the initial render",
         ],
       },
       {
         heading: "2. Metadata, Canonical Tags & International Targeting",
         paragraphs: [
-          "Every service and business solution should ideally have its own crawlable page on Google — not just be stacked into one long page. Provide a <title>, <meta description>, and an H1–H3 heading structure that answers search intent specifically.",
+          "Every service and business solution should ideally have its own crawlable page on Google rather than being stacked into one long page. Provide a <title>, <meta description>, and an H1–H3 heading structure that answers search intent specifically.",
           "If you target international or regional markets, use strict canonical links and hreflang tags so search engines show the right language to each visitor.",
         ],
       },

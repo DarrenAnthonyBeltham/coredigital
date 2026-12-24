@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaArrowLeft, FaArrowRight } from "@/components/ui/Icons";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -28,11 +29,11 @@ export async function generateMetadata({
   if (!project) return { title: "Case Study Not Found" };
 
   return pageMetadata({
-    title: `${project.client} — ${project.title}`,
+    title: `${project.client}: ${project.title}`,
     description: project.outcome,
     path: `/works/${project.slug}`,
     type: "article",
-    ogTitle: `${project.client} — ${project.title}`,
+    ogTitle: `${project.client}: ${project.title}`,
   });
 }
 
@@ -54,7 +55,7 @@ export default async function CaseStudy({
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    name: `${project.client} — ${project.title}`,
+    name: `${project.client}: ${project.title}`,
     description: project.outcome,
     url: `${site.url}/works/${project.slug}`,
     creator: {
@@ -78,37 +79,22 @@ export default async function CaseStudy({
       <Navigation />
       <main id="main-content">
         <section className={styles.hero}>
-          <div className={styles.gridBg} aria-hidden="true" />
           <Container>
             <Reveal eager>
               <Link href="/works" className={styles.back}>
-                <span aria-hidden="true">←</span> All work
+                <FaArrowLeft size={14} aria-hidden="true" />
+                <span>All work</span>
               </Link>
 
               <div className={styles.meta}>
                 <span className={styles.client}>{project.client}</span>
                 {project.attributionLabel && (
-                  <span
-                    style={{
-                      padding: "0.2rem 0.65rem",
-                      borderRadius: "999px",
-                      border: "1px solid rgba(88, 78, 218, 0.35)",
-                      background: "var(--lavender-tint)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.66rem",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.05em",
-                      color: "var(--accent)",
-                    }}
-                  >
-                    {project.attributionLabel}
-                  </span>
+                  <span className={styles.attribution}>{project.attributionLabel}</span>
                 )}
                 <span className={styles.metaItem}>{project.sector}</span>
                 <span className={styles.metaItem}>{project.year}</span>
                 <span className={styles.metaIndex}>
-                  {String(index + 1).padStart(2, "0")} /{" "}
-                  {String(projects.length).padStart(2, "0")}
+                  {index + 1} / {projects.length}
                 </span>
               </div>
 
@@ -134,11 +120,11 @@ export default async function CaseStudy({
         <Section className={styles.storySection}>
           <div className={styles.story}>
             <Reveal className={styles.storyCol}>
-              <span className="eyebrow">The problem</span>
+              <p className="eyebrow">The constraint</p>
               <p className={styles.storyText}>{project.challenge}</p>
             </Reveal>
-            <Reveal className={styles.storyCol} delay={0.1}>
-              <span className="eyebrow">Business outcome</span>
+            <Reveal className={styles.storyCol} delay={0.08}>
+              <p className="eyebrow">Operational outcome</p>
               <p className={`${styles.storyText} ${styles.outcome}`}>
                 {project.outcome}
               </p>
@@ -157,12 +143,12 @@ export default async function CaseStudy({
 
         <Section className={styles.relatedSection}>
           <Reveal>
-            <span className="eyebrow">More work</span>
-            <h2 className={styles.relatedTitle}>Next case study</h2>
+            <p className="eyebrow">More work</p>
+            <h2 className={styles.relatedTitle}>Next case studies</h2>
           </Reveal>
           <div className={styles.relatedGrid}>
             {related.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.08}>
+              <Reveal key={p.slug} delay={i * 0.06}>
                 <ProjectCard project={p} index={i} />
               </Reveal>
             ))}
@@ -173,13 +159,14 @@ export default async function CaseStudy({
           <Container>
             <Reveal className={styles.ctaInner}>
               <div>
-                <span className="eyebrow eyebrow-dark">Start a project</span>
+                <p className="eyebrow eyebrow-dark">Start a project</p>
                 <h2 className={styles.ctaTitle}>
                   Facing a similar <em>bottleneck?</em>
                 </h2>
               </div>
               <Button href="/contact" variant="inverted">
-                Talk to an engineer →
+                <span>Talk to an engineer</span>
+                <FaArrowRight size={14} aria-hidden="true" />
               </Button>
             </Reveal>
           </Container>

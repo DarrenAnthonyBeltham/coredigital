@@ -2,28 +2,21 @@
   width: 100%;
 }
 
-.violet {
-  background: transparent;
-}
-
-.teal {
-  background: transparent;
-}
-
+.light,
 .dark {
   background: transparent;
 }
 
 .rail {
-  max-width: var(--container);
+  max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: clamp(3.25rem, 5.5vw, 4.75rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 3.25vw, 2.75rem);
+  padding: clamp(56px, 5vw, 72px) var(--gutter) clamp(28px, 3vw, 40px);
 }
 
 .stadium {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(24px, 4vw, 56px);
   align-items: end;
 }
 
@@ -37,7 +30,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.9rem;
+  gap: 12px;
 }
 
 .centered .left {
@@ -47,26 +40,37 @@
 .meta {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 8px;
 }
 
 .index {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: var(--muted-dim);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .dark .index {
-  color: rgba(148, 163, 184, 0.85);
+  color: var(--accent-dark-ink);
+}
+
+.sep {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--border-strong);
+}
+
+.dark .sep {
+  color: var(--border-dark-strong);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.028em;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
 }
 
 .primaryLine {
@@ -74,45 +78,32 @@
 }
 
 .secondaryLine {
-  background: linear-gradient(120deg, #3547e8 0%, #6366f1 55%, #0284c7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.teal .secondaryLine {
-  background: linear-gradient(120deg, #0369a1 0%, #0ea5e9 55%, #4f46e5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--muted);
 }
 
 .dark .primaryLine {
-  color: #ffffff;
+  color: var(--text-dark);
 }
 
 .dark .secondaryLine {
-  background: linear-gradient(120deg, #7dd3fc 0%, #93c5fd 50%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-dark-secondary);
 }
 
 .aside {
-  font-size: 0.96rem;
-  line-height: 1.62;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted);
   max-width: 30rem;
 }
 
 .dark .aside {
-  color: rgba(226, 232, 240, 0.82);
+  color: var(--text-dark-secondary);
 }
 
 @media (max-width: 860px) {
   .stadium {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 1rem;
+    gap: 16px;
   }
 }

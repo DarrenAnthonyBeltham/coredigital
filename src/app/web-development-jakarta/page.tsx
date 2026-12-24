@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Custom Web Development Jakarta",
   description:
-    "Custom web development in Jakarta built on Next.js. <1.2s LCP, 95+ Lighthouse scores, technical SEO and scalable architecture — no slow templates.",
+    "Custom web development in Jakarta built on Next.js. <1.2s LCP, 95+ Lighthouse scores, technical SEO and scalable architecture without slow templates.",
   path: "/web-development-jakarta",
-  ogTitle: "Custom Web Development Jakarta — CoreDigital",
+  ogTitle: "Custom Web Development Jakarta | CoreDigital",
   ogDescription:
     "High-performance corporate websites, conversion landing pages and web platforms built by senior engineers in Jakarta.",
 });
@@ -17,9 +17,9 @@ export default function WebsiteJakartaPage() {
       config={{
         path: "/web-development-jakarta",
         eyebrow: "Software Engineering Studio · Jakarta",
-        h1Main: "Custom Web Development",
-        h1Em: "Jakarta.",
-        lead: "We build fast corporate websites, conversion-focused landing pages and Next.js platforms for companies in Jakarta and across Indonesia — no heavy plugins, built to compete on Google, and 100% owned by your company.",
+        h1Main: "Custom web development",
+        h1Em: "in Jakarta",
+        lead: "We build fast corporate websites, conversion-focused landing pages and Next.js platforms for companies in Jakarta and across Indonesia. Built without heavy plugins, ready to compete on Google, and 100% owned by your company.",
         serviceName: "Custom Web Development Jakarta",
         serviceDescription:
           "Custom business website development on Next.js with Core Web Vitals optimization, technical SEO and a scalable, English-first architecture.",
@@ -29,9 +29,9 @@ export default function WebsiteJakartaPage() {
         relatedServiceHref: "/services/web-platforms",
         relatedServiceLabel: "Explore Web Platforms & SEO",
         highlights: [
-          { value: "<1.2s", label: "Mobile LCP in production" },
-          { value: "95+", label: "Lighthouse performance score" },
-          { value: "SEO", label: "Technical SEO built in" },
+          { value: "<1.2s", label: "Mobile LCP target" },
+          { value: "95+", label: "Lighthouse engineering standard" },
+          { value: "JSON-LD", label: "Technical SEO built in" },
           { value: "100%", label: "Client code ownership" },
         ],
         painTitle: "Why do so many corporate websites in Jakarta fail to generate leads?",

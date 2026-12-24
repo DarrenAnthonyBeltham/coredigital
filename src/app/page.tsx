@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
+import PlatformEcosystem from "@/components/three/PlatformEcosystem";
 import WorksPreview from "@/components/WorksPreview";
 import Services from "@/components/Services";
 import InteractiveShowcase from "@/components/showcase/InteractiveShowcase";
@@ -10,7 +11,6 @@ import Pricing from "@/components/Pricing";
 import Industries from "@/components/Industries";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Faq from "@/components/Faq";
-import ScopeBuilder from "@/components/ScopeBuilder";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StoryDivider from "@/components/ui/StoryDivider";
@@ -32,28 +32,42 @@ export default function Home() {
       <Navigation />
       <main id="main-content">
         <Hero />
-        <StoryDivider variant="horizon-dark" from="#f3f6ff" to="#070e26" glow="cyan" />
+        <StoryDivider />
         <Stats />
-        <StoryDivider variant="horizon-light" from="#070e26" to="#ffffff" glow="mixed" flip />
-        <WorksPreview />
-        <StoryDivider variant="horizon-dark" from="#f7f4ff" to="#09112e" glow="violet" />
-        <Services />
-        <StoryDivider variant="horizon-light" from="#09112e" to="#f5f3ff" glow="cyan" flip />
-        <InteractiveShowcase />
-        <StoryDivider variant="horizon-dark" from="#f0f4ff" to="#0a1238" glow="indigo" flip />
-        <Process />
-        <StoryDivider variant="horizon-light" from="#0a1238" to="#ffffff" glow="cyan" />
-        <Pricing />
-        <StoryDivider variant="beam-fade" from="#f8faff" to="#f0f7ff" glow="cyan" />
-        <Industries />
-        <StoryDivider variant="beam-fade" from="#eef2ff" to="#f8faff" glow="indigo" />
-        <WhyChooseUs />
-        <StoryDivider variant="beam-fade" from="#f3f6ff" to="#f3f6ff" glow="violet" />
-        <Faq />
-        <StoryDivider variant="beam-fade" from="#f1f5ff" to="#f5f7ff" glow="mixed" />
-        <ScopeBuilder />
-        <Contact />
-        <StoryDivider variant="horizon-dark" from="#ffffff" to="#070e26" glow="cyan" />
+        <div className="cvSection">
+          <PlatformEcosystem />
+        </div>
+        <div className="cvSection">
+          <WorksPreview />
+        </div>
+        <div className="cvSection">
+          <Services />
+        </div>
+        <div className="cvSection">
+          <InteractiveShowcase />
+        </div>
+        <div className="cvSection">
+          <Process />
+        </div>
+        <div className="cvSection">
+          <Pricing />
+        </div>
+        <div className="cvSection">
+          <StoryDivider />
+          <Industries />
+        </div>
+        <div className="cvSection">
+          <StoryDivider />
+          <WhyChooseUs />
+        </div>
+        <div className="cvSection">
+          <StoryDivider />
+          <Faq />
+        </div>
+        <div className="cvSection">
+          <StoryDivider />
+          <Contact />
+        </div>
       </main>
       <Footer />
     </>

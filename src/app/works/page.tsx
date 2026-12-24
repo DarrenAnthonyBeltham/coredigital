@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   description:
     "A collection of web systems, AI OCR automation, e-commerce platforms, and analytics dashboards designed and built around measurable business outcomes.",
   path: "/works",
-  ogTitle: "Work & Case Studies — CoreDigital",
+  ogTitle: "Work & Case Studies | CoreDigital",
   ogDescription:
     "Selected systems and product builds with measurable operational outcomes.",
 });

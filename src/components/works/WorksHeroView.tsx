@@ -1,6 +1,6 @@
 "use client";
 
-import { FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaWhatsapp } from "@/components/ui/Icons";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -16,24 +16,21 @@ export function WorksHeroView({
 }) {
   return (
     <section className={styles.hero}>
-      <div className={styles.gridBg} aria-hidden="true" />
       <Container>
         <Reveal eager>
-          <span className="eyebrow">
-            Portfolio &amp; Case Studies
-          </span>
+          <p className="eyebrow">Portfolio &amp; case studies</p>
           <h1 className={styles.title}>
-            Real systems built for <em>measurable impact.</em>
+            Production systems built for <em>operational clarity</em>
           </h1>
         </Reveal>
-        <Reveal eager delay={0.1}>
+        <Reveal eager delay={0.08}>
           <div className={styles.sub}>
             <p className={styles.lead}>
-              Full-stack architectures focused on real business outcomes — from AI OCR procurement automation and two-sided marketplaces to collaborative workspaces and real-time analytics.
+              Full-stack architectures focused on real operational outcomes—from AI OCR procurement automation and two-sided marketplaces to collaborative workspaces and market telemetry.
             </p>
             <dl className={styles.counts}>
               <div>
-                <dt>Case Studies</dt>
+                <dt>Case studies</dt>
                 <dd>{count}</dd>
               </div>
               <div>
@@ -62,16 +59,15 @@ export function WorksCtaView() {
       <Container>
         <Reveal className={styles.ctaInner}>
           <div>
-            <span className="eyebrow eyebrow-dark">
-              Accepting Q1 2027 Projects
-            </span>
+            <p className="eyebrow eyebrow-dark">Accepting Q1 2027 projects</p>
             <h2 className={styles.ctaTitle}>
-              Want to build something <em>similar?</em>
+              Want to scope something <em>similar?</em>
             </h2>
           </div>
           <div className={styles.ctaActions}>
             <Button href="/contact" variant="inverted">
-              Free Consultation →
+              <span>Book a discovery call</span>
+              <FaArrowRight size={14} aria-hidden="true" />
             </Button>
             <a
               href={waHref}
@@ -80,7 +76,7 @@ export function WorksCtaView() {
               className="btn btn-dark-ghost"
             >
               <FaWhatsapp size={16} aria-hidden="true" />
-              Chat WhatsApp
+              Chat on WhatsApp
             </a>
           </div>
         </Reveal>

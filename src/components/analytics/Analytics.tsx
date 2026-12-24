@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Script from "next/script";
+import { getValidatedAnalyticsIds } from "@/lib/env";
 import { readConsent } from "./CookieConsent";
 
 function subscribeConsent(callback: () => void) {
@@ -22,10 +23,7 @@ function getServerConsentSnapshot(): boolean {
 }
 
 export default function Analytics() {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
-  const linkedinId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID;
+  const { gtmId, gaId, clarityId, linkedinId } = getValidatedAnalyticsIds();
 
   const consented = useSyncExternalStore(
     subscribeConsent,

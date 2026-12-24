@@ -1,0 +1,57 @@
+.banner {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-width: 440px;
+  z-index: 90;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--ink-dark);
+  color: var(--text-dark);
+  border: 1px solid var(--border-dark-strong);
+  box-shadow: var(--shadow);
+  animation: rise var(--dur) var(--ease) both;
+}
+
+.text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-dark-secondary);
+}
+
+.link {
+  color: var(--text-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.btnSm {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .banner {
+    max-width: none;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btnSm {
+    min-height: 44px;
+    width: 100%;
+    padding: 0 12px;
+  }
+}

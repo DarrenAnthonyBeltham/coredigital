@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaArrowRight } from "@/components/ui/Icons";
 import { Project } from "@/data/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -15,31 +16,17 @@ export default function ProjectCard({ project, index, large = false }: Props) {
       className={`${styles.card} ${large ? styles.large : ""}`.trim()}
     >
       <div className={styles.top}>
-        <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
+        <span className={styles.index}>{index + 1}</span>
         <span className={styles.meta}>
-          {project.sector} <span aria-hidden="true">·</span> {project.year}
+          {project.sector} · {project.year}
         </span>
       </div>
 
       <div className={styles.body}>
-        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+        <div className={styles.clientRow}>
           <span className={styles.client}>{project.client}</span>
           {project.attributionLabel && (
-            <span
-              style={{
-                padding: "0.18rem 0.55rem",
-                borderRadius: "999px",
-                border: "1px solid rgba(88, 78, 218, 0.28)",
-                background: "var(--lavender-tint)",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.62rem",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                color: "var(--accent)",
-              }}
-            >
-              {project.attributionLabel}
-            </span>
+            <span className={styles.attribution}>{project.attributionLabel}</span>
           )}
         </div>
         <h3 className={styles.title}>{project.title}</h3>
@@ -62,7 +49,7 @@ export default function ProjectCard({ project, index, large = false }: Props) {
           ))}
         </ul>
         <span className={styles.arrow} aria-hidden="true">
-          →
+          <FaArrowRight size={14} />
         </span>
       </div>
     </Link>

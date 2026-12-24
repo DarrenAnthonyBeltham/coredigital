@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaArrowRight } from "@/components/ui/Icons";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Container from "@/components/ui/Container";
@@ -31,9 +32,9 @@ export default function ResourcesPage() {
         <section className={styles.hero}>
           <Container>
             <Reveal eager>
-              <span className="eyebrow eyebrow-dark">Resources Hub</span>
+              <p className="eyebrow eyebrow-dark">Resources hub</p>
               <h1 className={styles.title}>
-                Guides, comparisons &amp; <em>practical references.</em>
+                Guides, comparisons &amp; <em>practical references</em>
               </h1>
               <p className={styles.lead}>
                 Everything you need to evaluate custom engineering, technical SEO, AI OCR workflows, and governance before starting a project.
@@ -42,7 +43,6 @@ export default function ResourcesPage() {
           </Container>
         </section>
 
-        <StoryDivider variant="horizon-light" from="#070e26" to="#f8faff" glow="cyan" flip />
         <section className={styles.softSection}>
           <Container>
             <div className={styles.grid3}>
@@ -50,83 +50,106 @@ export default function ResourcesPage() {
                 <span className={styles.idx}>Articles</span>
                 <h3>Guides &amp; Insights</h3>
                 <p>Deep dives on Next.js vs templates, AI OCR automation, and Core Web Vitals.</p>
-                <span className={styles.cardLink}>Read guides →</span>
+                <span className={styles.cardLink}>
+                  <span>Read guides</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
               <Link href="/glossary" className={styles.card}>
                 <span className={styles.idx}>Reference</span>
                 <h3>Technical Glossary</h3>
                 <p>Plain-English explanations for LCP, RBAC, AI OCR, JSON-LD, and headless CMS.</p>
-                <span className={styles.cardLink}>Browse glossary →</span>
+                <span className={styles.cardLink}>
+                  <span>Browse glossary</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
               <Link href="/pricing#scope-builder" className={styles.card}>
-                <span className={styles.idx}>Interactive Tool</span>
-                <h3>3-Step Brief Builder</h3>
+                <span className={styles.idx}>Scoping</span>
+                <h3>Guided Brief Builder</h3>
                 <p>Select your solution type and target modules to generate a scoped project brief.</p>
-                <span className={styles.cardLink}>Open brief builder →</span>
+                <span className={styles.cardLink}>
+                  <span>Open brief builder</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
               <Link href="/growth" className={styles.card}>
                 <span className={styles.idx}>Diagnostic</span>
                 <h3>SEO &amp; Speed Audit</h3>
                 <p>Request a manual review of Core Web Vitals, technical SEO, and lead conversion.</p>
-                <span className={styles.cardLink}>Request audit →</span>
+                <span className={styles.cardLink}>
+                  <span>Request audit</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
               <Link href="/security" className={styles.card}>
                 <span className={styles.idx}>Governance</span>
                 <h3>Security &amp; Ownership</h3>
                 <p>Review our real engineering practices on NDAs, RBAC, headers, and code ownership.</p>
-                <span className={styles.cardLink}>Read security page →</span>
+                <span className={styles.cardLink}>
+                  <span>Read security page</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
               <Link href="/rss.xml" className={styles.card}>
                 <span className={styles.idx}>Feed</span>
                 <h3>RSS Feed</h3>
                 <p>Subscribe to new technical guides and architecture notes via XML RSS 2.0.</p>
-                <span className={styles.cardLink}>Open RSS feed →</span>
+                <span className={styles.cardLink}>
+                  <span>Open RSS feed</span>
+                  <FaArrowRight size={14} aria-hidden="true" />
+                </span>
               </Link>
             </div>
           </Container>
         </section>
 
-        <StoryDivider variant="beam-fade" from="#f5f7ff" to="#ffffff" glow="indigo" />
+        <StoryDivider />
         <section className={styles.lightSection}>
           <Container>
             <div className={styles.head}>
-              <span className="eyebrow">Architecture comparisons</span>
-              <h2 className={styles.h2}>Evaluate your options honestly.</h2>
+              <p className="eyebrow">Architecture comparisons</p>
+              <h2 className={styles.h2}>Evaluate your options honestly</h2>
             </div>
-            <div className={styles.grid3}>
+            <div className={styles.directoryList}>
               {comparisonsData.map((c) => (
-                <Link key={c.slug} href={`/vs/${c.slug}`} className={styles.card}>
-                  <span className={styles.idx}>Comparison</span>
-                  <h3>{c.name}</h3>
-                  <p>{c.lead}</p>
-                  <span className={styles.cardLink}>Compare →</span>
+                <Link key={c.slug} href={`/vs/${c.slug}`} className={styles.directoryRow}>
+                  <div>
+                    <h3>{c.name}</h3>
+                    <p>{c.lead}</p>
+                  </div>
+                  <span className={styles.cardLink}>
+                    <span>Compare</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
+                  </span>
                 </Link>
               ))}
             </div>
           </Container>
         </section>
 
-        <StoryDivider variant="beam-fade" from="#ffffff" to="#f8faff" glow="cyan" />
+        <StoryDivider />
         <section className={styles.softSection}>
           <Container>
             <div className={styles.head}>
-              <span className="eyebrow">By industry</span>
-              <h2 className={styles.h2}>Workflows tailored to your sector.</h2>
+              <p className="eyebrow">By industry</p>
+              <h2 className={styles.h2}>Workflows tailored to your sector</h2>
             </div>
-            <div className={styles.grid3}>
+            <div className={styles.grid2}>
               {industriesData.map((ind) => (
                 <Link key={ind.slug} href={`/industries/${ind.slug}`} className={styles.card}>
                   <span className={styles.idx}>Industry</span>
                   <h3>{ind.name}</h3>
                   <p>{ind.shortDesc}</p>
-                  <span className={styles.cardLink}>Explore →</span>
+                  <span className={styles.cardLink}>
+                    <span>Explore sector</span>
+                    <FaArrowRight size={14} aria-hidden="true" />
+                  </span>
                 </Link>
               ))}
             </div>
           </Container>
         </section>
-
-        <StoryDivider variant="horizon-dark" from="#f5f7ff" to="#070e26" glow="cyan" />
       </main>
       <Footer />
     </>

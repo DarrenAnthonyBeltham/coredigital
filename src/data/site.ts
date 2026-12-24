@@ -20,7 +20,7 @@ export const site = {
   updatedAt: "2026-12-23",
   tagline: "Software engineering studio · Jakarta & SEA",
   email: "hello@coredigital.com",
-  location: "Jakarta, Indonesia — serving SEA & remote",
+  location: "Jakarta, Indonesia (serving SEA & remote)",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285389970663",
   whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+62 853-8997-0663",
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/coredigital/15min",

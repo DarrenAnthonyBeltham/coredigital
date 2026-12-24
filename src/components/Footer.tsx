@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaWhatsapp } from "@/components/ui/Icons";
 import { getWhatsAppHref, site } from "@/data/site";
 import { getCopy } from "@/data/i18n";
 import { useLocale } from "./LocaleProvider";
@@ -13,9 +13,10 @@ const COMPANY_LINKS_ID = [
   { label: "Layanan", href: "/services" },
   { label: "Portofolio pilihan", href: "/works" },
   { label: "Alur kerja kami", href: "/#process" },
-  { label: "Model kerja sama", href: "/#pricing" },
+  { label: "Model kerja sama", href: "/pricing" },
   { label: "Tentang studio", href: "/about" },
   { label: "Audit SEO & konversi", href: "/growth" },
+  { label: "Pusat referensi", href: "/resources" },
   { label: "Kontak", href: "/contact" },
 ];
 
@@ -34,36 +35,31 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.rail}>
-        {/* Top Strip */}
         <div className={styles.topStrip}>
           <a href={waHref} target="_blank" rel="noreferrer" className={styles.helpLink}>
             <span className={styles.avatarDot} aria-hidden="true">
-              <FaWhatsapp size={19} />
+              <FaWhatsapp size={18} />
             </span>
-            <span>
-              <strong className={styles.helpTeal}>{t.questionsPrefix}</strong>{" "}
+            <span className={styles.helpText}>
+              <strong className={styles.helpAccent}>{t.questionsPrefix}</strong>{" "}
               {t.questionsBody}
             </span>
+            <FaArrowRight size={15} aria-hidden="true" />
           </a>
           <BackToTop className={styles.backToTop} />
         </div>
 
-        {/* Middle Architectural Directory Split */}
         <div className={styles.middle}>
           <div className={styles.brandCol}>
             <div>
-              <Link
-                href="/"
-                className={styles.brand}
-                aria-label="CoreDigital home"
-              >
-                <BrandMark size={30} idPrefix="cd-footer" />
+              <Link href="/" className={styles.brand} aria-label="CoreDigital home">
+                <BrandMark size={28} />
                 <span>
                   core<span className={styles.brandAccent}>digital</span>
                 </span>
               </Link>
               <p className={styles.brandText}>{t.tagline}</p>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.35rem" }}>
+              <div className={styles.contactLinks}>
                 <a href={`mailto:${site.email}`} className={styles.email}>
                   {site.email}
                 </a>
@@ -71,7 +67,7 @@ export default function Footer() {
                   href={waHref}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ fontSize: "0.875rem", color: "#e2e8f0", fontWeight: 500 }}
+                  className={styles.phone}
                 >
                   WhatsApp: {site.whatsappDisplay}
                 </a>
@@ -96,7 +92,7 @@ export default function Footer() {
                 ))}
                 <li>
                   <Link href="/insights" className={styles.link}>
-                    {isId ? "Panduan & Insights" : "Guides & Insights"}
+                    {isId ? "Panduan & insights" : "Guides & insights"}
                   </Link>
                 </li>
               </ul>
@@ -104,62 +100,57 @@ export default function Footer() {
 
             <div className={styles.col}>
               <h4 className={styles.colTitle}>
-                {isId ? "Solusi Utama" : "Key Solutions"}
+                {isId ? "Solusi & tata kelola" : "Solutions & governance"}
               </h4>
               <ul className={styles.list}>
                 <li>
                   <Link href="/web-development-jakarta" className={styles.link}>
-                    {isId ? "Website Custom Jakarta" : "Custom Web Jakarta"}
+                    {isId ? "Website custom Jakarta" : "Custom web Jakarta"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/web-app-development" className={styles.link}>
-                    {isId ? "Aplikasi Web & Dashboard" : "Web Apps & Dashboards"}
+                    {isId ? "Aplikasi web & dashboard" : "Web apps & dashboards"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/ai-automation-services" className={styles.link}>
-                    {isId ? "Otomasi AI & OCR Invoice" : "AI OCR & Automation"}
+                    {isId ? "Otomasi AI & OCR invoice" : "AI OCR & automation"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/web-development-singapore" className={styles.link}>
-                    {isId ? "Pengembangan Web Singapura" : "Web Dev Singapore & SEA"}
+                    {isId ? "Pengembangan web Singapura" : "Web dev Singapore & SEA"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/glossary" className={styles.link}>
-                    {isId ? "Glosarium Teknis" : "Glossary"}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/resources" className={styles.link}>
-                    {isId ? "Pusat Sumber Daya" : "Resources Hub"}
+                    {isId ? "Glosarium teknis" : "Glossary"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/security" className={styles.link}>
-                    {isId ? "Keamanan & Tata Kelola" : "Security & Governance"}
+                    {isId ? "Keamanan & tata kelola" : "Security & governance"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/dpa" className={styles.link}>
-                    {isId ? "Ringkasan DPA" : "Data Processing (DPA)"}
+                    {isId ? "Ringkasan DPA" : "Data processing (DPA)"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/warranty" className={styles.link}>
-                    {isId ? "Garansi & Dukungan" : "Warranty & Support"}
+                    {isId ? "Garansi & dukungan" : "Warranty & support"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/privacy" className={styles.link}>
-                    {isId ? "Kebijakan Privasi" : "Privacy Policy"}
+                    {isId ? "Kebijakan privasi" : "Privacy policy"}
                   </Link>
                 </li>
                 <li>
                   <Link href="/terms" className={styles.link}>
-                    {isId ? "Ketentuan Layanan" : "Terms of Service"}
+                    {isId ? "Ketentuan layanan" : "Terms of service"}
                   </Link>
                 </li>
               </ul>
@@ -184,8 +175,7 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={() => setLocale("en")}
-                    className={styles.link}
-                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}
+                    className={styles.langBtn}
                   >
                     English (EN)
                   </button>
@@ -194,8 +184,7 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={() => setLocale("id")}
-                    className={styles.link}
-                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}
+                    className={styles.langBtn}
                   >
                     Bahasa Indonesia (ID)
                   </button>
@@ -206,16 +195,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Live Status Strip */}
         <div className={styles.bottom}>
           <span className={styles.systemStatus}>
-            <i aria-hidden="true" />
-            {isId ? "MENERIMA PROYEK Q1 2027" : site.availability.toUpperCase()}
+            {isId ? "Menerima proyek Q1 2027" : site.availability}
           </span>
           <span className={styles.copy}>
-            © {year} CoreDigital. All rights reserved.
+            © {year} CoreDigital. All rights reserved
           </span>
-          <span className={styles.copy}>Jakarta, Indonesia.</span>
+          <span className={styles.copy}>Jakarta, Indonesia</span>
         </div>
       </div>
     </footer>

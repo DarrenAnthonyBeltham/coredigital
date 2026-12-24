@@ -1,44 +1,25 @@
 .section {
-  position: relative;
-  background: linear-gradient(180deg, #f5f3ff 0%, #f0f4ff 100%);
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
-  overflow: hidden;
-}
-
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 58% 58% at 50% 54%, rgba(124, 58, 237, 0.1) 0%, transparent 64%),
-    radial-gradient(ellipse 46% 48% at 86% 44%, rgba(56, 189, 248, 0.12) 0%, transparent 64%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  pointer-events: none;
-}
-
-.section > * {
-  position: relative;
-  z-index: 2;
+  background: var(--bg-elevated);
+  padding-bottom: clamp(64px, 6vw, 96px);
 }
 
 .rail {
-  max-width: var(--container);
+  max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .block {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: 16px;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--border);
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -46,37 +27,36 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .blockTag {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--accent);
 }
 
 .blockTitle {
-  margin-top: 0.35rem;
+  margin-top: 4px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.18;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
   color: var(--text-ink);
 }
 
 .blockDesc {
-  margin-top: 0.45rem;
+  margin-top: 8px;
   max-width: 44rem;
-  font-size: 0.92rem;
-  line-height: 1.58;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 .demoCta {
-  height: 40px;
-  font-size: 0.875rem;
+  min-height: 44px;
+  font-size: 14px;
   white-space: nowrap;
 }
